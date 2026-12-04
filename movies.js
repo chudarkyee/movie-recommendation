@@ -1,6 +1,6 @@
 const movies = [
   {
-    title: "리틀 포레스트", genre: "드라마",
+    title: "리틀 포레스트", genre: "드라마", imdbRating: 7.3, imdbId: "tt6083230",
     poster: "https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2018/01/30/2b0ee5b7-93e9-4d22-8024-9b6e110f09f7.jpg",
     posterSource: "https://enews.imbc.com/News/RetrieveNewsInfo/226160",
     streaming: { platform: "Netflix", url: "https://www.netflix.com/kr/title/80990397" },
@@ -8,7 +8,7 @@ const movies = [
     reason: "음식이 완성되는 과정을 천천히 보며 쉬어 가고 싶은 날에 어울립니다."
   },
   {
-    title: "인터스텔라", genre: "SF",
+    title: "인터스텔라", genre: "SF", imdbRating: 8.7, imdbId: "tt0816692",
     poster: "https://assets.gadgets360cdn.com/pricee/assets/product/202304/Interstellar_1681104281.jpg",
     posterSource: "https://www.gadgets360.com/entertainment/interstellar-movie-116771",
     streaming: { platform: "Netflix", url: "https://www.netflix.com/kr/title/70305903" },
@@ -16,7 +16,7 @@ const movies = [
     reason: "우주 탐사의 규모와 시간의 차이가 가족에게 미치는 영향을 함께 다룬 이야기를 좋아한다면 추천합니다."
   },
   {
-    title: "코코", genre: "애니메이션",
+    title: "코코", genre: "애니메이션", imdbRating: 8.4, imdbId: "tt2380307",
     poster: "https://m.media-amazon.com/images/M/MV5BMDIyM2E2NTAtMzlhNy00ZGUxLWI1NjgtZDY5MzhiMDc5NGU3XkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt2380307/",
     streaming: { platform: "Disney+", url: "https://www.disneyplus.com/ko-kr/browse/entity-ce1ccdca-f468-4960-b67c-026b01ba42ab" },
