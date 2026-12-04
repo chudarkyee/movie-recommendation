@@ -889,3 +889,24 @@ body.recommendation-modal-open{overflow:hidden}
 #films .movie-actions .favorite-add {
   border-radius: 12px;
 }
+
+
+/* 찜 목록의 영화 제목은 상세정보를 여는 버튼입니다. */
+.favorite-title {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.favorite-title:hover {
+  color: #91372d;
+  text-decoration: underline;
+}
+.favorite-title:focus-visible {
+  outline: 2px solid #91372d;
+  outline-offset: 3px;
+}
