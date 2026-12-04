@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>오늘의 영화관 · 영화 추천</title>
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
   <script src="movies.js?v=7" defer></script>
-  <script src="app.js?v=20" defer></script>
+  <script src="app.js?v=21" defer></script>
 </head>
 <body class="movie-page">
   <main>
@@ -46,6 +46,18 @@
     </div>
     <div id="favorites-list" class="favorites-list"></div>
   </aside>
+  <div id="recommendation-modal" class="recommendation-modal" role="dialog" aria-modal="true" aria-labelledby="recommendation-modal-title" hidden>
+    <section class="recommendation-modal-window">
+      <div class="recommendation-modal-header">
+        <div>
+          <p class="recommendation-modal-eyebrow">A LITTLE CINEMA SURPRISE</p>
+          <h2 id="recommendation-modal-title">오늘의 랜덤 영화 3편</h2>
+        </div>
+        <button type="button" id="close-recommendation-modal" class="recommendation-modal-close" aria-label="랜덤 추천 창 닫기">×</button>
+      </div>
+      <div id="recommendation-cards" class="recommendation-cards"></div>
+    </section>
+  </div>
   <div id="movie-modal" class="movie-modal" role="dialog" aria-modal="true" aria-labelledby="movie-modal-title" hidden>
     <section class="movie-modal-window">
       <div class="movie-modal-header">
