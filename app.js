@@ -266,9 +266,12 @@ function renderFavorites() {
     if (!movie) continue;
     const row = document.createElement("div");
     row.className = "favorite-item";
-    const title = document.createElement("span");
+    const title = document.createElement("button");
+    title.type = "button";
     title.className = "favorite-title";
     title.textContent = movie.title;
+    title.setAttribute("aria-label", movie.title + " 상세정보 보기");
+    title.addEventListener("click", () => openMovieModal(movie, title));
     const genreText = document.createElement("small");
     genreText.textContent = (Array.isArray(movie.genres) ? movie.genres : [movie.genre]).filter(Boolean).join(" · ") || "장르 미등록";
     const remove = document.createElement("button");
