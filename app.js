@@ -161,6 +161,7 @@ function openMovieModal(movie, trigger) {
   stars.setAttribute("aria-label", "IMDb 평점 별 " + roundedRating.toFixed(1) + " / 5");
   ratingRow.append(ratingLabel, stars);
 
+  const recommendation = addModalSection("WHY THIS FILM", "이 영화를 추천하는 이유", movie.recommendationReason, "modal-recommendation");
   const story = addModalSection("THE STORY", "어떤 이야기인가요?", movie.summary, "modal-story");
   const facts = document.createElement("div");
   facts.className = "modal-film-facts";
@@ -190,7 +191,7 @@ function openMovieModal(movie, trigger) {
   footer.className = "modal-editorial-footer";
   footer.textContent = "오늘의 영화관  ·  한 편의 영화, 하나의 기록";
 
-  movieModalContent.append(meta, ratingRow, facts, story, footer);
+  movieModalContent.append(meta, ratingRow, facts, recommendation, story, footer);
   movieModal.hidden = false;
   document.body.classList.add("movie-modal-open");
   closeMovieModalButton.focus();
