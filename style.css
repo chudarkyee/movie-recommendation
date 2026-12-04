@@ -481,3 +481,9 @@ header p {
   font-weight: 500;
 }
 .imdb-rating:focus-visible { outline: 2px solid #91372d; outline-offset: 3px; border-radius: 3px; }
+
+
+/* OTT 시청 버튼과 찜하기 버튼 사이 간격 */
+#films .favorite-add {
+  margin-left: 12px;
+}
