@@ -639,3 +639,128 @@ body.movie-modal-open { overflow: hidden; }
 .movie-page main {
   padding-bottom: 0;
 }
+
+
+/* 상세 영화 정보: 시네마 에디토리얼 카드 */
+.movie-modal-window {
+  width: min(820px, 100%);
+  border-radius: 18px;
+  border-color: #d8c8b4;
+}
+.movie-modal-header {
+  position: relative;
+  padding: 26px 30px 24px;
+  background: linear-gradient(110deg, #f4eadc 0%, #fffdf8 72%);
+}
+.movie-modal-header::before {
+  content: "TODAY'S CINEMA  /  FILM NOTES";
+  display: block;
+  position: absolute;
+  top: 9px;
+  left: 30px;
+  color: #91372d;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+}
+.movie-modal-header h2 {
+  padding-top: 12px;
+  font-size: clamp(1.45rem, 4vw, 2.15rem);
+  letter-spacing: -.045em;
+}
+.movie-modal-main {
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 30px;
+  padding: 30px;
+}
+.movie-modal-poster {
+  width: 180px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #e9dfd1;
+  box-shadow: 0 10px 24px rgba(41, 40, 35, .16);
+}
+.movie-modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.modal-movie-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.modal-genre-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid #dfcfc0;
+  border-radius: 999px;
+  background: #f8f0e6;
+  color: #825043;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.modal-rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0 17px;
+  border-bottom: 1px solid #e8dfd2;
+}
+.modal-rating-label {
+  color: #8a7768;
+  font-size: .8rem;
+  font-weight: 700;
+}
+.modal-imdb-stars {
+  font-size: 1.15rem;
+}
+.modal-info-section {
+  padding-left: 14px;
+  border-left: 3px solid #d9b8a8;
+}
+.modal-section-label {
+  margin: 0 0 7px !important;
+  color: #91372d !important;
+  font-size: .66rem !important;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.modal-info-section h3 {
+  margin: 0 0 9px;
+  color: #302820;
+  font-size: 1.1rem;
+  letter-spacing: -.025em;
+}
+.modal-section-copy {
+  margin: 0 !important;
+  color: #62594f !important;
+  font-size: .94rem;
+  line-height: 1.9 !important;
+  word-break: keep-all;
+}
+.modal-editorial-footer {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #e8dfd2;
+  color: #9b8b7b;
+  font-size: .7rem;
+  letter-spacing: .04em;
+}
+@media (max-width: 560px) {
+  .movie-modal-header {
+    padding: 24px 18px 18px;
+  }
+  .movie-modal-header::before { left: 18px; }
+  .movie-modal-main {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+  .movie-modal-poster { width: 88px; }
+  .movie-modal-content { gap: 16px; }
+  .modal-section-copy { font-size: .88rem; }
+  .modal-info-section h3 { font-size: 1rem; }
+}
