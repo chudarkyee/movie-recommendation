@@ -229,12 +229,8 @@ function renderFilms() {
     heading.className = "movie-heading";
 
     if (movie.poster) {
-      const frame = document.createElement("a");
+      const frame = document.createElement("div");
       frame.className = "poster-frame";
-      frame.href = movie.posterSource || movie.poster;
-      frame.target = "_blank";
-      frame.rel = "noopener noreferrer";
-      frame.setAttribute("aria-label", movie.title + " 포스터 출처 (새 탭)");
       const poster = document.createElement("img");
       poster.className = "movie-poster";
       poster.src = movie.poster;
@@ -245,7 +241,7 @@ function renderFilms() {
       poster.referrerPolicy = "no-referrer";
       poster.addEventListener("error", () => {
         frame.classList.add("poster-unavailable");
-        frame.textContent = "포스터 보기";
+        frame.textContent = "포스터 없음";
       }, { once: true });
       frame.append(poster);
       heading.append(frame);
