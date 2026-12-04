@@ -393,6 +393,7 @@ function renderFilms() {
     if (movie.streaming) {
       const watch = document.createElement("a");
       watch.className = "watch-button";
+      watch.style.borderRadius = "12px";
       watch.classList.add(movie.streaming.platform === "Netflix" ? "netflix" : "disney");
       watch.href = movie.streaming.url;
       watch.target = "_blank";
@@ -406,6 +407,7 @@ function renderFilms() {
     const isFavorite = getFavorites().includes(movie.title);
     favoriteButton.type = "button";
     favoriteButton.className = "favorite-add" + (isFavorite ? " is-favorite" : "");
+    favoriteButton.style.borderRadius = "12px";
     favoriteButton.textContent = isFavorite ? "✓ 찜함" : "+ 찜하기";
     favoriteButton.setAttribute("aria-pressed", String(isFavorite));
     favoriteButton.setAttribute("aria-label", movie.title + (isFavorite ? " 찜 해제" : " 찜하기"));
