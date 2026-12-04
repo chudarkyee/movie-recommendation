@@ -2,11 +2,65 @@ const genre = document.querySelector("#genre");
 const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
+const historyList = document.querySelector("#search-history-list");
+const clearHistoryButton = document.querySelector("#clear-search-history");
+const SEARCH_HISTORY_KEY = "today-cinema-search-history";
+const MAX_SEARCH_HISTORY = 5;
 
 const genreCategories = ["액션","로맨스","SF","드라마","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄","미스터리"];
 
 for (const name of new Set([...genreCategories, ...movies.map(movie => movie.genre)])) {
   genre.add(new Option(name, name));
+}
+
+function getSearchHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter(item => typeof item === "string").slice(0, MAX_SEARCH_HISTORY) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveSearchHistory(query) {
+  const cleanedQuery = query.trim();
+  if (!cleanedQuery) return;
+  const history = [cleanedQuery, ...getSearchHistory().filter(item => item !== cleanedQuery)]
+    .slice(0, MAX_SEARCH_HISTORY);
+  try {
+    localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(history));
+  } catch {
+    // 브라우저 저장이 차단된 경우에도 검색 자체는 계속 작동합니다.
+  }
+  renderSearchHistory();
+}
+
+function renderSearchHistory() {
+  const history = getSearchHistory();
+  historyList.replaceChildren();
+  clearHistoryButton.hidden = history.length === 0;
+
+  if (history.length === 0) {
+    const empty = document.createElement("span");
+    empty.className = "search-history-empty";
+    empty.textContent = "아직 검색 기록이 없습니다. 검색어를 입력하고 Enter를 누르면 기록됩니다.";
+    historyList.append(empty);
+    return;
+  }
+
+  for (const query of history) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "history-chip";
+    button.textContent = query;
+    button.title = query + " 다시 검색";
+    button.addEventListener("click", () => {
+      searchInput.value = query;
+      renderFilms();
+      searchInput.focus();
+    });
+    historyList.append(button);
+  }
 }
 
 function renderFilms() {
@@ -102,4 +156,16 @@ document.querySelector("#genre-prev")?.addEventListener("click", () => moveGenre
 document.querySelector("#genre-next")?.addEventListener("click", () => moveGenre(1));
 genre.addEventListener("change", renderFilms);
 searchInput.addEventListener("input", renderFilms);
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") saveSearchHistory(searchInput.value);
+});
+clearHistoryButton.addEventListener("click", () => {
+  try {
+    localStorage.removeItem(SEARCH_HISTORY_KEY);
+  } catch {
+    // 저장소를 사용할 수 없는 경우에도 UI 기록은 새로 그립니다.
+  }
+  renderSearchHistory();
+});
+renderSearchHistory();
 renderFilms();
