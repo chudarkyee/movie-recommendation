@@ -7,6 +7,7 @@ const movies = [
     posterSource: "https://enews.imbc.com/News/RetrieveNewsInfo/226160",
     streaming: { platform: "Netflix", url: "https://www.netflix.com/kr/title/80990397" },
     summary: "혜원은 도시 생활을 접고 고향으로 돌아와 사계절을 보내며 직접 밥을 짓고 친구들과 다시 만납니다.",
+    recommendationReason: "바쁜 일상에서 잠시 벗어나 자연의 흐름과 소소한 생활의 가치를 느끼게 하는 영화입니다. 음식과 계절을 아름답게 담아내며, 잔잔한 분위기 속에서 자신을 돌아보고 싶을 때 잘 어울립니다.",
   },
   {
     title: "인터스텔라", genres: ["SF"], imdbRating: 8.7, imdbId: "tt0816692",
@@ -16,6 +17,7 @@ const movies = [
     posterSource: "https://www.gadgets360.com/entertainment/interstellar-movie-116771",
     streaming: { platform: "Netflix", url: "https://www.netflix.com/kr/title/70305903" },
     summary: "지구에서 살아가기 어려워지자 전직 조종사 쿠퍼는 가족을 남겨 두고 인류의 새 보금자리를 찾으러 떠납니다.",
+    recommendationReason: "우주 탐사와 상대성이론을 소재로 한 거대한 SF 서사에 가족애와 인류의 미래라는 주제를 결합했습니다. 과학적 상상력과 감정적인 이야기를 함께 즐기고 싶은 관객에게 추천합니다.",
   },
   {
     title: "코코", genres: ["애니메이션"], imdbRating: 8.4, imdbId: "tt2380307",
@@ -26,6 +28,7 @@ const movies = [
     posterSource: "https://www.imdb.com/title/tt2380307/",
     streaming: { platform: "Disney+", url: "https://www.disneyplus.com/ko-kr/browse/entity-ce1ccdca-f468-4960-b67c-026b01ba42ab" },
     summary: "음악가를 꿈꾸는 미겔은 죽은 자들의 세상에서 조상들을 만나 가족이 음악을 금지한 사연을 찾아갑니다.",
+    recommendationReason: "멕시코의 전통과 음악을 화려한 애니메이션으로 풀어내면서, 가족의 기억과 서로를 이해하는 마음을 따뜻하게 전합니다. 유쾌한 모험과 깊은 여운을 모두 원하는 관객에게 잘 맞습니다.",
   }
 ];
 
