@@ -3,7 +3,7 @@ const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
 const randomRecommendButton = document.querySelector("#random-recommend");
-let randomRecommendedMovies = null;
+
 const historyList = document.querySelector("#search-suggestions");
 let searchSuggestionsOpen = false;
 const SEARCH_HISTORY_KEY = "today-cinema-search-history";
@@ -300,9 +300,9 @@ favoritesButton.addEventListener("click", () => {
 closeFavoritesButton.addEventListener("click", closeFavorites);
 
 function renderFilms() {
-  const selected = randomRecommendedMovies || searchMovies(searchInput.value, genre.value);
+  const selected = searchMovies(searchInput.value, genre.value);
   films.replaceChildren();
-  count.textContent = randomRecommendedMovies ? "랜덤 추천 " + selected.length + "편" : selected.length + "편";
+  count.textContent = selected.length + "편";
 
   if (selected.length === 0) {
     const emptyMessage = document.createElement("p");
@@ -428,26 +428,89 @@ function moveGenre(direction) {
 
 document.querySelector("#genre-prev")?.addEventListener("click", () => moveGenre(-1));
 document.querySelector("#genre-next")?.addEventListener("click", () => moveGenre(1));
-genre.addEventListener("change", () => {
-  randomRecommendedMovies = null;
-  renderFilms();
-});
-randomRecommendButton.addEventListener("click", () => {
+genre.addEventListener("change", renderFilms);
+// 버튼을 누르면 영화 3편을 별도의 추천 팝업으로 표시합니다.
+const recommendationModal = document.querySelector("#recommendation-modal");
+const recommendationCards = document.querySelector("#recommendation-cards");
+const closeRecommendationButton = document.querySelector("#close-recommendation-modal");
+let recommendationTrigger = null;
+
+function closeRecommendationModal() {
+  recommendationModal.hidden = true;
+  document.body.classList.remove("recommendation-modal-open");
+  if (recommendationTrigger && recommendationTrigger.isConnected) recommendationTrigger.focus();
+}
+
+function showRandomRecommendations() {
+  recommendationTrigger = randomRecommendButton;
   const shuffled = [...movies];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  randomRecommendedMovies = shuffled.slice(0, Math.min(3, shuffled.length));
-  renderFilms();
-  films.scrollIntoView({ behavior: "smooth", block: "start" });
+  const selected = shuffled.slice(0, Math.min(3, shuffled.length));
+  recommendationCards.replaceChildren();
+
+  selected.forEach((movie, index) => {
+    const card = document.createElement("article");
+    card.className = "random-recommend-card";
+    const closeCard = document.createElement("button");
+    closeCard.type = "button";
+    closeCard.className = "random-recommend-card-close";
+    closeCard.textContent = "×";
+    closeCard.setAttribute("aria-label", movie.title + " 추천 카드 닫기");
+    closeCard.addEventListener("click", () => {
+      card.remove();
+      if (!recommendationCards.children.length) closeRecommendationModal();
+    });
+
+    const number = document.createElement("p");
+    number.className = "random-recommend-number";
+    number.textContent = "TODAY'S PICK  0" + (index + 1);
+
+    const poster = document.createElement("img");
+    poster.className = "random-recommend-poster";
+    poster.src = movie.poster || "";
+    poster.alt = movie.title + " 포스터";
+    poster.loading = "lazy";
+    poster.referrerPolicy = "no-referrer";
+
+    const title = document.createElement("h3");
+    title.textContent = movie.title;
+
+    const reason = document.createElement("p");
+    reason.className = "random-recommend-reason";
+    reason.textContent = movie.recommendationReason || movie.summary;
+
+    const details = document.createElement("button");
+    details.type = "button";
+    details.className = "random-recommend-details";
+    details.textContent = "영화 정보 보기";
+    details.addEventListener("click", () => openMovieModal(movie, details));
+
+    card.append(closeCard, number, poster, title, reason, details);
+    recommendationCards.append(card);
+  });
+
+  recommendationModal.hidden = false;
+  document.body.classList.add("recommendation-modal-open");
+  closeRecommendationButton.focus();
+}
+
+randomRecommendButton.addEventListener("click", showRandomRecommendations);
+closeRecommendationButton.addEventListener("click", closeRecommendationModal);
+recommendationModal.addEventListener("click", event => {
+  if (event.target === recommendationModal) closeRecommendationModal();
 });
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !recommendationModal.hidden) closeRecommendationModal();
+});
+
 searchInput.addEventListener("focus", () => {
   searchSuggestionsOpen = true;
   renderSearchHistory();
 });
 searchInput.addEventListener("input", () => {
-  randomRecommendedMovies = null;
   renderFilms();
   renderSearchHistory();
 });
