@@ -27,3 +27,10 @@ summary { cursor: pointer; font-weight: 700; }
 .back-link { display: inline-block; color: #91372d; margin-bottom: 20px; font-size: .9rem; text-decoration: none; }
 .back-link:hover { text-decoration: underline; }
 .start-button:focus-visible, .back-link:focus-visible { outline: 3px solid #292823; outline-offset: 4px; }
+
+/* OTT 시청 링크 */
+.watch-button { display: inline-flex; align-items: center; justify-content: center; margin-top: 18px; padding: 11px 16px; border-radius: 5px; color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; }
+.watch-button.netflix { background: #b20710; }
+.watch-button.disney { background: #143c73; }
+.watch-button:hover { filter: brightness(.88); }
+.watch-button:focus-visible { outline: 3px solid #292823; outline-offset: 4px; }
