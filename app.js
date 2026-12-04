@@ -99,6 +99,40 @@ function renderSearchHistory() {
   historyList.append(footer);
 }
 
+// 영화 포스터를 눌렀을 때 열리는 공통 정보 창
+const movieModal = document.querySelector("#movie-modal");
+const movieModalTitle = document.querySelector("#movie-modal-title");
+const movieModalPoster = document.querySelector("#movie-modal-poster");
+const movieModalContent = document.querySelector("#movie-modal-content");
+const closeMovieModalButton = document.querySelector("#close-movie-modal");
+let lastPosterTrigger = null;
+
+function openMovieModal(movie, trigger) {
+  lastPosterTrigger = trigger;
+  movieModalTitle.textContent = movie.title;
+  movieModalPoster.src = movie.poster || "";
+  movieModalPoster.alt = movie.title + " 영화 포스터";
+  movieModalPoster.hidden = !movie.poster;
+  movieModalContent.replaceChildren();
+  movieModal.hidden = false;
+  document.body.classList.add("movie-modal-open");
+  closeMovieModalButton.focus();
+}
+
+function closeMovieModal() {
+  movieModal.hidden = true;
+  document.body.classList.remove("movie-modal-open");
+  if (lastPosterTrigger && lastPosterTrigger.isConnected) lastPosterTrigger.focus();
+}
+
+closeMovieModalButton.addEventListener("click", closeMovieModal);
+movieModal.addEventListener("click", event => {
+  if (event.target === movieModal) closeMovieModal();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !movieModal.hidden) closeMovieModal();
+});
+
 const FAVORITES_KEY = "today-cinema-favorites";
 const favoritesButton = document.querySelector("#favorites-toggle");
 const favoritesPanel = document.querySelector("#favorites-panel");
@@ -247,6 +281,10 @@ function renderFilms() {
     if (movie.poster) {
       const frame = document.createElement("div");
       frame.className = "poster-frame";
+      const posterButton = document.createElement("button");
+      posterButton.type = "button";
+      posterButton.className = "poster-open-button";
+      posterButton.setAttribute("aria-label", movie.title + " 영화 정보 열기");
       const poster = document.createElement("img");
       poster.className = "movie-poster";
       poster.src = movie.poster;
@@ -257,9 +295,12 @@ function renderFilms() {
       poster.referrerPolicy = "no-referrer";
       poster.addEventListener("error", () => {
         frame.classList.add("poster-unavailable");
+        posterButton.remove();
         frame.textContent = "포스터 없음";
       }, { once: true });
-      frame.append(poster);
+      posterButton.append(poster);
+      posterButton.addEventListener("click", () => openMovieModal(movie, posterButton));
+      frame.append(posterButton);
       heading.append(frame);
     }
 
