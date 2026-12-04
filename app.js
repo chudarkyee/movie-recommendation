@@ -24,7 +24,35 @@ function renderFilms() {
     const reason = document.createElement("p");
     reason.textContent = movie.reason;
     details.append(label, reason);
-    card.append(category, title, summary, details);
+    const heading = document.createElement("div");
+    heading.className = "movie-heading";
+    if (movie.poster) {
+      const frame = document.createElement("a");
+      frame.className = "poster-frame";
+      frame.href = movie.posterSource || movie.poster;
+      frame.target = "_blank";
+      frame.rel = "noopener noreferrer";
+      frame.setAttribute("aria-label", movie.title + " 포스터 출처 (새 탭)");
+      const poster = document.createElement("img");
+      poster.className = "movie-poster";
+      poster.src = movie.poster;
+      poster.alt = movie.title + " 영화 포스터";
+      poster.width = 100;
+      poster.height = 150;
+      poster.loading = "lazy";
+      poster.referrerPolicy = "no-referrer";
+      poster.addEventListener("error", () => {
+        frame.classList.add("poster-unavailable");
+        frame.textContent = "포스터 보기";
+      }, { once: true });
+      frame.append(poster);
+      heading.append(frame);
+    }
+    const headingText = document.createElement("div");
+    headingText.className = "movie-heading-text";
+    headingText.append(category, title);
+    heading.append(headingText);
+    card.append(heading, summary, details);
     if (movie.streaming) {
       const watch = document.createElement("a");
       watch.className = "watch-button";
