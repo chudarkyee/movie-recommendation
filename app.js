@@ -253,6 +253,9 @@ function renderFilms() {
     heading.append(headingText);
     card.append(heading, summary, details);
 
+    const actions = document.createElement("div");
+    actions.className = "movie-actions";
+
     if (movie.streaming) {
       const watch = document.createElement("a");
       watch.className = "watch-button";
@@ -262,7 +265,7 @@ function renderFilms() {
       watch.rel = "noopener noreferrer";
       watch.textContent = movie.streaming.platform + "에서 보기 ↗";
       watch.setAttribute("aria-label", movie.title + " — " + movie.streaming.platform + "에서 보기 (새 탭)");
-      card.append(watch);
+      actions.append(watch);
     }
 
     const favoriteButton = document.createElement("button");
@@ -273,7 +276,8 @@ function renderFilms() {
     favoriteButton.setAttribute("aria-pressed", String(isFavorite));
     favoriteButton.setAttribute("aria-label", movie.title + (isFavorite ? " 찜 해제" : " 찜하기"));
     favoriteButton.addEventListener("click", () => toggleFavorite(movie));
-    card.append(favoriteButton);
+    actions.append(favoriteButton);
+    card.append(actions);
 
     films.append(card);
   }
