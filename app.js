@@ -3,7 +3,7 @@ const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
 
-const genreCategories = ["액션","로맨스","SF","드라마","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄관련","미스터리"];
+const genreCategories = ["액션","로맨스","SF","드라마","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄","미스터리"];
 
 for (const name of new Set([...genreCategories, ...movies.map(movie => movie.genre)])) {
   genre.add(new Option(name, name));
@@ -88,7 +88,7 @@ function renderFilms() {
 
 // 장르를 순서대로 이동하며, 처음과 끝을 연결합니다.
 function moveGenre(direction) {
-  const choices = Array.from(genre.options).map(option => option.value).filter(Boolean);
+  const choices = Array.from(genre.options).map(option => option.value);
   if (!choices.length) return;
   const current = choices.indexOf(genre.value);
   const next = current < 0
