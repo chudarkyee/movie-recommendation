@@ -6,7 +6,7 @@
   <title>오늘의 영화관 · 영화 추천</title>
   <link rel="stylesheet" href="style.css?v=14">
   <script src="movies.js?v=6" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <script src="app.js?v=16" defer></script>
 </head>
 <body>
   <main>
@@ -43,5 +43,17 @@
     </div>
     <div id="favorites-list" class="favorites-list"></div>
   </aside>
+  <div id="movie-modal" class="movie-modal" role="dialog" aria-modal="true" aria-labelledby="movie-modal-title" hidden>
+    <section class="movie-modal-window">
+      <div class="movie-modal-header">
+        <h2 id="movie-modal-title"></h2>
+        <button type="button" id="close-movie-modal" class="movie-modal-close" aria-label="영화 정보 창 닫기">×</button>
+      </div>
+      <div class="movie-modal-main">
+        <img id="movie-modal-poster" class="movie-modal-poster" alt="" hidden>
+        <div id="movie-modal-content" class="movie-modal-content"></div>
+      </div>
+    </section>
+  </div>
 </body>
 </html>
