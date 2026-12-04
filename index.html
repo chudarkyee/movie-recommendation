@@ -3,19 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>오늘의 영화관 · 영화 추천</title>
+  <title>오늘의 영화관</title>
   <link rel="stylesheet" href="style.css">
-  <script src="movies.js" defer></script>
-  <script src="app.js" defer></script>
 </head>
-<body>
-  <main>
-    <header><h1>오늘의 영화관</h1><p>어떤 영화가 보고 싶으세요?</p></header>
-    <section aria-label="영화 추천">
-      <label for="genre">장르 선택</label>
-      <select id="genre"><option value="">모든 장르</option></select>
-      <p id="count" role="status"></p>
-      <div id="films"></div>
+<body class="landing-page">
+  <main class="landing">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">MOVIE RECOMMENDATION</p>
+      <h1 id="intro-title">오늘의 영화관</h1>
+      <p class="intro-lead">오늘, 어떤 영화를 볼까요?</p>
+      <p class="intro-copy">다양한 장르의 영화를 소개하고 추천하는 공간입니다.<br>새로운 이야기와 나에게 어울리는 영화를 만나보세요.</p>
+      <a class="start-button" href="movies.html">영화 보러 가기 <span aria-hidden="true">→</span></a>
     </section>
   </main>
 </body>
