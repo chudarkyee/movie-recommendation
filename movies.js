@@ -30,7 +30,7 @@ function searchMovies(query = "", selectedGenre = "") {
   const keyword = query.trim().toLocaleLowerCase("ko-KR");
 
   return movies.filter(movie => {
-    const matchesGenre = !selectedGenre || movie.genre === selectedGenre;
+    const matchesGenre = !selectedGenre || movie.genres.includes(selectedGenre);
     const searchableText = [movie.title]
       .join(" ")
       .toLocaleLowerCase("ko-KR");
