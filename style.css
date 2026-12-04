@@ -1,55 +1,55 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css");
 
 * { box-sizing: border-box; }
-body { margin: 0; color: #f4f1ff; background: #11111b; font-family: "Pretendard", sans-serif; }
+body { margin: 0; color: #292823; background: #f8f3e8; font-family: "Pretendard", sans-serif; }
 main { width: min(1080px, 90%); margin: 0 auto; padding: 48px 0; }
-header { border-top: 8px solid #8b5cf6; border-bottom: 1px solid #393348; padding: 24px 0; margin-bottom: 32px; }
+header { border-top: 8px solid #91372d; border-bottom: 1px solid #ada597; padding: 24px 0; margin-bottom: 32px; }
 h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); letter-spacing: -.055em; }
 header p { margin: 12px 0 0; }
 label { font-weight: 700; }
 select { font: inherit; padding: 8px; margin-left: 8px; }
-#count, small { color: #c4b5fd; }
+#count, small { color: #774034; }
 #films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px; }
-article { border-top: 3px solid #8b5cf6; padding: 20px; background: #1c1b2b; }
+article { border-top: 3px solid #91372d; padding: 20px; background: #fffdf8; }
 h2 { margin: 8px 0; }
 article p { line-height: 1.7; word-break: keep-all; }
-details { padding-top: 12px; border-top: 1px solid #393348; }
+details { padding-top: 12px; border-top: 1px solid #dbd5c7; }
 summary { cursor: pointer; font-weight: 700; }
 
 /* 영화 검색 및 장르 필터 */
 .movie-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .movie-controls label:not(:first-child) { margin-left: 12px; }
-#movie-search { flex: 1 1 260px; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid #49435e; border-radius: 5px; background: #242236; color: #f4f1ff; }
-.movie-controls select { font: inherit; padding: 10px 12px; margin-left: 0; border: 1px solid #49435e; border-radius: 5px; background: #242236; color: #f4f1ff; }
-#movie-search:focus-visible, .movie-controls select:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
-.empty-message { grid-column: 1 / -1; padding: 24px; background: #1c1b2b; text-align: center; }
+#movie-search { flex: 1 1 260px; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid #ada597; border-radius: 5px; background: #fffdf8; }
+.movie-controls select { font: inherit; padding: 10px 12px; margin-left: 0; border: 1px solid #ada597; border-radius: 5px; background: #fffdf8; }
+#movie-search:focus-visible, .movie-controls select:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
+.empty-message { grid-column: 1 / -1; padding: 24px; background: #fffdf8; text-align: center; }
 
 /* 첫 화면 */
-.landing-page { background: #11111b; }
+.landing-page { background: #f8f3e8; }
 .landing { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; }
-.intro { width: min(760px, 100%); padding: 64px 24px; border-top: 8px solid #8b5cf6; border-bottom: 1px solid #393348; }
-.eyebrow { color: #a78bfa; font-size: .85rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 24px; }
+.intro { width: min(760px, 100%); padding: 64px 24px; border-top: 8px solid #91372d; border-bottom: 1px solid #ada597; }
+.eyebrow { color: #91372d; font-size: .85rem; font-weight: 700; letter-spacing: .18em; margin: 0 0 24px; }
 .intro h1 { font-size: clamp(2.8rem, 9vw, 5.5rem); }
 .intro-lead { font-size: clamp(1.2rem, 4vw, 1.65rem); font-weight: 700; margin: 24px 0 12px; }
-.intro-copy { color: #c3bdd3; line-height: 1.9; word-break: keep-all; }
-.start-button { display: inline-flex; align-items: center; gap: 24px; margin-top: 24px; padding: 15px 28px; background: #7c3aed; color: #fff; font-weight: 700; text-decoration: none; border-radius: 6px; }
-.start-button:hover { background: #6d28d9; }
-.back-link { display: inline-block; color: #c4b5fd; margin-bottom: 20px; font-size: .9rem; text-decoration: none; }
+.intro-copy { color: #625b51; line-height: 1.9; word-break: keep-all; }
+.start-button { display: inline-flex; align-items: center; gap: 24px; margin-top: 24px; padding: 15px 28px; background: #91372d; color: #fffdf8; font-weight: 700; text-decoration: none; border-radius: 6px; }
+.start-button:hover { background: #70271f; }
+.back-link { display: inline-block; color: #91372d; margin-bottom: 20px; font-size: .9rem; text-decoration: none; }
 .back-link:hover { text-decoration: underline; }
-.start-button:focus-visible, .back-link:focus-visible { outline: 3px solid #a78bfa; outline-offset: 4px; }
+.start-button:focus-visible, .back-link:focus-visible { outline: 3px solid #292823; outline-offset: 4px; }
 
 /* OTT 시청 링크 */
 .watch-button { display: inline-flex; align-items: center; justify-content: center; margin-top: 18px; padding: 11px 16px; border-radius: 5px; color: #fff; font-size: .9rem; font-weight: 700; text-decoration: none; }
 .watch-button.netflix { background: #b20710; }
 .watch-button.disney { background: #143c73; }
 .watch-button:hover { filter: brightness(.88); }
-.watch-button:focus-visible { outline: 3px solid #a78bfa; outline-offset: 4px; }
+.watch-button:focus-visible { outline: 3px solid #292823; outline-offset: 4px; }
 
 /* 영화 제목 옆 포스터 */
 .movie-heading { display: flex; align-items: center; gap: 16px; }
-.poster-frame { display: grid; place-items: center; flex: 0 0 100px; width: 100px; aspect-ratio: 2 / 3; background: #29243d; border-radius: 5px; overflow: hidden; color: #c4b5fd; text-align: center; }
+.poster-frame { display: grid; place-items: center; flex: 0 0 100px; width: 100px; aspect-ratio: 2 / 3; background: #ede5d6; border-radius: 5px; overflow: hidden; color: #91372d; text-align: center; }
 .movie-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
-.poster-frame:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+.poster-frame:focus-visible { outline: 3px solid #91372d; outline-offset: 3px; }
 .poster-unavailable { font-size: .8rem; padding: 8px; }
 .movie-heading-text { min-width: 0; flex: 1; }
 .movie-heading-text h2 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); overflow-wrap: anywhere; }
@@ -57,6 +57,6 @@ summary { cursor: pointer; font-weight: 700; }
 /* 이전/다음 장르 이동 */
 .genre-navigation { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
 .genre-navigation select { flex: 1 1 auto; min-width: 0; }
-.genre-arrow { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; background: #7c3aed; color: #fff; border: 1px solid #7c3aed; border-radius: 5px; font: inherit; font-size: 1.1rem; cursor: pointer; }
-.genre-arrow:hover { background: #6d28d9; }
-.genre-arrow:focus-visible { outline: 3px solid #a78bfa; outline-offset: 2px; }
+.genre-arrow { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; background: #91372d; color: #fffdf8; border: 1px solid #91372d; border-radius: 5px; font: inherit; font-size: 1.1rem; cursor: pointer; }
+.genre-arrow:hover { background: #70271f; }
+.genre-arrow:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
