@@ -1,4 +1,5 @@
 const genre = document.querySelector("#genre");
+const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
 
@@ -7,9 +8,18 @@ for (const name of new Set(movies.map(movie => movie.genre))) {
 }
 
 function renderFilms() {
-  const selected = movies.filter(movie => !genre.value || movie.genre === genre.value);
+  const selected = searchMovies(searchInput.value, genre.value);
   films.replaceChildren();
   count.textContent = selected.length + "편";
+
+  if (selected.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "empty-message";
+    emptyMessage.textContent = "검색 결과가 없습니다. 다른 제목이나 키워드를 입력해 보세요.";
+    films.append(emptyMessage);
+    return;
+  }
+
   for (const movie of selected) {
     const card = document.createElement("article");
     const category = document.createElement("small");
@@ -26,6 +36,7 @@ function renderFilms() {
     details.append(label, reason);
     const heading = document.createElement("div");
     heading.className = "movie-heading";
+
     if (movie.poster) {
       const frame = document.createElement("a");
       frame.className = "poster-frame";
@@ -48,11 +59,13 @@ function renderFilms() {
       frame.append(poster);
       heading.append(frame);
     }
+
     const headingText = document.createElement("div");
     headingText.className = "movie-heading-text";
     headingText.append(category, title);
     heading.append(headingText);
     card.append(heading, summary, details);
+
     if (movie.streaming) {
       const watch = document.createElement("a");
       watch.className = "watch-button";
@@ -64,9 +77,11 @@ function renderFilms() {
       watch.setAttribute("aria-label", movie.title + " — " + movie.streaming.platform + "에서 보기 (새 탭)");
       card.append(watch);
     }
+
     films.append(card);
   }
 }
 
 genre.addEventListener("change", renderFilms);
+searchInput.addEventListener("input", renderFilms);
 renderFilms();
