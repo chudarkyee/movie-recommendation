@@ -252,11 +252,9 @@ header p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* 애니메이션은 끄되, 마우스를 올렸을 때 카드 이동 효과는 유지 */
   #films article {
     transition: none;
-  }
-  #films article:hover {
-    transform: none;
   }
 }
 
