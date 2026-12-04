@@ -206,6 +206,21 @@ function renderFilms() {
     category.textContent = movie.genre;
     const title = document.createElement("h2");
     title.textContent = movie.title;
+    const rating = document.createElement("a");
+    rating.className = "imdb-rating";
+    rating.href = "https://www.imdb.com/title/" + movie.imdbId + "/";
+    rating.target = "_blank";
+    rating.rel = "noopener noreferrer";
+    const stars = document.createElement("span");
+    stars.className = "imdb-stars";
+    stars.setAttribute("aria-hidden", "true");
+    stars.textContent = "★";
+    const ratingText = document.createElement("span");
+    ratingText.textContent = (movie.imdbRating / 2).toFixed(1) + "/5";
+    const imdbText = document.createElement("span");
+    imdbText.className = "imdb-rating-source";
+    imdbText.textContent = "IMDb " + movie.imdbRating.toFixed(1) + "/10";
+    rating.append(stars, ratingText, imdbText);
     const summary = document.createElement("p");
     summary.textContent = movie.summary;
     const details = document.createElement("details");
@@ -242,7 +257,7 @@ function renderFilms() {
 
     const headingText = document.createElement("div");
     headingText.className = "movie-heading-text";
-    headingText.append(category, title);
+    headingText.append(category, title, rating);
     heading.append(headingText);
     card.append(heading, summary, details);
 
