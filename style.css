@@ -524,3 +524,12 @@ header p {
   -webkit-text-fill-color: #d59b2a;
 }
 .imdb-stars .empty-star { color: #b8ad9c; }
+
+
+/* 찜 목록 버튼은 문서 흐름에 두어 카드와 겹치지 않게 합니다. */
+.favorites-toggle {
+  position: static;
+  display: flex;
+  width: fit-content;
+  margin: 2mm 5% 2mm auto;
+}
