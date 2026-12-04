@@ -86,6 +86,20 @@ function renderFilms() {
   }
 }
 
+// 장르를 순서대로 이동하며, 처음과 끝을 연결합니다.
+function moveGenre(direction) {
+  const choices = Array.from(genre.options).map(option => option.value).filter(Boolean);
+  if (!choices.length) return;
+  const current = choices.indexOf(genre.value);
+  const next = current < 0
+    ? (direction > 0 ? 0 : choices.length - 1)
+    : (current + direction + choices.length) % choices.length;
+  genre.value = choices[next];
+  renderFilms();
+}
+
+document.querySelector("#genre-prev")?.addEventListener("click", () => moveGenre(-1));
+document.querySelector("#genre-next")?.addEventListener("click", () => moveGenre(1));
 genre.addEventListener("change", renderFilms);
 searchInput.addEventListener("input", renderFilms);
 renderFilms();
