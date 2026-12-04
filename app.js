@@ -9,7 +9,7 @@ const MAX_SEARCH_HISTORY = 5;
 
 const genreCategories = ["액션","로맨스","SF","드라마","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄","미스터리"];
 
-for (const name of new Set([...genreCategories, ...movies.map(movie => movie.genre)])) {
+for (const name of new Set([...genreCategories, ...movies.flatMap(movie => movie.genres || [movie.genre])])) {
   genre.add(new Option(name, name));
 }
 
@@ -162,12 +162,35 @@ function openMovieModal(movie, trigger) {
   ratingRow.append(ratingLabel, stars);
 
   const story = addModalSection("THE STORY", "어떤 이야기인가요?", movie.summary, "modal-story");
-  const note = addModalSection("CURATOR'S NOTE", "이 영화를 추천하는 이유", movie.reason, "modal-curator-note");
+  const facts = document.createElement("div");
+  facts.className = "modal-film-facts";
+  const factItems = [
+    ["개봉 연도", movie.releaseYear ? movie.releaseYear + "년" : "정보 없음"],
+    ["국내 개봉일", movie.releaseDate || "정보 없음"],
+    ["러닝타임", movie.runtime ? movie.runtime + "분" : "정보 없음"],
+    ["감독", movie.director || "정보 없음"],
+    ["주요 출연진", Array.isArray(movie.cast) ? movie.cast.join(" · ") : "정보 없음"]
+  ];
+  if (Array.isArray(movie.koreanCast) && movie.koreanCast.length) {
+    factItems.push(["한국어 더빙", movie.koreanCast.join(" · ")]);
+  }
+  for (const [labelText, valueText] of factItems) {
+    const row = document.createElement("div");
+    row.className = "modal-film-fact";
+    const label = document.createElement("span");
+    label.className = "modal-film-fact-label";
+    label.textContent = labelText;
+    const value = document.createElement("span");
+    value.className = "modal-film-fact-value";
+    value.textContent = valueText;
+    row.append(label, value);
+    facts.append(row);
+  }
   const footer = document.createElement("div");
   footer.className = "modal-editorial-footer";
   footer.textContent = "오늘의 영화관  ·  한 편의 영화, 하나의 기록";
 
-  movieModalContent.append(meta, ratingRow, story, note, footer);
+  movieModalContent.append(meta, ratingRow, facts, story, footer);
   movieModal.hidden = false;
   document.body.classList.add("movie-modal-open");
   closeMovieModalButton.focus();
@@ -323,12 +346,6 @@ function renderFilms() {
     rating.append(stars);
     const summary = document.createElement("p");
     summary.textContent = movie.summary;
-    const details = document.createElement("details");
-    const label = document.createElement("summary");
-    label.textContent = "추천 이유";
-    const reason = document.createElement("p");
-    reason.textContent = movie.reason;
-    details.append(label, reason);
     const heading = document.createElement("div");
     heading.className = "movie-heading";
 
@@ -362,7 +379,7 @@ function renderFilms() {
     headingText.className = "movie-heading-text";
     headingText.append(category, title, rating);
     heading.append(headingText);
-    card.append(heading, summary, details);
+    card.append(heading, summary);
 
     const actions = document.createElement("div");
     actions.className = "movie-actions";
