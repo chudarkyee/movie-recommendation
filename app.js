@@ -107,6 +107,21 @@ const movieModalContent = document.querySelector("#movie-modal-content");
 const closeMovieModalButton = document.querySelector("#close-movie-modal");
 let lastPosterTrigger = null;
 
+function addModalSection(labelText, headingText, bodyText, className) {
+  const section = document.createElement("section");
+  section.className = "modal-info-section " + className;
+  const label = document.createElement("p");
+  label.className = "modal-section-label";
+  label.textContent = labelText;
+  const heading = document.createElement("h3");
+  heading.textContent = headingText;
+  const body = document.createElement("p");
+  body.className = "modal-section-copy";
+  body.textContent = bodyText || "내용을 준비하고 있습니다.";
+  section.append(label, heading, body);
+  return section;
+}
+
 function openMovieModal(movie, trigger) {
   lastPosterTrigger = trigger;
   movieModalTitle.textContent = movie.title;
@@ -114,6 +129,45 @@ function openMovieModal(movie, trigger) {
   movieModalPoster.alt = movie.title + " 영화 포스터";
   movieModalPoster.hidden = !movie.poster;
   movieModalContent.replaceChildren();
+
+  const genreNames = Array.isArray(movie.genres) ? movie.genres : (movie.genre ? [movie.genre] : []);
+  const meta = document.createElement("div");
+  meta.className = "modal-movie-meta";
+  for (const genreName of genreNames) {
+    const chip = document.createElement("span");
+    chip.className = "modal-genre-chip";
+    chip.textContent = genreName;
+    meta.append(chip);
+  }
+
+  const ratingRow = document.createElement("div");
+  ratingRow.className = "modal-rating-row";
+  const ratingLabel = document.createElement("span");
+  ratingLabel.className = "modal-rating-label";
+  ratingLabel.textContent = "IMDb 평점";
+  const stars = document.createElement("span");
+  stars.className = "imdb-stars modal-imdb-stars";
+  const roundedRating = Math.round((movie.imdbRating / 2) * 2) / 2;
+  const fullStars = Math.floor(roundedRating);
+  const halfStar = roundedRating % 1 !== 0;
+  for (let i = 0; i < 5; i++) {
+    const star = document.createElement("span");
+    star.textContent = i < fullStars || (i === fullStars && halfStar) ? "★" : "☆";
+    if (i === fullStars && halfStar) star.className = "half-star";
+    else if (i >= fullStars + (halfStar ? 1 : 0)) star.className = "empty-star";
+    star.setAttribute("aria-hidden", "true");
+    stars.append(star);
+  }
+  stars.setAttribute("aria-label", "IMDb 평점 별 " + roundedRating.toFixed(1) + " / 5");
+  ratingRow.append(ratingLabel, stars);
+
+  const story = addModalSection("THE STORY", "어떤 이야기인가요?", movie.summary, "modal-story");
+  const note = addModalSection("CURATOR'S NOTE", "이 영화를 추천하는 이유", movie.reason, "modal-curator-note");
+  const footer = document.createElement("div");
+  footer.className = "modal-editorial-footer";
+  footer.textContent = "오늘의 영화관  ·  한 편의 영화, 하나의 기록";
+
+  movieModalContent.append(meta, ratingRow, story, note, footer);
   movieModal.hidden = false;
   document.body.classList.add("movie-modal-open");
   closeMovieModalButton.focus();
@@ -190,7 +244,7 @@ function renderFavorites() {
     title.className = "favorite-title";
     title.textContent = movie.title;
     const genreText = document.createElement("small");
-    genreText.textContent = movie.genre;
+    genreText.textContent = (Array.isArray(movie.genres) ? movie.genres : [movie.genre]).filter(Boolean).join(" · ") || "장르 미등록";
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "favorite-remove";
@@ -237,7 +291,7 @@ function renderFilms() {
   for (const movie of selected) {
     const card = document.createElement("article");
     const category = document.createElement("small");
-    category.textContent = movie.genre;
+    category.textContent = (Array.isArray(movie.genres) ? movie.genres : [movie.genre]).filter(Boolean).join(" · ");
     const title = document.createElement("h2");
     title.textContent = movie.title;
     const rating = document.createElement("a");
