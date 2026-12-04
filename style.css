@@ -487,3 +487,18 @@ header p {
 #films .favorite-add {
   margin-left: 12px;
 }
+
+
+/* 영화별 시청 및 찜 버튼을 나란히 배치하고 간격을 둡니다. */
+.movie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.movie-actions .watch-button,
+#films .movie-actions .favorite-add {
+  margin-top: 0;
+}
