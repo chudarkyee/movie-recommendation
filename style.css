@@ -856,3 +856,29 @@ body a.watch-button,
 body a.start-button {
   border-radius: 12px;
 }
+
+
+/* 랜덤 영화 추천 팝업 */
+body.recommendation-modal-open{overflow:hidden}
+.recommendation-modal{position:fixed;z-index:90;inset:0;display:grid;place-items:center;padding:22px;background:rgba(24,20,17,.72);backdrop-filter:blur(5px)}
+.recommendation-modal[hidden]{display:none}
+.recommendation-modal-window{width:min(1080px,100%);max-height:min(88vh,900px);overflow:auto;border:1px solid #d8c8b4;border-radius:18px;background:#fffdf8;box-shadow:0 24px 80px rgba(0,0,0,.3);animation:movie-modal-enter .18s ease-out}
+.recommendation-modal-header{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:25px 30px 22px;border-bottom:1px solid #e8dfd2;background:linear-gradient(110deg,#f4eadc 0%,#fffdf8 72%)}
+.recommendation-modal-eyebrow{margin:0 0 7px;color:#91372d;font-size:.65rem;font-weight:800;letter-spacing:.15em}
+.recommendation-modal-header h2{margin:0;color:#302820;font-size:clamp(1.35rem,4vw,2rem);letter-spacing:-.04em}
+.recommendation-modal-close{flex:0 0 40px;width:40px;height:40px;border:0;border-radius:50%;background:#f2eadf;color:#76594d;font-size:1.8rem;cursor:pointer}
+.recommendation-modal-close:hover{background:#91372d;color:#fffdf8}
+.recommendation-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:24px}
+.random-recommend-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:18px;border:1px solid #e7dfd2;border-top:4px solid #91372d;border-radius:12px;background:#fffdf8;box-shadow:0 4px 14px rgba(55,42,30,.06)}
+.random-recommend-card-close{position:absolute;top:10px;right:10px;z-index:1;width:30px;height:30px;border:1px solid #e0d3c2;border-radius:50%;background:#fffdf8;color:#76594d;font-size:1.35rem;line-height:1;cursor:pointer}
+.random-recommend-card-close:hover{background:#91372d;color:#fffdf8}
+.random-recommend-number{margin:0 0 12px;color:#91372d;font-size:.62rem;font-weight:800;letter-spacing:.13em}
+.random-recommend-poster{display:block;width:min(100%,180px);aspect-ratio:2/3;align-self:center;object-fit:cover;border-radius:7px;background:#eee5d7;box-shadow:0 5px 14px rgba(41,40,35,.12)}
+.random-recommend-card h3{margin:15px 0 8px;color:#302820;font-size:1.1rem;line-height:1.4}
+.random-recommend-reason{flex:1 1 auto;margin:0 0 16px;color:#62594f;font-size:.84rem;line-height:1.75;word-break:keep-all}
+.random-recommend-details{width:100%;padding:10px 12px;border:1px solid #d8c8b8;border-radius:7px;background:#f8f0e6;color:#76594d;font:inherit;font-size:.85rem;font-weight:750;cursor:pointer}
+.random-recommend-details:hover{border-color:#91372d;background:#91372d;color:#fffdf8}
+.random-recommend-card-close:focus-visible,.recommendation-modal-close:focus-visible,.random-recommend-details:focus-visible{outline:3px solid #b87969;outline-offset:3px}
+@media(max-width:760px){.recommendation-cards{grid-template-columns:1fr}.random-recommend-card{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:start;gap:0 16px}.random-recommend-number{grid-column:1/-1}.random-recommend-poster{grid-column:1;grid-row:2/span 3;width:100px}.random-recommend-card h3{grid-column:2;margin-top:0;padding-right:20px}.random-recommend-reason{grid-column:2;font-size:.82rem}.random-recommend-details{grid-column:2}}
+@media(max-width:480px){.recommendation-modal{padding:12px}.recommendation-modal-header{padding:20px 18px}.recommendation-cards{padding:14px;gap:12px}.random-recommend-card{padding:14px;grid-template-columns:82px minmax(0,1fr);gap:0 12px}.random-recommend-poster{width:82px}.random-recommend-card h3{font-size:1rem}.random-recommend-reason{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){.recommendation-modal-window{animation:none}}
