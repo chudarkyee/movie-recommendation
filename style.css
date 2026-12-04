@@ -764,3 +764,35 @@ body.movie-modal-open { overflow: hidden; }
   .modal-section-copy { font-size: .88rem; }
   .modal-info-section h3 { font-size: 1rem; }
 }
+
+
+/* 영화 정보 창의 개봉 정보와 출연진 표 */
+.modal-film-facts {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid #e8dfd2;
+  border-bottom: 1px solid #e8dfd2;
+}
+.modal-film-fact {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #eee6d9;
+}
+.modal-film-fact:last-child { border-bottom: 0; }
+.modal-film-fact-label {
+  color: #8a7768;
+  font-size: .78rem;
+  font-weight: 750;
+}
+.modal-film-fact-value {
+  color: #4c4035;
+  font-size: .88rem;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+@media (max-width: 560px) {
+  .modal-film-fact { grid-template-columns: 75px minmax(0, 1fr); gap: 8px; }
+  .modal-film-fact-label, .modal-film-fact-value { font-size: .8rem; }
+}
