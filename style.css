@@ -51,3 +51,10 @@ summary { cursor: pointer; font-weight: 700; }
 .poster-unavailable { font-size: .8rem; padding: 8px; }
 .movie-heading-text { min-width: 0; flex: 1; }
 .movie-heading-text h2 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); overflow-wrap: anywhere; }
+
+/* 이전/다음 장르 이동 */
+.genre-navigation { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; }
+.genre-navigation select { flex: 1 1 auto; min-width: 0; }
+.genre-arrow { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; background: #91372d; color: #fffdf8; border: 1px solid #91372d; border-radius: 5px; font: inherit; font-size: 1.1rem; cursor: pointer; }
+.genre-arrow:hover { background: #70271f; }
+.genre-arrow:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
