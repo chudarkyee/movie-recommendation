@@ -213,14 +213,10 @@ function renderFilms() {
     rating.rel = "noopener noreferrer";
     const stars = document.createElement("span");
     stars.className = "imdb-stars";
-    stars.setAttribute("aria-hidden", "true");
-    stars.textContent = "★";
-    const ratingText = document.createElement("span");
-    ratingText.textContent = (movie.imdbRating / 2).toFixed(1) + "/5";
-    const imdbText = document.createElement("span");
-    imdbText.className = "imdb-rating-source";
-    imdbText.textContent = "IMDb " + movie.imdbRating.toFixed(1) + "/10";
-    rating.append(stars, ratingText, imdbText);
+    const filledStars = Math.round(movie.imdbRating / 2);
+    stars.textContent = "★".repeat(filledStars) + "☆".repeat(5 - filledStars);
+    stars.setAttribute("aria-label", "IMDb 평점 별 " + filledStars + "개, 5개 만점");
+    rating.append(stars);
     const summary = document.createElement("p");
     summary.textContent = movie.summary;
     const details = document.createElement("details");
