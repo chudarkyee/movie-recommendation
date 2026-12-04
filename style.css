@@ -34,3 +34,12 @@ summary { cursor: pointer; font-weight: 700; }
 .watch-button.disney { background: #143c73; }
 .watch-button:hover { filter: brightness(.88); }
 .watch-button:focus-visible { outline: 3px solid #292823; outline-offset: 4px; }
+
+/* 영화 제목 옆 포스터 */
+.movie-heading { display: flex; align-items: center; gap: 16px; }
+.poster-frame { display: grid; place-items: center; flex: 0 0 100px; width: 100px; aspect-ratio: 2 / 3; background: #ede5d6; border-radius: 5px; overflow: hidden; color: #91372d; text-align: center; }
+.movie-poster { display: block; width: 100%; height: 100%; object-fit: contain; }
+.poster-frame:focus-visible { outline: 3px solid #91372d; outline-offset: 3px; }
+.poster-unavailable { font-size: .8rem; padding: 8px; }
+.movie-heading-text { min-width: 0; flex: 1; }
+.movie-heading-text h2 { font-size: clamp(1.15rem, 2.2vw, 1.5rem); overflow-wrap: anywhere; }
