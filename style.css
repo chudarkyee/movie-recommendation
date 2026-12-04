@@ -483,18 +483,12 @@ header p {
 .imdb-rating:focus-visible { outline: 2px solid #91372d; outline-offset: 3px; border-radius: 3px; }
 
 
-/* OTT 시청 버튼과 찜하기 버튼 사이 간격 */
-#films .favorite-add {
-  margin-left: 12px;
-}
-
-
 /* 영화별 시청 및 찜 버튼을 나란히 배치하고 간격을 둡니다. */
 .movie-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin-top: 16px;
 }
 
