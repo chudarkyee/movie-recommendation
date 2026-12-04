@@ -516,6 +516,7 @@ header p {
 .imdb-stars .half-star::before {
   color: transparent;
   -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.8px #b8ad9c;
 }
 .imdb-stars .half-star::after {
   width: 50%;
