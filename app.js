@@ -493,7 +493,23 @@ function showRandomRecommendations() {
     details.textContent = "상세정보";
     details.addEventListener("click", () => openMovieModal(movie, details));
 
-    card.append(closeCard, number, poster, title, reason, details);
+    const favorite = document.createElement("button");
+    favorite.type = "button";
+    favorite.className = "random-recommend-favorite";
+    const updateFavoriteButton = () => {
+      const saved = getFavorites().includes(movie.title);
+      favorite.textContent = saved ? "✓ 찜함" : "+ 찜하기";
+      favorite.classList.toggle("is-favorite", saved);
+      favorite.setAttribute("aria-pressed", String(saved));
+      favorite.setAttribute("aria-label", movie.title + (saved ? " 찜 해제" : " 찜하기"));
+    };
+    updateFavoriteButton();
+    favorite.addEventListener("click", () => {
+      toggleFavorite(movie);
+      updateFavoriteButton();
+    });
+
+    card.append(closeCard, number, poster, title, reason, details, favorite);
     recommendationCards.append(card);
   });
 
