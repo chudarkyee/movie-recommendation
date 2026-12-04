@@ -285,3 +285,176 @@ header p {
   .favorites-toggle { right: 16px; bottom: 16px; }
   .favorites-panel { right: 16px; bottom: 76px; }
 }
+
+
+/* 찜하기 UI - 시네마 매거진 톤에 맞춘 정돈된 스타일 */
+#films .favorite-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  margin-top: 16px;
+  padding: 8px 13px;
+  border: 1px solid #d8c8b8;
+  border-radius: 7px;
+  background: transparent;
+  color: #76594d;
+  font-size: .84rem;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+#films .favorite-add:hover {
+  transform: translateY(-1px);
+  border-color: #91372d;
+  background: #f8eee8;
+  color: #91372d;
+}
+
+#films .favorite-add.is-favorite {
+  border-color: #91372d;
+  background: #91372d;
+  color: #fffdf8;
+}
+
+#films .favorite-add.is-favorite:hover {
+  background: #70271f;
+}
+
+.favorites-toggle {
+  right: 26px;
+  bottom: 26px;
+  min-height: 48px;
+  padding: 11px 17px;
+  border: 1px solid #7f2d25;
+  border-radius: 10px;
+  background: #91372d;
+  box-shadow: 0 7px 22px rgba(55, 42, 30, .18);
+  transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.favorites-toggle:hover {
+  transform: translateY(-2px);
+  background: #70271f;
+  box-shadow: 0 10px 25px rgba(55, 42, 30, .22);
+}
+
+.favorites-count {
+  min-width: 21px;
+  height: 21px;
+  background: #f5efe3;
+  color: #91372d;
+  font-weight: 800;
+}
+
+.favorites-panel {
+  right: 26px;
+  bottom: 86px;
+  width: min(370px, calc(100vw - 36px));
+  padding: 20px;
+  border: 1px solid #e4d8c9;
+  border-radius: 12px;
+  background: #fffdf8;
+  box-shadow: 0 16px 42px rgba(55, 42, 30, .18);
+}
+
+.favorites-panel-heading {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8dfd2;
+}
+
+.favorites-panel-heading h2 {
+  color: #302820;
+  font-size: 1.2rem;
+  letter-spacing: -.035em;
+}
+
+.close-favorites {
+  flex: 0 0 32px;
+  background: #f2eadf;
+  color: #76594d;
+  transition: background .18s ease, color .18s ease;
+}
+
+.close-favorites:hover {
+  background: #91372d;
+  color: #fffdf8;
+}
+
+.favorites-list {
+  gap: 0;
+  padding-top: 4px;
+}
+
+.favorite-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #eee6d9;
+}
+
+.favorite-title {
+  color: #302820;
+  line-height: 1.45;
+}
+
+.favorite-item small {
+  grid-column: 1;
+  color: #8a7768;
+  font-size: .78rem;
+}
+
+.favorite-remove {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  padding: 7px 10px;
+  border-color: #e0d3c2;
+  border-radius: 6px;
+  color: #76594d;
+  transition: background .18s ease, border-color .18s ease, color .18s ease;
+}
+
+.favorite-remove:hover {
+  border-color: #91372d;
+  background: #f8eee8;
+  color: #91372d;
+}
+
+.favorites-empty {
+  padding: 18px 4px 6px;
+  color: #76695d;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.favorite-add:focus-visible,
+.favorites-toggle:focus-visible,
+.close-favorites:focus-visible,
+.favorite-remove:focus-visible {
+  outline: 3px solid #b87969;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .favorites-toggle {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .favorites-panel {
+    right: 16px;
+    bottom: 76px;
+    padding: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #films .favorite-add,
+  .favorites-toggle,
+  .close-favorites,
+  .favorite-remove {
+    transition: none;
+  }
+}
