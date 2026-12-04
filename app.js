@@ -213,9 +213,25 @@ function renderFilms() {
     rating.rel = "noopener noreferrer";
     const stars = document.createElement("span");
     stars.className = "imdb-stars";
-    const filledStars = Math.round(movie.imdbRating / 2);
-    stars.textContent = "★".repeat(filledStars) + "☆".repeat(5 - filledStars);
-    stars.setAttribute("aria-label", "IMDb 평점 별 " + filledStars + "개, 5개 만점");
+    const ratingOutOfFive = Math.round((movie.imdbRating / 2) * 2) / 2;
+    const fullStars = Math.floor(ratingOutOfFive);
+    const hasHalfStar = ratingOutOfFive % 1 !== 0;
+    stars.replaceChildren();
+    for (let i = 0; i < 5; i++) {
+      const star = document.createElement("span");
+      if (i < fullStars) {
+        star.textContent = "★";
+      } else if (i === fullStars && hasHalfStar) {
+        star.textContent = "★";
+        star.className = "half-star";
+      } else {
+        star.textContent = "☆";
+        star.className = "empty-star";
+      }
+      star.setAttribute("aria-hidden", "true");
+      stars.append(star);
+    }
+    stars.setAttribute("aria-label", "IMDb 평점 " + ratingOutOfFive.toFixed(1) + "점, 5점 만점");
     rating.append(stars);
     const summary = document.createElement("p");
     summary.textContent = movie.summary;
