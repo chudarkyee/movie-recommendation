@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>오늘의 영화관 · 영화 추천</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script src="movies.js?v=5" defer></script>
-  <script src="app.js?v=8" defer></script>
+  <script src="app.js?v=9" defer></script>
 </head>
 <body>
   <main>
@@ -18,7 +18,10 @@
     <section aria-label="영화 추천">
       <div class="movie-controls">
         <label for="movie-search">영화 검색</label>
-        <input id="movie-search" type="search" placeholder="영화 제목이나 키워드 입력" autocomplete="off">
+        <div class="search-box">
+          <input id="movie-search" type="search" placeholder="영화 제목이나 키워드 입력" autocomplete="off" aria-controls="search-suggestions" aria-expanded="false">
+          <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="최근 검색어" hidden></div>
+        </div>
         <label for="genre">장르 선택</label>
         <div class="genre-navigation">
           <button type="button" class="genre-arrow" id="genre-prev" aria-label="이전 장르" title="이전 장르">❮</button>
@@ -26,14 +29,6 @@
           <button type="button" class="genre-arrow" id="genre-next" aria-label="다음 장르" title="다음 장르">❯</button>
         </div>
       </div>
-      <section class="search-history" aria-labelledby="search-history-title">
-        <div class="search-history-heading">
-          <h2 id="search-history-title">최근 검색</h2>
-          <button type="button" id="clear-search-history" class="clear-history-button">기록 지우기</button>
-        </div>
-        <div id="search-history-list" class="search-history-list"></div>
-        <p class="history-note">검색 기록은 이 브라우저에만 저장됩니다.</p>
-      </section>
       <p id="count" role="status" aria-live="polite"></p>
       <div id="films"></div>
     </section>
