@@ -99,6 +99,92 @@ function renderSearchHistory() {
   historyList.append(footer);
 }
 
+const FAVORITES_KEY = "today-cinema-favorites";
+const favoritesButton = document.querySelector("#favorites-toggle");
+const favoritesPanel = document.querySelector("#favorites-panel");
+const favoritesList = document.querySelector("#favorites-list");
+const favoritesCount = document.querySelector("#favorites-count");
+const closeFavoritesButton = document.querySelector("#close-favorites");
+
+function getFavorites() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter(title => typeof title === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveFavorites(favorites) {
+  try {
+    localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+  } catch {
+    // 브라우저 저장이 불가능해도 현재 페이지 기능은 계속 작동합니다.
+  }
+}
+
+function toggleFavorite(movie) {
+  const favorites = getFavorites();
+  const isSaved = favorites.includes(movie.title);
+  const updated = isSaved
+    ? favorites.filter(title => title !== movie.title)
+    : [movie.title, ...favorites];
+  saveFavorites(updated);
+  renderFavorites();
+  renderFilms();
+}
+
+function renderFavorites() {
+  const favorites = getFavorites();
+  favoritesCount.textContent = String(favorites.length);
+  favoritesList.replaceChildren();
+
+  if (favorites.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "favorites-empty";
+    empty.textContent = "아직 찜한 영화가 없습니다. 영화 카드의 + 버튼을 눌러 담아보세요.";
+    favoritesList.append(empty);
+    return;
+  }
+
+  for (const titleText of favorites) {
+    const movie = movies.find(item => item.title === titleText);
+    if (!movie) continue;
+    const row = document.createElement("div");
+    row.className = "favorite-item";
+    const title = document.createElement("span");
+    title.className = "favorite-title";
+    title.textContent = movie.title;
+    const genreText = document.createElement("small");
+    genreText.textContent = movie.genre;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "favorite-remove";
+    remove.textContent = "삭제";
+    remove.setAttribute("aria-label", movie.title + " 찜 목록에서 삭제");
+    remove.addEventListener("click", () => toggleFavorite(movie));
+    row.append(title, genreText, remove);
+    favoritesList.append(row);
+  }
+}
+
+function openFavorites() {
+  favoritesPanel.hidden = false;
+  favoritesButton.setAttribute("aria-expanded", "true");
+  renderFavorites();
+}
+
+function closeFavorites() {
+  favoritesPanel.hidden = true;
+  favoritesButton.setAttribute("aria-expanded", "false");
+}
+
+favoritesButton.addEventListener("click", () => {
+  if (favoritesPanel.hidden) openFavorites();
+  else closeFavorites();
+});
+closeFavoritesButton.addEventListener("click", closeFavorites);
+
 function renderFilms() {
   const selected = searchMovies(searchInput.value, genre.value);
   films.replaceChildren();
@@ -172,6 +258,16 @@ function renderFilms() {
       card.append(watch);
     }
 
+    const favoriteButton = document.createElement("button");
+    const isFavorite = getFavorites().includes(movie.title);
+    favoriteButton.type = "button";
+    favoriteButton.className = "favorite-add" + (isFavorite ? " is-favorite" : "");
+    favoriteButton.textContent = isFavorite ? "✓ 찜함" : "+ 찜하기";
+    favoriteButton.setAttribute("aria-pressed", String(isFavorite));
+    favoriteButton.setAttribute("aria-label", movie.title + (isFavorite ? " 찜 해제" : " 찜하기"));
+    favoriteButton.addEventListener("click", () => toggleFavorite(movie));
+    card.append(favoriteButton);
+
     films.append(card);
   }
 }
@@ -217,4 +313,5 @@ searchInput.addEventListener("keydown", event => {
   }
 });
 renderSearchHistory();
+renderFavorites();
 renderFilms();
