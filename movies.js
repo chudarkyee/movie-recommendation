@@ -24,3 +24,21 @@ const movies = [
     reason: "노래 속에 이야기의 단서가 담긴 영화를 좋아하는 분께 어울립니다."
   }
 ];
+
+// 제목, 장르, 줄거리, 추천 이유를 대상으로 검색합니다.
+function searchMovies(query = "", selectedGenre = "") {
+  const keyword = query.trim().toLocaleLowerCase("ko-KR");
+
+  return movies.filter(movie => {
+    const matchesGenre = !selectedGenre || movie.genre === selectedGenre;
+    const searchableText = [
+      movie.title,
+      movie.genre,
+      movie.summary,
+      movie.reason
+    ].join(" ").toLocaleLowerCase("ko-KR");
+    const matchesQuery = !keyword || searchableText.includes(keyword);
+
+    return matchesGenre && matchesQuery;
+  });
+}
