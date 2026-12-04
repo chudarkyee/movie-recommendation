@@ -14,6 +14,14 @@ article p { line-height: 1.7; word-break: keep-all; }
 details { padding-top: 12px; border-top: 1px solid #dbd5c7; }
 summary { cursor: pointer; font-weight: 700; }
 
+/* 영화 검색 및 장르 필터 */
+.movie-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.movie-controls label:not(:first-child) { margin-left: 12px; }
+#movie-search { flex: 1 1 260px; min-width: 0; font: inherit; padding: 10px 12px; border: 1px solid #ada597; border-radius: 5px; background: #fffdf8; }
+.movie-controls select { font: inherit; padding: 10px 12px; margin-left: 0; border: 1px solid #ada597; border-radius: 5px; background: #fffdf8; }
+#movie-search:focus-visible, .movie-controls select:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
+.empty-message { grid-column: 1 / -1; padding: 24px; background: #fffdf8; text-align: center; }
+
 /* 첫 화면 */
 .landing-page { background: #f8f3e8; }
 .landing { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; text-align: center; }
