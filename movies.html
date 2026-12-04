@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오늘의 영화관 · 영화 추천</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="movies.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back-link" href="index.html">← 처음 화면으로</a>
+      <h1>오늘의 영화관</h1>
+      <p>어떤 영화가 보고 싶으세요?</p>
+    </header>
+    <section aria-label="영화 추천">
+      <label for="genre">장르 선택</label>
+      <select id="genre"><option value="">모든 장르</option></select>
+      <p id="count" role="status"></p>
+      <div id="films"></div>
+    </section>
+  </main>
+</body>
+</html>
