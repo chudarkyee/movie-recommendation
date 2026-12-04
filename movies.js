@@ -25,13 +25,13 @@ const movies = [
   }
 ];
 
-// 제목, 장르, 줄거리만 검색합니다. 추천 이유는 검색 대상에서 제외합니다.
+// 제목과 장르만 검색합니다. 줄거리와 추천 이유는 검색 대상에서 제외합니다.
 function searchMovies(query = "", selectedGenre = "") {
   const keyword = query.trim().toLocaleLowerCase("ko-KR");
 
   return movies.filter(movie => {
     const matchesGenre = !selectedGenre || movie.genre === selectedGenre;
-    const searchableText = [movie.title, movie.genre, movie.summary]
+    const searchableText = [movie.title, movie.genre]
       .join(" ")
       .toLocaleLowerCase("ko-KR");
     const matchesQuery = !keyword || searchableText.includes(keyword);
