@@ -3,7 +3,9 @@ const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
 
-for (const name of new Set(movies.map(movie => movie.genre))) {
+const genreCategories = ["액션","로맨스","SF","드라마","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄관련","미스터리"];
+
+for (const name of new Set([...genreCategories, ...movies.map(movie => movie.genre)])) {
   genre.add(new Option(name, name));
 }
 
@@ -15,7 +17,9 @@ function renderFilms() {
   if (selected.length === 0) {
     const emptyMessage = document.createElement("p");
     emptyMessage.className = "empty-message";
-    emptyMessage.textContent = "검색 결과가 없습니다. 다른 제목이나 키워드를 입력해 보세요.";
+    emptyMessage.textContent = genre.value && !movies.some(movie => movie.genre === genre.value)
+      ? "아직 " + genre.value + " 장르에 등록된 영화가 없습니다."
+      : "검색 결과가 없습니다. 다른 제목이나 키워드를 입력해 보세요.";
     films.append(emptyMessage);
     return;
   }
