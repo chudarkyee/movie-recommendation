@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #292823; background: #f8f3e8; font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+main { width: min(1080px, 90%); margin: 0 auto; padding: 48px 0; }
+header { border-top: 8px solid #91372d; border-bottom: 1px solid #ada597; padding: 24px 0; margin-bottom: 32px; }
+h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); letter-spacing: -.055em; }
+header p { margin: 12px 0 0; }
+label { font-weight: 700; }
+select { font: inherit; padding: 8px; margin-left: 8px; }
+#count, small { color: #774034; }
+#films { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 24px; }
+article { border-top: 3px solid #91372d; padding: 20px; background: #fffdf8; }
+h2 { margin: 8px 0; }
+article p { line-height: 1.7; word-break: keep-all; }
+details { padding-top: 12px; border-top: 1px solid #dbd5c7; }
+summary { cursor: pointer; font-weight: 700; }
