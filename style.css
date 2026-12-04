@@ -60,3 +60,16 @@ summary { cursor: pointer; font-weight: 700; }
 .genre-arrow { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; background: #91372d; color: #fffdf8; border: 1px solid #91372d; border-radius: 5px; font: inherit; font-size: 1.1rem; cursor: pointer; }
 .genre-arrow:hover { background: #70271f; }
 .genre-arrow:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
+
+/* 최근 검색 기록 */
+.search-history { margin: 18px 0 24px; padding: 16px; background: #efe7d8; border-radius: 6px; }
+.search-history-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.search-history-heading h2 { margin: 0; font-size: 1rem; }
+.search-history-list { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.history-chip { border: 1px solid #ada597; border-radius: 999px; padding: 7px 12px; background: #fffdf8; color: #292823; font: inherit; cursor: pointer; }
+.history-chip:hover { border-color: #91372d; color: #91372d; }
+.clear-history-button { border: 0; background: transparent; color: #774034; font: inherit; font-size: .85rem; text-decoration: underline; cursor: pointer; }
+.clear-history-button[hidden] { display: none; }
+.search-history-empty, .history-note { color: #625b51; font-size: .85rem; }
+.history-note { margin: 10px 0 0; }
+.history-chip:focus-visible, .clear-history-button:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
