@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>오늘의 영화관 · 영화 추천</title>
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="movies.js?v=4" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="movies.js?v=5" defer></script>
+  <script src="app.js?v=8" defer></script>
 </head>
 <body>
   <main>
@@ -26,6 +26,14 @@
           <button type="button" class="genre-arrow" id="genre-next" aria-label="다음 장르" title="다음 장르">❯</button>
         </div>
       </div>
+      <section class="search-history" aria-labelledby="search-history-title">
+        <div class="search-history-heading">
+          <h2 id="search-history-title">최근 검색</h2>
+          <button type="button" id="clear-search-history" class="clear-history-button">기록 지우기</button>
+        </div>
+        <div id="search-history-list" class="search-history-list"></div>
+        <p class="history-note">검색 기록은 이 브라우저에만 저장됩니다.</p>
+      </section>
       <p id="count" role="status" aria-live="polite"></p>
       <div id="films"></div>
     </section>
