@@ -2,8 +2,8 @@ const genre = document.querySelector("#genre");
 const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
-const historyList = document.querySelector("#search-history-list");
-const clearHistoryButton = document.querySelector("#clear-search-history");
+const historyList = document.querySelector("#search-suggestions");
+let searchSuggestionsOpen = false;
 const SEARCH_HISTORY_KEY = "today-cinema-search-history";
 const MAX_SEARCH_HISTORY = 5;
 
@@ -37,30 +37,65 @@ function saveSearchHistory(query) {
 
 function renderSearchHistory() {
   const history = getSearchHistory();
+  const query = searchInput.value.trim().toLocaleLowerCase("ko-KR");
+  const matches = query
+    ? history.filter(item => item.toLocaleLowerCase("ko-KR").includes(query))
+    : history;
   historyList.replaceChildren();
-  clearHistoryButton.hidden = history.length === 0;
+  historyList.hidden = !searchSuggestionsOpen;
 
   if (history.length === 0) {
-    const empty = document.createElement("span");
-    empty.className = "search-history-empty";
-    empty.textContent = "아직 검색 기록이 없습니다. 검색어를 입력하고 Enter를 누르면 기록됩니다.";
+    const empty = document.createElement("p");
+    empty.className = "suggestion-empty";
+    empty.textContent = "검색 기록이 여기에 표시됩니다.";
     historyList.append(empty);
     return;
   }
 
-  for (const query of history) {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "history-chip";
-    button.textContent = query;
-    button.title = query + " 다시 검색";
-    button.addEventListener("click", () => {
-      searchInput.value = query;
-      renderFilms();
-      searchInput.focus();
-    });
-    historyList.append(button);
+  if (matches.length === 0) {
+    const empty = document.createElement("p");
+    empty.className = "suggestion-empty";
+    empty.textContent = "일치하는 최근 검색어가 없습니다.";
+    historyList.append(empty);
+  } else {
+    for (const item of matches) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "history-suggestion";
+      button.innerHTML = '<span class="suggestion-clock" aria-hidden="true">↻</span>';
+      const text = document.createElement("span");
+      text.className = "suggestion-text";
+      text.textContent = item;
+      button.append(text);
+      button.addEventListener("mousedown", event => event.preventDefault());
+      button.addEventListener("click", () => {
+        searchInput.value = item;
+        searchSuggestionsOpen = false;
+        renderSearchHistory();
+        renderFilms();
+        searchInput.focus();
+      });
+      historyList.append(button);
+    }
   }
+
+  const footer = document.createElement("div");
+  footer.className = "suggestion-footer";
+  const clearButton = document.createElement("button");
+  clearButton.type = "button";
+  clearButton.className = "clear-history-button";
+  clearButton.textContent = "검색 기록 지우기";
+  clearButton.addEventListener("mousedown", event => event.preventDefault());
+  clearButton.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(SEARCH_HISTORY_KEY);
+    } catch {
+      // 저장소를 사용할 수 없는 경우에도 UI 기록은 새로 그립니다.
+    }
+    renderSearchHistory();
+  });
+  footer.append(clearButton);
+  historyList.append(footer);
 }
 
 function renderFilms() {
@@ -155,17 +190,30 @@ function moveGenre(direction) {
 document.querySelector("#genre-prev")?.addEventListener("click", () => moveGenre(-1));
 document.querySelector("#genre-next")?.addEventListener("click", () => moveGenre(1));
 genre.addEventListener("change", renderFilms);
-searchInput.addEventListener("input", renderFilms);
-searchInput.addEventListener("keydown", event => {
-  if (event.key === "Enter") saveSearchHistory(searchInput.value);
-});
-clearHistoryButton.addEventListener("click", () => {
-  try {
-    localStorage.removeItem(SEARCH_HISTORY_KEY);
-  } catch {
-    // 저장소를 사용할 수 없는 경우에도 UI 기록은 새로 그립니다.
-  }
+searchInput.addEventListener("focus", () => {
+  searchSuggestionsOpen = true;
   renderSearchHistory();
+});
+searchInput.addEventListener("input", () => {
+  renderFilms();
+  renderSearchHistory();
+});
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    searchSuggestionsOpen = false;
+    renderSearchHistory();
+  }
+});
+searchInput.addEventListener("blur", () => {
+  searchSuggestionsOpen = false;
+  renderSearchHistory();
+});
+searchInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    saveSearchHistory(searchInput.value);
+    searchSuggestionsOpen = false;
+    renderSearchHistory();
+  }
 });
 renderSearchHistory();
 renderFilms();
