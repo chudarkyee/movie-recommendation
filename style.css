@@ -796,3 +796,55 @@ body.movie-modal-open { overflow: hidden; }
   .modal-film-fact { grid-template-columns: 75px minmax(0, 1fr); gap: 8px; }
   .modal-film-fact-label, .modal-film-fact-value { font-size: .8rem; }
 }
+
+
+/* 헤더 제목 옆 랜덤 영화 추천 버튼 */
+.page-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.page-title-row h1 {
+  min-width: 0;
+}
+.random-recommend-button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border: 1px solid #91372d;
+  border-radius: 8px;
+  background: #91372d;
+  color: #fffdf8;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease;
+}
+.random-recommend-button:hover {
+  transform: translateY(-2px);
+  background: #70271f;
+}
+.random-recommend-button:focus-visible {
+  outline: 3px solid #b87969;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .page-title-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .random-recommend-button {
+    padding: 9px 12px;
+    font-size: .82rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .random-recommend-button { transition: none; }
+}
