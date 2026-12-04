@@ -633,3 +633,9 @@ body.movie-modal-open { overflow: hidden; }
   .poster-open-button .movie-poster { transition: none; }
   .movie-modal-window { animation: none; }
 }
+
+
+/* 찜 목록 버튼을 영화 카드와 약 2mm 간격으로 분리합니다. */
+.movie-page main {
+  padding-bottom: 0;
+}
