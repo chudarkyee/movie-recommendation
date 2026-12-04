@@ -485,7 +485,7 @@ function showRandomRecommendations() {
     const details = document.createElement("button");
     details.type = "button";
     details.className = "random-recommend-details";
-    details.textContent = "영화 정보 보기";
+    details.textContent = "상세정보";
     details.addEventListener("click", () => openMovieModal(movie, details));
 
     card.append(closeCard, number, poster, title, reason, details);
