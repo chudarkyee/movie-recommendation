@@ -502,3 +502,14 @@ header p {
 #films .movie-actions .favorite-add {
   margin-top: 0;
 }
+
+
+/* IMDb 평점을 0.5점 단위 별로 표시 */
+.imdb-stars { display: inline-flex; letter-spacing: .02em; }
+.imdb-stars .half-star {
+  background: linear-gradient(90deg, #d59b2a 50%, #b8ad9c 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.imdb-stars .empty-star { color: #b8ad9c; }
