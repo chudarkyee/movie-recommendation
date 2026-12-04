@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>오늘의 영화관 · 영화 추천</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="movies.js?v=4" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
   <main>
@@ -20,7 +20,11 @@
         <label for="movie-search">영화 검색</label>
         <input id="movie-search" type="search" placeholder="영화 제목이나 키워드 입력" autocomplete="off">
         <label for="genre">장르 선택</label>
-        <select id="genre"><option value="">모든 장르</option></select>
+        <div class="genre-navigation">
+          <button type="button" class="genre-arrow" id="genre-prev" aria-label="이전 장르" title="이전 장르">❮</button>
+          <select id="genre"><option value="">모든 장르</option></select>
+          <button type="button" class="genre-arrow" id="genre-next" aria-label="다음 장르" title="다음 장르">❯</button>
+        </div>
       </div>
       <p id="count" role="status" aria-live="polite"></p>
       <div id="films"></div>
