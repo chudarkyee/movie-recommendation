@@ -84,3 +84,17 @@ summary { cursor: pointer; font-weight: 700; }
 .search-history-empty, .history-note { color: #625b51; font-size: .85rem; }
 .history-note { margin: 10px 0 0; }
 .history-chip:focus-visible, .clear-history-button:focus-visible { outline: 3px solid #91372d; outline-offset: 2px; }
+
+
+/* 검색창 아래에 표시되는 최근 검색어 자동완성 */
+.search-box { position: relative; flex: 1 1 260px; min-width: 0; }
+#movie-search { width: 100%; }
+.search-suggestions { position: absolute; z-index: 20; top: calc(100% + 2px); left: 0; right: 0; overflow: hidden; background: #fffdf8; border: 1px solid #ada597; border-radius: 6px; box-shadow: 0 8px 20px rgba(41, 40, 35, .16); }
+.search-suggestions[hidden] { display: none; }
+.history-suggestion { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 14px; border: 0; background: transparent; color: #292823; text-align: left; font: inherit; cursor: pointer; }
+.history-suggestion:hover, .history-suggestion:focus-visible { background: #efe7d8; outline: none; }
+.suggestion-clock { color: #774034; font-size: 1.1rem; }
+.suggestion-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggestion-empty { margin: 0; padding: 14px; color: #625b51; font-size: .9rem; }
+.suggestion-footer { display: flex; justify-content: flex-end; padding: 8px 12px; border-top: 1px solid #dbd5c7; background: #f8f3e8; }
+.clear-history-button { border: 0; background: transparent; color: #774034; font: inherit; font-size: .85rem; cursor: pointer; }
