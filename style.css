@@ -259,3 +259,31 @@ header p {
     transform: none;
   }
 }
+
+
+/* 영화별 작은 찜 버튼 */
+.favorite-add { display: inline-flex; align-items: center; justify-content: center; gap: 4px; margin-top: 14px; padding: 6px 10px; border: 1px solid #c9bdab; border-radius: 999px; background: #fffdf8; color: #774034; font: inherit; font-size: .82rem; cursor: pointer; }
+.favorite-add:hover { border-color: #91372d; color: #91372d; }
+.favorite-add.is-favorite { border-color: #91372d; background: #91372d; color: #fffdf8; }
+.favorite-add:focus-visible, .favorites-toggle:focus-visible { outline: 3px solid #91372d; outline-offset: 3px; }
+
+/* 화면 오른쪽 아래 찜 목록 버튼과 목록 패널 */
+.favorites-toggle { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 13px 18px; border: 0; border-radius: 999px; background: #91372d; color: #fffdf8; font: inherit; font-weight: 700; box-shadow: 0 5px 18px rgba(41, 40, 35, .22); cursor: pointer; }
+.favorites-toggle:hover { background: #70271f; }
+.favorites-count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 999px; background: #fffdf8; color: #91372d; font-size: .78rem; }
+.favorites-panel { position: fixed; z-index: 39; right: 24px; bottom: 84px; width: min(360px, calc(100vw - 32px)); max-height: min(65vh, 520px); overflow: auto; padding: 18px; border: 1px solid #e0d3c2; border-radius: 14px; background: #fffdf8; box-shadow: 0 10px 32px rgba(41, 40, 35, .2); }
+.favorites-panel[hidden] { display: none; }
+.favorites-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #e8dfd2; }
+.favorites-panel-heading h2 { margin: 0; font-size: 1.15rem; }
+.close-favorites { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #efe7d8; color: #292823; font-size: 1.4rem; cursor: pointer; }
+.favorites-list { display: grid; gap: 10px; padding-top: 12px; }
+.favorite-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee6d9; }
+.favorite-title { font-weight: 700; overflow-wrap: anywhere; }
+.favorite-item small { color: #774034; }
+.favorite-remove { border: 1px solid #d3c5b3; border-radius: 5px; padding: 5px 8px; background: transparent; color: #774034; font: inherit; font-size: .8rem; cursor: pointer; }
+.favorite-remove:hover { border-color: #91372d; color: #91372d; }
+.favorites-empty { margin: 0; color: #62594f; font-size: .9rem; line-height: 1.7; }
+@media (max-width: 600px) {
+  .favorites-toggle { right: 16px; bottom: 16px; }
+  .favorites-panel { right: 16px; bottom: 76px; }
+}
