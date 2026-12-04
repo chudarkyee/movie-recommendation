@@ -304,7 +304,7 @@ function renderFilms() {
   if (selected.length === 0) {
     const emptyMessage = document.createElement("p");
     emptyMessage.className = "empty-message";
-    emptyMessage.textContent = genre.value && !movies.some(movie => movie.genre === genre.value)
+    emptyMessage.textContent = genre.value && !movies.some(movie => (movie.genres || [movie.genre]).includes(genre.value))
       ? "아직 " + genre.value + " 장르에 등록된 영화가 없습니다."
       : "검색 결과가 없습니다. 다른 제목이나 키워드를 입력해 보세요.";
     films.append(emptyMessage);
