@@ -848,3 +848,11 @@ body.movie-modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .random-recommend-button { transition: none; }
 }
+
+
+/* 버튼 모서리를 iPhone UI처럼 부드러운 12px 곡률로 통일 */
+body button:not(.favorites-count),
+body a.watch-button,
+body a.start-button {
+  border-radius: 12px;
+}
