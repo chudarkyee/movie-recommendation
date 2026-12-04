@@ -910,3 +910,10 @@ body.recommendation-modal-open{overflow:hidden}
   outline: 2px solid #91372d;
   outline-offset: 3px;
 }
+
+
+/* 영화 보기와 찜하기 버튼은 같은 곡률을 사용합니다. */
+#films .watch-button,
+#films .favorite-add {
+  border-radius: 12px !important;
+}
