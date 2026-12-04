@@ -458,3 +458,26 @@ header p {
     transition: none;
   }
 }
+
+
+/* IMDb 영화 평점: 제목 바로 아래 */
+.imdb-rating {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 5px;
+  color: #5f4a35;
+  font-size: .88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.imdb-rating:hover { color: #91372d; }
+.imdb-stars { color: #d59b2a; font-size: 1rem; }
+.imdb-rating-source {
+  margin-left: 3px;
+  color: #8a7768;
+  font-size: .76rem;
+  font-weight: 500;
+}
+.imdb-rating:focus-visible { outline: 2px solid #91372d; outline-offset: 3px; border-radius: 3px; }
