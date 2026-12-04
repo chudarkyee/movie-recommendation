@@ -922,3 +922,78 @@ body.recommendation-modal-open{overflow:hidden}
 .random-recommend-favorite:hover,.random-recommend-favorite.is-favorite{border-color:#91372d;background:#91372d;color:#fffdf8}
 .random-recommend-favorite:focus-visible{outline:3px solid #b87969;outline-offset:3px}
 @media(max-width:760px){.random-recommend-favorite{grid-column:2}}
+
+
+/* 전 페이지 박스에 스쿼클 곡률 적용 */
+@supports (corner-shape: squircle) {
+  * {
+    corner-shape: squircle;
+  }
+}
+
+/* 보기와 찜하기 버튼은 같은 너비와 높이 */
+#films .movie-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 12px;
+}
+
+#films .movie-actions .watch-button,
+#films .movie-actions .favorite-add {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 12px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: .82rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  #films .movie-actions {
+    gap: 8px;
+  }
+
+  #films .movie-actions .watch-button,
+  #films .movie-actions .favorite-add {
+    padding-inline: 6px;
+    font-size: .74rem;
+  }
+}
+
+/* X 닫기 컨트롤은 곡선 사각형 대신 완전한 원 */
+#close-favorites,
+#close-recommendation-modal,
+#close-movie-modal,
+.random-recommend-card-close {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  aspect-ratio: 1;
+  border-radius: 50% !important;
+  corner-shape: round;
+  line-height: 1;
+}
+
+.random-recommend-card-close {
+  flex-basis: 32px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+}
