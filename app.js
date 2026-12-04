@@ -43,6 +43,7 @@ function renderSearchHistory() {
     : history;
   historyList.replaceChildren();
   historyList.hidden = !searchSuggestionsOpen;
+  searchInput.setAttribute("aria-expanded", String(searchSuggestionsOpen));
 
   if (history.length === 0) {
     const empty = document.createElement("p");
