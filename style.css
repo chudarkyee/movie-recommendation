@@ -917,3 +917,8 @@ body.recommendation-modal-open{overflow:hidden}
 #films .favorite-add {
   border-radius: 12px !important;
 }
+
+.random-recommend-favorite{width:100%;margin-top:8px;padding:10px 12px;border:1px solid #d8c8b8;border-radius:7px;background:transparent;color:#76594d;font:inherit;font-size:.85rem;font-weight:750;cursor:pointer}
+.random-recommend-favorite:hover,.random-recommend-favorite.is-favorite{border-color:#91372d;background:#91372d;color:#fffdf8}
+.random-recommend-favorite:focus-visible{outline:3px solid #b87969;outline-offset:3px}
+@media(max-width:760px){.random-recommend-favorite{grid-column:2}}
