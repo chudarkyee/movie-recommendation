@@ -997,3 +997,23 @@ body.recommendation-modal-open{overflow:hidden}
   min-width: 32px;
   min-height: 32px;
 }
+
+
+/* 모든 영화 보기·찜하기 버튼 높이를 인터스텔라 카드 기준으로 고정 */
+:root {
+  --movie-action-height: 44px;
+}
+
+#films .movie-actions .watch-button,
+#films .movie-actions .favorite-add,
+.random-recommend-favorite {
+  box-sizing: border-box;
+  height: var(--movie-action-height) !important;
+  min-height: var(--movie-action-height) !important;
+  max-height: var(--movie-action-height) !important;
+  padding-block: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
