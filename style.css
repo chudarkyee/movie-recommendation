@@ -1017,3 +1017,20 @@ body.recommendation-modal-open{overflow:hidden}
   justify-content: center;
   line-height: 1.2;
 }
+
+
+/* 카드 높이를 맞추고 보기·찜하기 줄을 각 카드 바닥에 정렬 */
+#films {
+  align-items: stretch;
+}
+
+#films article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+#films .movie-actions {
+  margin-top: auto;
+  padding-top: 16px;
+}
