@@ -1034,3 +1034,19 @@ body.recommendation-modal-open{overflow:hidden}
   margin-top: auto;
   padding-top: 16px;
 }
+
+
+/* 카드 안에서 설명 영역을 늘려 버튼 줄을 같은 하단선에 맞춤 */
+#films article {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 390px;
+}
+
+#films article > p {
+  margin-bottom: 0;
+}
+
+#films .movie-actions {
+  align-self: end;
+}
