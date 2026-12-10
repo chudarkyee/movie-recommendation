@@ -158,7 +158,8 @@ function openMovieModal(movie, trigger) {
   ratingRow.className = "modal-rating-row";
   const ratingLabel = document.createElement("span");
   ratingLabel.className = "modal-rating-label";
-  ratingLabel.textContent = "IMDb 평점";
+  const hasRating = Number.isFinite(movie.imdbRating) && movie.imdbRating >= 0 && movie.imdbRating <= 10;
+  ratingLabel.textContent = hasRating ? "IMDb 평점" : "IMDb 평점 준비 중";
   const stars = document.createElement("span");
   stars.className = "imdb-stars modal-imdb-stars";
   const roundedRating = Math.round((movie.imdbRating / 2) * 2) / 2;
@@ -173,7 +174,8 @@ function openMovieModal(movie, trigger) {
     stars.append(star);
   }
   stars.setAttribute("aria-label", "IMDb 평점 별 " + roundedRating.toFixed(1) + " / 5");
-  ratingRow.append(ratingLabel, stars);
+  ratingRow.append(ratingLabel);
+  if (hasRating) ratingRow.append(stars);
 
   const recommendation = addModalSection("WHY THIS FILM", "이 영화를 추천하는 이유", movie.recommendationReason, "modal-recommendation");
   const story = addModalSection("THE STORY", "어떤 이야기인가요?", movie.summary, "modal-story");
@@ -335,11 +337,14 @@ function renderFilms() {
     category.textContent = (Array.isArray(movie.genres) ? movie.genres : [movie.genre]).filter(Boolean).join(" · ");
     const title = document.createElement("h2");
     title.textContent = movie.title;
-    const rating = document.createElement("a");
+    const hasRating = Number.isFinite(movie.imdbRating) && movie.imdbRating >= 0 && movie.imdbRating <= 10;
+    const rating = document.createElement(hasRating && movie.imdbId ? "a" : "span");
     rating.className = "imdb-rating";
-    rating.href = "https://www.imdb.com/title/" + movie.imdbId + "/";
-    rating.target = "_blank";
-    rating.rel = "noopener noreferrer";
+    if (hasRating && movie.imdbId) {
+      rating.href = "https://www.imdb.com/title/" + movie.imdbId + "/";
+      rating.target = "_blank";
+      rating.rel = "noopener noreferrer";
+    }
     const stars = document.createElement("span");
     stars.className = "imdb-stars";
     const ratingOutOfFive = Math.round((movie.imdbRating / 2) * 2) / 2;
@@ -361,7 +366,8 @@ function renderFilms() {
       stars.append(star);
     }
     stars.setAttribute("aria-label", "IMDb 평점 " + ratingOutOfFive.toFixed(1) + "점, 5점 만점");
-    rating.append(stars);
+    if (hasRating) rating.append(stars);
+    else rating.textContent = "평점 준비 중";
     const summary = document.createElement("p");
     summary.textContent = movie.summary;
     const heading = document.createElement("div");
