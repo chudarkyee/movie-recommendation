@@ -1050,3 +1050,6 @@ body.recommendation-modal-open{overflow:hidden}
 #films .movie-actions {
   align-self: end;
 }
+
+/* 시청처 확인 및 추가 OTT 버튼 */
+.watch-button.ott { background: #76594d; color: #fff; }
