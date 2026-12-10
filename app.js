@@ -139,7 +139,8 @@ function addModalSection(labelText, headingText, bodyText, className) {
 function openMovieModal(movie, trigger) {
   lastPosterTrigger = trigger;
   movieModalTitle.textContent = movie.title;
-  movieModalPoster.src = movie.poster || "";
+  movieModalPoster.onerror = () => { movieModalPoster.onerror = null; movieModalPoster.src = pendingPoster; };
+  movieModalPoster.src = movie.poster || pendingPoster;
   movieModalPoster.alt = movie.title + " 영화 포스터";
   movieModalPoster.hidden = !movie.poster;
   movieModalContent.replaceChildren();
@@ -389,9 +390,7 @@ function renderFilms() {
       poster.loading = "lazy";
       poster.referrerPolicy = "no-referrer";
       poster.addEventListener("error", () => {
-        frame.classList.add("poster-unavailable");
-        posterButton.remove();
-        frame.textContent = "포스터 없음";
+        poster.src = pendingPoster;
       }, { once: true });
       posterButton.append(poster);
       posterButton.addEventListener("click", () => openMovieModal(movie, posterButton));
@@ -412,12 +411,12 @@ function renderFilms() {
       const watch = document.createElement("a");
       watch.className = "watch-button";
       watch.style.borderRadius = "12px";
-      watch.classList.add(movie.streaming.platform === "Netflix" ? "netflix" : "disney");
+      watch.classList.add(movie.streaming.platform === "Netflix" ? "netflix" : movie.streaming.platform === "Disney+" ? "disney" : "ott");
       watch.href = movie.streaming.url;
       watch.target = "_blank";
       watch.rel = "noopener noreferrer";
-      watch.textContent = movie.streaming.platform + "에서 보기 ↗";
-      watch.setAttribute("aria-label", movie.title + " — " + movie.streaming.platform + "에서 보기 (새 탭)");
+      watch.textContent = movie.streaming.platform === "OTT" ? "OTT 확인 ↗" : movie.streaming.platform + "에서 보기 ↗";
+      watch.setAttribute("aria-label", movie.title + " — " + (movie.streaming.platform === "OTT" ? "시청 가능 OTT 확인" : movie.streaming.platform + "에서 보기") + " (새 탭)");
       actions.append(watch);
     }
 
@@ -493,7 +492,8 @@ function showRandomRecommendations() {
 
     const poster = document.createElement("img");
     poster.className = "random-recommend-poster";
-    poster.src = movie.poster || "";
+    poster.addEventListener("error", () => { poster.src = pendingPoster; }, { once: true });
+    poster.src = movie.poster || pendingPoster;
     poster.alt = movie.title + " 포스터";
     poster.loading = "lazy";
     poster.referrerPolicy = "no-referrer";
