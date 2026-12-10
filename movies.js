@@ -2,16 +2,7 @@
 const pendingPoster = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="#ede5d6"/><rect x="55" y="78" width="90" height="62" rx="6" fill="none" stroke="#9b8877" stroke-width="3"/><path d="M55 98h90M68 78l15 20m16-20 15 20m16-20 15 20" fill="none" stroke="#9b8877" stroke-width="3"/><text x="100" y="175" font-size="15" text-anchor="middle" fill="#76594d">포스터 준비 중</text><text x="100" y="198" font-size="12" text-anchor="middle" fill="#76594d">상세정보</text></svg>');
 
 const movies = [
-  {
-    title: "리틀 포레스트", genres: ["드라마"], imdbRating: 7.3, imdbId: "tt6083230",
-    releaseYear: 2018, releaseDate: "2018.02.28", runtime: 103, director: "임순례",
-    cast: ["김태리", "류준열", "문소리", "진기주"],
-    poster: "https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2018/01/30/2b0ee5b7-93e9-4d22-8024-9b6e110f09f7.jpg",
-    posterSource: "https://enews.imbc.com/News/RetrieveNewsInfo/226160",
-    streaming: { platform: "Netflix", url: "https://www.netflix.com/kr/title/80990397" },
-    summary: "혜원은 도시 생활을 접고 고향으로 돌아와 사계절을 보내며 직접 밥을 짓고 친구들과 다시 만난다.",
-    recommendationReason: "바쁜 일상에서 잠시 벗어나 자연의 흐름과 소소한 생활의 가치를 느끼게 하는 영화입니다. 음식과 계절을 아름답게 담아내며, 잔잔한 분위기 속에서 자신을 돌아보고 싶을 때 잘 어울립니다.",
-  },
+
   {
     title: "인터스텔라", genres: ["SF"], imdbRating: 8.7, imdbId: "tt0816692",
     releaseYear: 2014, releaseDate: "2014.11.06", runtime: 169, director: "크리스토퍼 놀란",
