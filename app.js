@@ -9,7 +9,7 @@ let searchSuggestionsOpen = false;
 const SEARCH_HISTORY_KEY = "today-cinema-search-history";
 const MAX_SEARCH_HISTORY = 5;
 
-const genreCategories = ["액션","로맨스","SF","드라마","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄","미스터리"];
+const genreCategories = ["액션","로맨스","SF","전쟁","공포/스릴러","코미디","애니메이션","역사","다큐멘터리","범죄","미스터리"];
 
 // 모든 장르는 기본 옵션으로 유지하고 한글 → 영문 → 숫자 순으로 정렬합니다.
 const genreCollator = new Intl.Collator("ko-KR", { numeric: true, sensitivity: "base" });
