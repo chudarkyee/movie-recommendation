@@ -26,237 +26,432 @@ const movies = [
   },
   {
     title: "남한산성", genres: ["역사","전쟁","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 6.8, imdbId: "tt7160176",
+    releaseYear: 2017, runtime: 140, director: "황동혁",
+    cast: ["김윤석","이병헌","박해일"],
+    poster: "https://images.metahub.space/poster/medium/tt7160176/img",
+    posterSource: "https://www.imdb.com/title/tt7160176/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/namhansanseong" },
+    summary: "병자호란 당시 인조와 조정이 남한산성으로 피신한다. 고립된 상황에서 최명길과 김상헌은 나라를 지킬 방법을 두고 대립한다.",
+    recommendationReason: "전쟁 자체보다 위기 속에서 서로 다른 신념이 충돌하는 모습을 깊이 있게 다룹니다."
   },
   {
     title: "명량", genres: ["역사","전쟁","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.1, imdbId: "tt3541262",
+    releaseYear: 2014, runtime: 126, director: "김한민",
+    cast: ["최민식","류승룡","조진웅"],
+    poster: "https://images.metahub.space/poster/medium/tt3541262/img",
+    posterSource: "https://www.imdb.com/title/tt3541262/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-admiral-roaring-currents" },
+    summary: "이순신은 크게 열세인 조선 수군을 이끌고 명량 해협에서 일본 수군에 맞선다.",
+    recommendationReason: "압도적인 열세를 극복하는 전략과 리더십, 긴장감 넘치는 해전 연출이 인상적입니다."
   },
   {
     title: "택시운전사", genres: ["역사"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.9, imdbId: "tt6878038",
+    releaseYear: 2017, runtime: 138, director: "장훈",
+    cast: ["송강호","토마스 크레취만","유해진"],
+    poster: "https://images.metahub.space/poster/medium/tt6878038/img",
+    posterSource: "https://www.imdb.com/title/tt6878038/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/taegsiunjeonsa" },
+    summary: "서울의 택시기사 만섭은 독일 기자를 태우고 1980년 광주로 향한다. 현지에서 마주한 현실은 그의 선택을 바꾼다.",
+    recommendationReason: "평범한 시민의 시선을 통해 역사적 사건과 책임의 의미를 생각하게 합니다."
   },
   {
     title: "그녀", genres: ["SF","로맨스"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8, imdbId: "tt1798709",
+    releaseYear: 2013, runtime: 126, director: "스파이크 존즈",
+    cast: ["호아킨 피닉스","스칼릿 조핸슨","에이미 애덤스"],
+    poster: "https://images.metahub.space/poster/medium/tt1798709/img",
+    posterSource: "https://www.imdb.com/title/tt1798709/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/her" },
+    summary: "외로운 대필 작가 테오도르는 인공지능 운영체제 사만다와 대화하며 특별한 관계를 맺는다.",
+    recommendationReason: "인공지능 시대의 사랑과 외로움, 관계의 본질을 섬세하게 탐구합니다."
   },
   {
     title: "어벤져스", genres: ["SF","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8, imdbId: "tt0848228",
+    releaseYear: 2012, runtime: 143, director: "조스 웨던",
+    cast: ["로버트 다우니 주니어","크리스 에반스","스칼릿 조핸슨"],
+    poster: "https://images.metahub.space/poster/medium/tt0848228/img",
+    posterSource: "https://www.imdb.com/title/tt0848228/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-avengers" },
+    summary: "로키의 위협에 맞서기 위해 서로 다른 능력과 성격을 지닌 영웅들이 한 팀으로 모인다.",
+    recommendationReason: "개성 강한 영웅들의 갈등과 협력, 대규모 액션을 함께 즐길 수 있습니다."
   },
   {
     title: "인셉션", genres: ["SF","액션","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.8, imdbId: "tt1375666",
+    releaseYear: 2010, runtime: 148, director: "크리스토퍼 놀란",
+    cast: ["레오나르도 디카프리오","조셉 고든 레빗","엘리엇 페이지"],
+    poster: "https://images.metahub.space/poster/medium/tt1375666/img",
+    posterSource: "https://www.imdb.com/title/tt1375666/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/inception" },
+    summary: "타인의 꿈에 들어가는 코브는 정보를 훔치는 대신 한 사람의 무의식에 생각을 심는 임무를 맡는다.",
+    recommendationReason: "여러 층위의 꿈과 시간 구조를 따라가며 퍼즐을 푸는 재미가 뛰어납니다."
   },
   {
     title: "매트릭스", genres: ["SF","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.7, imdbId: "tt0133093",
+    releaseYear: 1999, runtime: 136, director: "라나 워쇼스키, 릴리 워쇼스키",
+    cast: ["키아누 리브스","로런스 피시번","캐리 앤 모스"],
+    poster: "https://images.metahub.space/poster/medium/tt0133093/img",
+    posterSource: "https://www.imdb.com/title/tt0133093/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-matrix" },
+    summary: "해커 네오는 자신이 살아온 세계에 숨겨진 진실을 알게 되고 현실을 되찾기 위한 싸움에 뛰어든다.",
+    recommendationReason: "현실과 가상 세계에 관한 철학적 질문을 독창적인 액션과 결합한 작품입니다."
   },
   {
     title: "센과 치히로의 행방불명", genres: ["애니메이션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.6, imdbId: "tt0245429",
+    releaseYear: 2001, runtime: 125, director: "미야자키 하야오",
+    cast: ["히이라기 루미","이리노 미유","나츠키 마리"],
+    poster: "https://images.metahub.space/poster/medium/tt0245429/img",
+    posterSource: "https://www.imdb.com/title/tt0245429/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/sengwa-cihiroyi-haengbangbulmyeong" },
+    summary: "치히로는 부모와 함께 신비한 세계에 들어갔다가 홀로 남게 되고, 부모를 구하기 위해 온천장에서 일한다.",
+    recommendationReason: "풍부한 상상력과 치히로의 성장을 통해 용기와 정체성의 의미를 느낄 수 있습니다."
   },
   {
     title: "너의 이름은.", genres: ["애니메이션","로맨스"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.4, imdbId: "tt5311514",
+    releaseYear: 2016, runtime: 106, director: "신카이 마코토",
+    cast: ["카미키 류노스케","카미시라이시 모네"],
+    poster: "https://images.metahub.space/poster/medium/tt5311514/img",
+    posterSource: "https://www.imdb.com/title/tt5311514/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/neoyi-ireumeun" },
+    summary: "도쿄의 소년 타키와 시골의 소녀 미츠하는 서로의 몸이 바뀌는 기묘한 경험을 하며 연결된다.",
+    recommendationReason: "아름다운 배경과 음악, 시간과 인연을 엮은 로맨스가 긴 여운을 남깁니다."
   },
   {
     title: "하울의 움직이는 성", genres: ["애니메이션","로맨스"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.2, imdbId: "tt0347149",
+    releaseYear: 2004, runtime: 119, director: "미야자키 하야오",
+    cast: ["바이쇼 치에코","기무라 타쿠야","미와 아키히로"],
+    poster: "https://images.metahub.space/poster/medium/tt0347149/img",
+    posterSource: "https://www.imdb.com/title/tt0347149/",
+    streaming: { platform: "OTT", url: "https://movie.minmins.kr/ko/movie/4935/" },
+    summary: "저주로 노인의 모습이 된 소피는 마법사 하울의 움직이는 성에 머물며 새로운 삶을 시작한다.",
+    recommendationReason: "환상적인 세계관 속에서 외모와 편견, 사랑과 전쟁의 의미를 돌아보게 합니다."
   },
   {
     title: "인사이드 아웃", genres: ["애니메이션","코미디"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt2096673",
+    releaseYear: 2015, runtime: 95, director: "피트 닥터",
+    cast: ["에이미 포엘러","필리스 스미스","빌 헤이더"],
+    poster: "https://images.metahub.space/poster/medium/tt2096673/img",
+    posterSource: "https://www.imdb.com/title/tt2096673/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/inside-out" },
+    summary: "이사로 혼란을 겪는 라일리의 머릿속에서 기쁨과 슬픔이 감정 본부를 벗어나면서 모험이 시작된다.",
+    recommendationReason: "슬픔을 포함한 모든 감정이 필요한 이유를 유쾌하고 따뜻하게 전달합니다."
   },
   {
     title: "쿵푸팬더", genres: ["애니메이션","액션","코미디"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.6, imdbId: "tt0441773",
+    releaseYear: 2008, runtime: 90, director: "마크 오스본, 존 스티븐슨",
+    cast: ["잭 블랙","더스틴 호프먼","안젤리나 졸리"],
+    poster: "https://images.metahub.space/poster/medium/tt0441773/img",
+    posterSource: "https://www.imdb.com/title/tt0441773/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/kung-fu-panda" },
+    summary: "쿵푸를 동경하는 팬더 포가 뜻밖에 용의 전사로 선택되어 수련과 도전에 나선다.",
+    recommendationReason: "코믹한 액션과 자신의 가능성을 믿는다는 메시지가 조화를 이룹니다."
   },
   {
     title: "덩케르크", genres: ["전쟁","역사","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.8, imdbId: "tt5013056",
+    releaseYear: 2017, runtime: 107, director: "크리스토퍼 놀란",
+    cast: ["핀 화이트헤드","톰 하디","마크 라이런스"],
+    poster: "https://images.metahub.space/poster/medium/tt5013056/img",
+    posterSource: "https://www.imdb.com/title/tt5013056/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/dunkirk" },
+    summary: "제2차 세계대전 중 덩케르크 해안에 고립된 연합군의 철수를 위해 군인과 민간인이 힘을 모은다.",
+    recommendationReason: "육지와 바다, 하늘의 시점을 교차시키는 연출과 생존의 긴박함이 돋보입니다."
   },
   {
     title: "인천상륙작전", genres: ["전쟁","역사","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 6.2, imdbId: "tt4939066",
+    releaseYear: 2016, runtime: 115, director: "이재한",
+    cast: ["이정재","이범수","리암 니슨"],
+    poster: "https://images.metahub.space/poster/medium/tt4939066/img",
+    posterSource: "https://www.imdb.com/title/tt4939066/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/inceonsangryugjagjeon" },
+    summary: "한국전쟁 중 인천상륙작전을 앞두고 해군 첩보부대가 위험한 정보 수집 임무에 나선다.",
+    recommendationReason: "역사적 작전의 이면에 놓인 인물들의 헌신과 긴장감을 살펴볼 수 있습니다."
   },
   {
     title: "1917", genres: ["전쟁","역사","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.2, imdbId: "tt8579674",
+    releaseYear: 2019, runtime: 119, director: "샘 멘데스",
+    cast: ["조지 매케이","딘 찰스 채프먼"],
+    poster: "https://images.metahub.space/poster/medium/tt8579674/img",
+    posterSource: "https://www.imdb.com/title/tt8579674/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/1917" },
+    summary: "제1차 세계대전 중 두 병사는 동료들을 위험에서 구하기 위한 메시지를 전달하는 임무를 맡는다.",
+    recommendationReason: "끊김 없는 듯한 촬영 방식이 전쟁터를 함께 걷는 듯한 몰입감을 선사합니다."
   },
   {
     title: "태극기 휘날리며", genres: ["전쟁","역사","액션"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8, imdbId: "tt0386064",
+    releaseYear: 2004, runtime: 148, director: "강제규",
+    cast: ["장동건","원빈","이은주"],
+    poster: "https://images.metahub.space/poster/medium/tt0386064/img",
+    posterSource: "https://www.imdb.com/title/tt0386064/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/taegeuggi-hwinalrimyeo" },
+    summary: "한국전쟁으로 전선에 내몰린 형 진태와 동생 진석은 서로를 지키려 하지만 전쟁은 형제의 관계를 흔든다.",
+    recommendationReason: "전쟁의 비극을 가족의 관계로 보여주며 분단과 희생의 의미를 생각하게 합니다."
   },
   {
     title: "쇼생크 탈출", genres: ["범죄"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 9.3, imdbId: "tt0111161",
+    releaseYear: 1994, runtime: 142, director: "프랭크 다라본트",
+    cast: ["팀 로빈스","모건 프리먼"],
+    poster: "https://images.metahub.space/poster/medium/tt0111161/img",
+    posterSource: "https://www.imdb.com/title/tt0111161/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/syosaengkeu-talcul" },
+    summary: "억울하게 수감된 은행가 앤디는 쇼생크 교도소에서 레드와 우정을 쌓고 희망을 잃지 않으려 노력한다.",
+    recommendationReason: "자유와 희망, 오랜 우정의 가치를 진정성 있게 전달하는 작품입니다."
   },
   {
     title: "어느 가족", genres: ["범죄"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.9, imdbId: "tt8075192",
+    releaseYear: 2018, runtime: 121, director: "고레에다 히로카즈",
+    cast: ["릴리 프랭키","안도 사쿠라","마츠오카 마유"],
+    poster: "https://images.metahub.space/poster/medium/tt8075192/img",
+    posterSource: "https://www.imdb.com/title/tt8075192/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/eoneu-gajog" },
+    summary: "가난하지만 서로를 의지하며 살아가는 가족이 어린 소녀를 데려오면서 그들의 삶과 관계에 변화가 생긴다.",
+    recommendationReason: "혈연과 제도만으로 설명하기 어려운 가족의 의미를 차분하게 질문합니다."
   },
   {
     title: "곡성", genres: ["공포/스릴러","미스터리"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.4, imdbId: "tt5215952",
+    releaseYear: 2016, runtime: 156, director: "나홍진",
+    cast: ["곽도원","황정민","천우희","쿠니무라 준"],
+    poster: "https://images.metahub.space/poster/medium/tt5215952/img",
+    posterSource: "https://www.imdb.com/title/tt5215952/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-wailing" },
+    summary: "낯선 외지인이 나타난 마을에서 기이한 사건이 이어지고 경찰 종구는 가족을 지키기 위해 진실을 쫓는다.",
+    recommendationReason: "불확실한 단서와 민속적 공포가 어우러져 관람 후에도 다양한 해석을 가능하게 합니다."
   },
   {
     title: "겟 아웃", genres: ["공포/스릴러","미스터리"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.8, imdbId: "tt5052448",
+    releaseYear: 2017, runtime: 103, director: "조던 필",
+    cast: ["다니엘 칼루야","앨리슨 윌리엄스"],
+    poster: "https://images.metahub.space/poster/medium/tt5052448/img",
+    posterSource: "https://www.imdb.com/title/tt5052448/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/get-out" },
+    summary: "크리스는 여자친구의 부모를 만나러 갔다가 가족과 주변 사람들의 행동에서 이상한 분위기를 감지한다.",
+    recommendationReason: "사회적 편견에 대한 풍자를 심리적 긴장과 결합한 독창적인 스릴러입니다."
   },
   {
     title: "유전", genres: ["공포/스릴러","미스터리"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.3, imdbId: "tt7784604",
+    releaseYear: 2018, runtime: 127, director: "아리 애스터",
+    cast: ["토니 콜렛","알렉스 울프","밀리 샤피로"],
+    poster: "https://images.metahub.space/poster/medium/tt7784604/img",
+    posterSource: "https://www.imdb.com/title/tt7784604/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/yujeon" },
+    summary: "가족의 죽음 이후 애니의 집안에 설명할 수 없는 사건이 이어지고 숨겨진 비밀이 드러나기 시작한다.",
+    recommendationReason: "불안한 가족관계와 치밀한 복선으로 서서히 공포를 쌓아 올립니다."
   },
   {
     title: "나의 문어 선생님", genres: ["다큐멘터리"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt12888462",
+    releaseYear: 2020, runtime: 85, director: "피파 얼리치, 제임스 리드",
+    cast: ["크레이그 포스터"],
+    poster: "https://images.metahub.space/poster/medium/tt12888462/img",
+    posterSource: "https://www.imdb.com/title/tt12888462/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/nayi-muneo-seonsaengnim" },
+    summary: "남아프리카 해안의 해초 숲을 탐사하는 크레이그 포스터가 한 문어를 꾸준히 관찰하며 교감을 쌓는다.",
+    recommendationReason: "아름다운 수중 영상과 생명에 대한 관찰을 통해 자연과 인간의 관계를 돌아보게 합니다."
   },
   {
     title: "프리 솔로", genres: ["다큐멘터리"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt7775622",
+    releaseYear: 2018, runtime: 100, director: "엘리자베스 차이 바사렐리, 지미 친",
+    cast: ["알렉스 호놀드"],
+    poster: "https://images.metahub.space/poster/medium/tt7775622/img",
+    posterSource: "https://www.imdb.com/title/tt7775622/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/peuri-solro-ggeuteobsneun-dojeon" },
+    summary: "암벽등반가 알렉스 호놀드가 엘 캐피탄을 로프 없이 오르는 도전을 준비하는 과정을 기록한다.",
+    recommendationReason: "도전의 긴장뿐 아니라 목표를 추구하는 사람의 심리와 주변 관계까지 보여줍니다."
   },
   {
     title: "님아, 그 강을 건너지 마오", genres: ["다큐멘터리","로맨스"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.9, imdbId: "tt4063314",
+    releaseYear: 2014, runtime: 86, director: "진모영",
+    cast: ["조병만","강계열"],
+    poster: "https://images.metahub.space/poster/medium/tt4063314/img",
+    posterSource: "https://www.imdb.com/title/tt4063314/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/my-love-dont-cross-that-river" },
+    summary: "오랜 세월을 함께 살아온 노부부의 소박한 일상과 서로를 향한 애정, 다가오는 이별을 담는다.",
+    recommendationReason: "화려한 연출 없이도 함께 나이 들어가는 삶과 사랑의 깊이를 전합니다."
   },
   {
     title: "타이타닉", genres: ["로맨스","역사"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8, imdbId: "tt0120338",
+    releaseYear: 1997, runtime: 194, director: "제임스 카메론",
+    cast: ["레오나르도 디카프리오","케이트 윈슬렛"],
+    poster: "https://images.metahub.space/poster/medium/tt0120338/img",
+    posterSource: "https://www.imdb.com/title/tt0120338/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/taitanig" },
+    summary: "타이타닉호에 승선한 잭과 로즈가 신분의 차이를 넘어 사랑에 빠지지만 항해는 뜻밖의 비극을 맞는다.",
+    recommendationReason: "역사적 사건의 규모와 인물들의 애틋한 사랑을 결합한 대표적인 로맨스입니다."
   },
   {
     title: "비포 선라이즈", genres: ["로맨스"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt0112471",
+    releaseYear: 1995, runtime: 105, director: "리처드 링클레이터",
+    cast: ["에단 호크","줄리 델피"],
+    poster: "https://images.metahub.space/poster/medium/tt0112471/img",
+    posterSource: "https://www.imdb.com/title/tt0112471/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/before-sunrise" },
+    summary: "기차에서 우연히 만난 제시와 셀린은 빈에서 하룻밤을 함께 보내며 삶과 사랑에 관해 대화한다.",
+    recommendationReason: "자연스러운 대화와 짧은 만남만으로도 깊은 감정을 만들어 내는 영화입니다."
   },
   {
     title: "이터널 선샤인", genres: ["로맨스","SF"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.3, imdbId: "tt0338013",
+    releaseYear: 2004, runtime: 108, director: "미셸 공드리",
+    cast: ["짐 캐리","케이트 윈슬렛"],
+    poster: "https://images.metahub.space/poster/medium/tt0338013/img",
+    posterSource: "https://www.imdb.com/title/tt0338013/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/iteoneol-seonsyain" },
+    summary: "이별한 조엘은 연인에 관한 기억을 지우기로 하지만 기억을 되짚으며 관계의 소중함을 깨닫는다.",
+    recommendationReason: "기억을 지우는 SF적 설정을 활용해 사랑과 상처의 의미를 독특하게 풀어냅니다."
   },
   {
     title: "메멘토", genres: ["미스터리","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.4, imdbId: "tt0209144",
+    releaseYear: 2000, runtime: 113, director: "크리스토퍼 놀란",
+    cast: ["가이 피어스","캐리 앤 모스","조 판톨리아노"],
+    poster: "https://images.metahub.space/poster/medium/tt0209144/img",
+    posterSource: "https://www.imdb.com/title/tt0209144/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/memento" },
+    summary: "새로운 기억을 오래 유지하지 못하는 레너드는 사진과 메모에 의지해 아내의 죽음에 관한 진실을 추적한다.",
+    recommendationReason: "비선형적인 이야기 구조가 관객 역시 단서를 조합하도록 만드는 미스터리입니다."
   },
   {
     title: "나이브스 아웃", genres: ["미스터리","범죄","코미디","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.9, imdbId: "tt8946378",
+    releaseYear: 2019, runtime: 130, director: "라이언 존슨",
+    cast: ["다니엘 크레이그","아나 데 아르마스","크리스 에반스"],
+    poster: "https://images.metahub.space/poster/medium/tt8946378/img",
+    posterSource: "https://www.imdb.com/title/tt8946378/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/naibeuseu-aus" },
+    summary: "유명 추리소설가의 죽음 이후 탐정 브누아 블랑이 가족들의 상충하는 진술 속에서 진실을 찾는다.",
+    recommendationReason: "고전 추리극의 재미에 날카로운 풍자와 유머를 더한 작품입니다."
   },
   {
     title: "헤어질 결심", genres: ["미스터리","로맨스","범죄","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.2, imdbId: "tt12477480",
+    releaseYear: 2022, runtime: 138, director: "박찬욱",
+    cast: ["탕웨이","박해일"],
+    poster: "https://images.metahub.space/poster/medium/tt12477480/img",
+    posterSource: "https://www.imdb.com/title/tt12477480/",
+    streaming: { platform: "TVING", url: "https://www.tving.com/contents/M000368670" },
+    summary: "산에서 발생한 사망 사건을 조사하는 형사 해준은 사망자의 아내 서래에게 의심과 관심을 동시에 느낀다.",
+    recommendationReason: "수사와 로맨스가 얽히는 과정에서 정교한 영상과 절제된 감정 표현이 돋보입니다."
   },
   {
     title: "범죄도시", genres: ["범죄","액션","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.2, imdbId: "tt7468056",
+    releaseYear: 2017, runtime: 121, director: "강윤성",
+    cast: ["마동석","윤계상"],
+    poster: "https://images.metahub.space/poster/medium/tt7468056/img",
+    posterSource: "https://www.imdb.com/title/tt7468056/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/beomjoedosi" },
+    summary: "서울의 한 지역에서 범죄 조직 간 갈등이 심해지자 형사 마석도와 동료들이 사건 해결에 나선다.",
+    recommendationReason: "개성 강한 인물과 빠른 전개, 묵직한 액션이 어우러진 범죄 영화입니다."
   },
   {
     title: "살인의 추억", genres: ["범죄","미스터리","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt0353969",
+    releaseYear: 2003, runtime: 131, director: "봉준호",
+    cast: ["송강호","김상경","김뢰하"],
+    poster: "https://images.metahub.space/poster/medium/tt0353969/img",
+    posterSource: "https://www.imdb.com/title/tt0353969/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/memories-of-murder" },
+    summary: "연이어 발생하는 살인 사건을 해결하기 위해 서로 다른 수사 방식을 가진 형사들이 협력한다.",
+    recommendationReason: "미제 사건의 답답함과 당시 사회의 모습을 함께 담아내는 연출이 인상적입니다."
   },
   {
     title: "신세계", genres: ["범죄","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.5, imdbId: "tt2625030",
+    releaseYear: 2013, runtime: 134, director: "박훈정",
+    cast: ["이정재","최민식","황정민"],
+    poster: "https://images.metahub.space/poster/medium/tt2625030/img",
+    posterSource: "https://www.imdb.com/title/tt2625030/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/new-world-2013" },
+    summary: "범죄 조직에 잠입한 경찰 이자성은 조직의 후계 구도를 둘러싼 갈등 속에서 정체성과 충성심 사이에 놓인다.",
+    recommendationReason: "인물 간 신뢰와 배신, 선택의 무게를 밀도 높게 다루는 누아르입니다."
   },
   {
     title: "매드맥스: 분노의 도로", genres: ["액션","SF"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt1392190",
+    releaseYear: 2015, runtime: 121, director: "조지 밀러",
+    cast: ["톰 하디","샤를리즈 테론","니콜라스 홀트"],
+    poster: "https://images.metahub.space/poster/medium/tt1392190/img",
+    posterSource: "https://www.imdb.com/title/tt1392190/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/maedeu-maegseu-bunnoyi-doro" },
+    summary: "황폐해진 미래의 사막에서 맥스와 퓨리오사는 폭군의 지배를 벗어나기 위해 힘을 합친다.",
+    recommendationReason: "역동적인 추격 연출과 시각적 세계관이 강렬한 영화적 경험을 제공합니다."
   },
   {
     title: "존 윅", genres: ["액션","범죄","공포/스릴러"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.5, imdbId: "tt2911666",
+    releaseYear: 2014, runtime: 101, director: "채드 스타헬스키",
+    cast: ["키아누 리브스","마이클 니크비스트","알피 앨런"],
+    poster: "https://images.metahub.space/poster/medium/tt2911666/img",
+    posterSource: "https://www.imdb.com/title/tt2911666/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/john-wick" },
+    summary: "은퇴한 암살자 존 윅은 평온한 일상을 잃은 뒤 자신이 떠났던 세계로 다시 돌아간다.",
+    recommendationReason: "절제된 대사와 정교하게 구성된 액션, 독특한 범죄 세계관이 매력적입니다."
   },
   {
     title: "베테랑", genres: ["액션","범죄","코미디"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7, imdbId: "tt4768764",
+    releaseYear: 2015, runtime: 123, director: "류승완",
+    cast: ["황정민","유아인","유해진","오달수"],
+    poster: "https://images.metahub.space/poster/medium/tt4768764/img",
+    posterSource: "https://www.imdb.com/title/tt4768764/",
+    streaming: { platform: "Netflix", url: "https://www.netflix.com/kr/title/80068011" },
+    summary: "형사 서도철은 재벌 3세 조태오와 관련된 사건을 조사하며 권력과 부딪힌다.",
+    recommendationReason: "불공정한 권력에 맞서는 통쾌한 이야기와 유쾌한 팀워크를 즐길 수 있습니다."
   },
   {
     title: "극한직업", genres: ["코미디","액션","범죄"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 7.1, imdbId: "tt9541602",
+    releaseYear: 2019, runtime: 111, director: "이병헌",
+    cast: ["류승룡","이하늬","진선규","이동휘","공명"],
+    poster: "https://images.metahub.space/poster/medium/tt9541602/img",
+    posterSource: "https://www.imdb.com/title/tt9541602/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/geughanjigeob" },
+    summary: "마약반 형사들이 잠복수사를 위해 치킨집을 운영하지만 예상 밖의 장사 성공으로 계획이 꼬인다.",
+    recommendationReason: "기발한 설정과 배우들의 호흡, 코미디와 액션의 균형이 뛰어납니다."
   },
   {
     title: "그랜드 부다페스트 호텔", genres: ["코미디","범죄"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.1, imdbId: "tt2278388",
+    releaseYear: 2014, runtime: 100, director: "웨스 앤더슨",
+    cast: ["랄프 파인즈","토니 레볼로리","시얼샤 로넌"],
+    poster: "https://images.metahub.space/poster/medium/tt2278388/img",
+    posterSource: "https://www.imdb.com/title/tt2278388/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-grand-budapest-hotel" },
+    summary: "호텔 지배인 구스타브와 로비 보이 제로는 유산과 관련된 사건에 휘말리며 뜻밖의 모험을 시작한다.",
+    recommendationReason: "정교한 대칭 구도와 색채, 독특한 유머와 시대적 향수가 돋보입니다."
   },
   {
     title: "세 얼간이", genres: ["코미디","로맨스"],
-    poster: pendingPoster,
-    summary: "영화 소개를 준비하고 있습니다.",
-    recommendationReason: "추천 이유를 준비하고 있습니다."
+    imdbRating: 8.4, imdbId: "tt1187043",
+    releaseYear: 2009, runtime: 171, director: "라지쿠마르 히라니",
+    cast: ["아미르 칸","R. 마드하반","샤르만 조시","카리나 카푸르"],
+    poster: "https://images.metahub.space/poster/medium/tt1187043/img",
+    posterSource: "https://www.imdb.com/title/tt1187043/",
+    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/se-eolgani" },
+    summary: "공과대학에서 만난 세 친구는 성적과 경쟁을 중시하는 교육 환경 속에서 각자의 꿈을 찾아간다.",
+    recommendationReason: "교육과 진로에 대한 고민을 유쾌한 우정 이야기로 풀어내 대학생에게도 공감되는 작품입니다."
   }
 ];
 
