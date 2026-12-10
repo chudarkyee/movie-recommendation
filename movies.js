@@ -1,3 +1,6 @@
+// 실제 포스터가 등록되기 전까지 사용하는 공통 안내 이미지입니다.
+const pendingPoster = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"><rect width="200" height="300" fill="#ede5d6"/><rect x="55" y="78" width="90" height="62" rx="6" fill="none" stroke="#9b8877" stroke-width="3"/><path d="M55 98h90M68 78l15 20m16-20 15 20m16-20 15 20" fill="none" stroke="#9b8877" stroke-width="3"/><text x="100" y="175" font-size="15" text-anchor="middle" fill="#76594d">포스터 준비 중</text><text x="100" y="198" font-size="12" text-anchor="middle" fill="#76594d">상세정보</text></svg>');
+
 const movies = [
   {
     title: "리틀 포레스트", genres: ["드라마"], imdbRating: 7.3, imdbId: "tt6083230",
@@ -29,6 +32,240 @@ const movies = [
     streaming: { platform: "Disney+", url: "https://www.disneyplus.com/ko-kr/browse/entity-ce1ccdca-f468-4960-b67c-026b01ba42ab" },
     summary: "음악가를 꿈꾸는 미겔은 죽은 자들의 세상에서 조상들을 만나 가족이 음악을 금지한 사연을 찾아간다.",
     recommendationReason: "멕시코의 전통과 음악을 화려한 애니메이션으로 풀어내면서, 가족의 기억과 서로를 이해하는 마음을 따뜻하게 전합니다. 유쾌한 모험과 깊은 여운을 모두 원하는 관객에게 잘 맞습니다.",
+  },
+  {
+    title: "남한산성", genres: ["역사","전쟁","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "명량", genres: ["역사","전쟁","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "택시운전사", genres: ["역사"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "그녀", genres: ["SF","로맨스"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "어벤져스", genres: ["SF","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "인셉션", genres: ["SF","액션","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "매트릭스", genres: ["SF","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "센과 치히로의 행방불명", genres: ["애니메이션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "너의 이름은.", genres: ["애니메이션","로맨스"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "하울의 움직이는 성", genres: ["애니메이션","로맨스"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "인사이드 아웃", genres: ["애니메이션","코미디"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "쿵푸팬더", genres: ["애니메이션","액션","코미디"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "덩케르크", genres: ["전쟁","역사","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "인천상륙작전", genres: ["전쟁","역사","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "1917", genres: ["전쟁","역사","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "태극기 휘날리며", genres: ["전쟁","역사","액션"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "쇼생크 탈출", genres: ["범죄"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "어느 가족", genres: ["범죄"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "곡성", genres: ["공포/스릴러","미스터리"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "겟 아웃", genres: ["공포/스릴러","미스터리"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "유전", genres: ["공포/스릴러","미스터리"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "나의 문어 선생님", genres: ["다큐멘터리"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "프리 솔로", genres: ["다큐멘터리"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "님아, 그 강을 건너지 마오", genres: ["다큐멘터리","로맨스"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "타이타닉", genres: ["로맨스","역사"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "비포 선라이즈", genres: ["로맨스"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "이터널 선샤인", genres: ["로맨스","SF"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "메멘토", genres: ["미스터리","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "나이브스 아웃", genres: ["미스터리","범죄","코미디","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "헤어질 결심", genres: ["미스터리","로맨스","범죄","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "범죄도시", genres: ["범죄","액션","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "살인의 추억", genres: ["범죄","미스터리","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "신세계", genres: ["범죄","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "매드맥스: 분노의 도로", genres: ["액션","SF"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "존 윅", genres: ["액션","범죄","공포/스릴러"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "베테랑", genres: ["액션","범죄","코미디"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "극한직업", genres: ["코미디","액션","범죄"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "그랜드 부다페스트 호텔", genres: ["코미디","범죄"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
+  },
+  {
+    title: "세 얼간이", genres: ["코미디","로맨스"],
+    poster: pendingPoster,
+    summary: "영화 소개를 준비하고 있습니다.",
+    recommendationReason: "추천 이유를 준비하고 있습니다."
   }
 ];
 
