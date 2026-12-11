@@ -1,21 +1,40 @@
 # 오늘의 영화관
 
-오픈소스개발과활용 팀 프로젝트. 장르별로 영화를 고르고 줄거리와 추천 이유를 읽을 수 있는 웹사이트입니다. 제목과 예시 영화는 팀원들이 함께 변경할 수 있습니다.
+오픈소스 그룹과제 8조 · 영화 소개 및 추천 웹사이트
+
+## 주제 선정
+| 후보 | 득표 |
+| --- | ---: |
+| 영화 추천 | 5 |
+| D-DAY 카운트 | 0 |
+| 취미 공유 | 0 |
+
+최종 선정 주제: 영화 추천
+
+## 팀 규칙
+1. 팀회의는 카카오톡 보이스톡으로 진행한다.
+2. 매 작업 후 조원에게 검사받는다.
+3. 모든 팀원은 본인 계정으로 1회 이상 커밋한다.
+
+## 역할 분담
+| 역할 | 담당 업무 |
+| --- | --- |
+| 기획 (팀장) | 사이트 방향, 요구사항, 일정 및 팀원 간 작업 조율 |
+| 콘텐츠 설계 | 영화 선정, 줄거리, 추천 이유, 포스터 출처 및 OTT 링크 (movies.js) |
+| HTML | 첫 화면 및 영화 추천 화면 구조 (index.html, movies.html) |
+| CSS | 화면 디자인 및 반응형 레이아웃 (style.css) |
+| JS | 장르 필터, 영화 카드 표시 및 상호작용 (app.js) |
 
 ## 실행
-저장소를 내려받은 뒤 브라우저에서 index.html을 엽니다. 별도 설치나 API 키는 필요하지 않습니다.
+- 배포 사이트: https://chudarkyee.github.io/movie-recommendation/
+- 로컬 실행: 저장소를 내려받은 뒤 브라우저에서 index.html을 연다. 별도 설치나 API 키는 필요하지 않다.
 
-## 작업 나누기
-| 파일 | 담당할 수 있는 작업 |
-| --- | --- |
-| index.html | 화면 구조와 장르 선택 메뉴 |
-| style.css | 색상, 글꼴, 모바일 화면 |
-| movies.js | 제목, 장르, 줄거리, 추천 이유 추가 |
-| app.js | 장르 필터와 영화 카드 표시 |
+## 공동 작업 절차 (제안)
+1. 협업 초대를 수락하고 `git clone https://github.com/chudarkyee/movie-recommendation.git`을 실행한다.
+2. 작업 전 `git switch main`, `git pull --ff-only origin main`으로 최신 코드를 받는다.
+3. 역할별 작업 브랜치를 만든다. 예: `git switch -c feature/add-films`.
+4. 담당 파일을 수정하고 직접 실행해 확인한 뒤 `git add movies.js`, `git commit -m "추천 영화 추가"`, `git push -u origin feature/add-films`을 실행한다. (콘텐츠 작업 예시)
+5. Pull Request를 열고 조원의 검토를 받는다. 검토 결과를 반영한 뒤 main에 병합한다.
+6. 배포된 사이트에서도 변경 사항을 확인한다.
 
-## 팀원 작업 예시
-1. 협업 초대를 수락한 뒤 처음 한 번 `git clone https://github.com/chudarkyee/movie-recommendation.git`을 실행하고 프로젝트 폴더로 이동합니다.
-2. 작업 시작 전에 `git switch main`, `git pull --ff-only origin main`으로 최신 내용을 받습니다. `git log --oneline -5`로 최근 변경을 확인합니다.
-3. 예를 들어 영화 추가 작업은 `git switch -c feature/add-films`으로 브랜치를 만든 뒤 movies.js에서 진행합니다. 동시에 작업할 때는 각자 다른 브랜치 이름을 씁니다.
-4. index.html을 열어 장르 선택과 추천 이유 펼치기를 확인합니다. 수정한 파일을 `git add movies.js`로 선택하고 `git commit -m "추천 영화 추가"`, `git push -u origin feature/add-films`를 실행합니다.
-5. GitHub에서 해당 브랜치로 Pull Request를 열면 팀원이 바뀐 내용을 확인하고 main에 합칠 수 있습니다.
+각 팀원이 직접 작업한 내용을 본인 계정으로 커밋하고, 다른 조원의 작업도 검토한다.
