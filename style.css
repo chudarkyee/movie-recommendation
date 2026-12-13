@@ -1055,5 +1055,5 @@ body.recommendation-modal-open{overflow:hidden}
 .watch-button.ott { background: #76594d; color: #fff; }
 
 /* 국내 OTT 브랜드별 버튼 색상 */
-.watch-button.tving { background: #ff153c; color: #fff; }
+.watch-button.tving { background: #ff153c; color: #080808; font-weight: 800; text-shadow: 0.7px 0.7px 0 #a7f4ec; }
 .watch-button.watcha { background: #ff0558; color: #fff; }
