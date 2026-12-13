@@ -411,7 +411,7 @@ function renderFilms() {
       const watch = document.createElement("a");
       watch.className = "watch-button";
       watch.style.borderRadius = "12px";
-      watch.classList.add(movie.streaming.platform === "Netflix" ? "netflix" : movie.streaming.platform === "Disney+" ? "disney" : "ott");
+      watch.classList.add(({ "Netflix": "netflix", "Disney+": "disney", "TVING": "tving", "Watcha": "watcha" })[movie.streaming.platform] || "ott");
       watch.href = movie.streaming.url;
       watch.target = "_blank";
       watch.rel = "noopener noreferrer";
