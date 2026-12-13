@@ -64,7 +64,7 @@ const movies = [
     cast: ["호아킨 피닉스","스칼릿 조핸슨","에이미 애덤스"],
     poster: "https://m.media-amazon.com/images/M/MV5BZDU5NTAyYjMtN2QxNy00MjE4LTg0MDQtZDE2NWYwMjk4MDc4XkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt1798709/mediaviewer/rm1539299328/",
-    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/70278933"},
+    streaming: {"platform":"Watcha","url":"https://watcha.com/contents/mWyzmNO"},
     summary: "외로운 대필 작가 테오도르는 인공지능 운영체제 사만다와 대화하며 특별한 관계를 맺는다.",
     recommendationReason: "인공지능 시대의 사랑과 외로움, 관계의 본질을 섬세하게 탐구합니다."
   },
@@ -218,7 +218,7 @@ const movies = [
     cast: ["릴리 프랭키","안도 사쿠라","마츠오카 마유"],
     poster: "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F1hP1%2Fimage%2FEbreO6Qx-G51GvOaeklPxMfyhsk.jpg",
     posterSource: "https://brunch.co.kr/@dnfladydgk/364",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/eoneu-gajog" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/contents/m5nQX33"},
     summary: "가난하지만 서로를 의지하며 살아가는 가족이 어린 소녀를 데려오면서 그들의 삶과 관계에 변화가 생긴다.",
     recommendationReason: "혈연과 제도만으로 설명하기 어려운 가족의 의미를 차분하게 질문합니다."
   },
@@ -229,7 +229,7 @@ const movies = [
     cast: ["곽도원","황정민","천우희","쿠니무라 준"],
     poster: "https://image.tmdb.org/t/p/original/ddRulEfyQlUimCNhM13NfZnIJwK.jpg",
     posterSource: "https://www.themoviedb.org/movie/293670/images/posters?language=ko-KR",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-wailing" },
+    streaming: {"platform":"Disney+","url":"https://www.disneyplus.com/ko-kr/browse/entity-62b14d2b-7e05-4c3e-8016-1cfaf87d3378"},
     summary: "낯선 외지인이 나타난 마을에서 기이한 사건이 이어지고 경찰 종구는 가족을 지키기 위해 진실을 쫓는다.",
     recommendationReason: "불확실한 단서와 민속적 공포가 어우러져 관람 후에도 다양한 해석을 가능하게 합니다."
   },
@@ -240,7 +240,7 @@ const movies = [
     cast: ["다니엘 칼루야","앨리슨 윌리엄스"],
     poster: "https://images.justwatch.com/poster/309921161/s718/get-out.jpg",
     posterSource: "https://www.justwatch.com/kr/영화/get-out",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/get-out" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/contents/mdKBMrJ"},
     summary: "크리스는 여자친구의 부모를 만나러 갔다가 가족과 주변 사람들의 행동에서 이상한 분위기를 감지한다.",
     recommendationReason: "사회적 편견에 대한 풍자를 심리적 긴장과 결합한 독창적인 스릴러입니다."
   },
@@ -273,7 +273,7 @@ const movies = [
     cast: ["알렉스 호놀드"],
     poster: "https://images.metahub.space/poster/medium/tt7775622/img",
     posterSource: "https://www.imdb.com/title/tt7775622/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/peuri-solro-ggeuteobsneun-dojeon" },
+    streaming: {"platform":"Disney+","url":"https://www.disneyplus.com/ko-kr/browse/entity-5bc87ba3-cda0-4f46-b81c-4c3ea170e9d1"},
     summary: "암벽등반가 알렉스 호놀드가 엘 캐피탄을 로프 없이 오르는 도전을 준비하는 과정을 기록한다.",
     recommendationReason: "도전의 긴장뿐 아니라 목표를 추구하는 사람의 심리와 주변 관계까지 보여줍니다."
   },
@@ -306,7 +306,7 @@ const movies = [
     cast: ["에단 호크","줄리 델피"],
     poster: "https://www.cinecube.co.kr/uploads/MOVIE/20240708113755716.jpg",
     posterSource: "https://www.cinecube.co.kr/cinema/view/4403",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/before-sunrise" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/mgdMNw5"},
     summary: "기차에서 우연히 만난 제시와 셀린은 빈에서 하룻밤을 함께 보내며 삶과 사랑에 관해 대화한다.",
     recommendationReason: "자연스러운 대화와 짧은 만남만으로도 깊은 감정을 만들어 내는 영화입니다."
   },
@@ -317,7 +317,7 @@ const movies = [
     cast: ["짐 캐리","케이트 윈슬렛"],
     poster: "https://img6.yna.co.kr/etc/inner/KR/2024/12/10/AKR20241210119400005_01_i_P4.jpg",
     posterSource: "https://www.yna.co.kr/view/AKR20241210119400005",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/iteoneol-seonsyain" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/m85X9LW"},
     summary: "이별한 조엘은 연인에 관한 기억을 지우기로 하지만 기억을 되짚으며 관계의 소중함을 깨닫는다.",
     recommendationReason: "기억을 지우는 SF적 설정을 활용해 사랑과 상처의 의미를 독특하게 풀어냅니다."
   },
@@ -328,7 +328,7 @@ const movies = [
     cast: ["가이 피어스","캐리 앤 모스","조 판톨리아노"],
     poster: "https://image.cine21.com/cine21/poster/2020/0804/1401_5f2904a9dbc10.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=1401",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/memento" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/mMO2JAO"},
     summary: "새로운 기억을 오래 유지하지 못하는 레너드는 사진과 메모에 의지해 아내의 죽음에 관한 진실을 추적한다.",
     recommendationReason: "비선형적인 이야기 구조가 관객 역시 단서를 조합하도록 만드는 미스터리입니다."
   },
@@ -339,7 +339,7 @@ const movies = [
     cast: ["다니엘 크레이그","아나 데 아르마스","크리스 에반스"],
     poster: "https://www.cinecube.co.kr/uploads/MOVIE/20200118162845687.jpg",
     posterSource: "https://www.cinecube.co.kr/cinema/view/1124",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/naibeuseu-aus" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/m5ZlXxL"},
     summary: "유명 추리소설가의 죽음 이후 탐정 브누아 블랑이 가족들의 상충하는 진술 속에서 진실을 찾는다.",
     recommendationReason: "고전 추리극의 재미에 날카로운 풍자와 유머를 더한 작품입니다."
   },
@@ -361,7 +361,7 @@ const movies = [
     cast: ["마동석","윤계상"],
     poster: "https://image.tmdb.org/t/p/original/6ABcDZKMEITg8bMwtGMh6ApKIm7.jpg",
     posterSource: "https://www.themoviedb.org/movie/479718/images/posters?language=ko-KR",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/beomjoedosi" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000368880"},
     summary: "서울의 한 지역에서 범죄 조직 간 갈등이 심해지자 형사 마석도와 동료들이 사건 해결에 나선다.",
     recommendationReason: "개성 강한 인물과 빠른 전개, 묵직한 액션이 어우러진 범죄 영화입니다."
   },
@@ -372,7 +372,7 @@ const movies = [
     cast: ["송강호","김상경","김뢰하"],
     poster: "https://image.tmdb.org/t/p/original/3I1Ng4sxDUyPOdVu3lQ20N14PGE.jpg",
     posterSource: "https://www.themoviedb.org/movie/11423/images/posters?language=ko-KR",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/memories-of-murder" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000232835"},
     summary: "연이어 발생하는 살인 사건을 해결하기 위해 서로 다른 수사 방식을 가진 형사들이 협력한다.",
     recommendationReason: "미제 사건의 답답함과 당시 사회의 모습을 함께 담아내는 연출이 인상적입니다."
   },
@@ -383,7 +383,7 @@ const movies = [
     cast: ["이정재","최민식","황정민"],
     poster: "https://qna.smzdm.com/202003/27/5e7d75159ac236335.jpg_e1080.jpg",
     posterSource: "https://post.smzdm.com/p/a992owzo/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/new-world-2013" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/m5e8v3d"},
     summary: "범죄 조직에 잠입한 경찰 이자성은 조직의 후계 구도를 둘러싼 갈등 속에서 정체성과 충성심 사이에 놓인다.",
     recommendationReason: "인물 간 신뢰와 배신, 선택의 무게를 밀도 높게 다루는 누아르입니다."
   },
@@ -427,7 +427,7 @@ const movies = [
     cast: ["류승룡","이하늬","진선규","이동휘","공명"],
     poster: "https://m.media-amazon.com/images/M/MV5BNjkwYmRiY2EtYTAwZi00ZTA1LTk4OTgtNzlhYTVlM2RmOWExXkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt9541602/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/geughanjigeob" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000369853"},
     summary: "마약반 형사들이 잠복수사를 위해 치킨집을 운영하지만 예상 밖의 장사 성공으로 계획이 꼬인다.",
     recommendationReason: "기발한 설정과 배우들의 호흡, 코미디와 액션의 균형이 뛰어납니다."
   },
@@ -438,7 +438,7 @@ const movies = [
     cast: ["랄프 파인즈","토니 레볼로리","시얼샤 로넌"],
     poster: "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F3oZA%2Fimage%2Fml_g28_Le8USu0JhkNEvpqx2OhY.jpg",
     posterSource: "https://brunch.co.kr/@930/258",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-grand-budapest-hotel" },
+    streaming: {"platform":"Disney+","url":"https://www.disneyplus.com/ko-kr/browse/entity-6a6e4a89-b567-47af-9943-1b5230a2d6cd"},
     summary: "호텔 지배인 구스타브와 로비 보이 제로는 유산과 관련된 사건에 휘말리며 뜻밖의 모험을 시작한다.",
     recommendationReason: "정교한 대칭 구도와 색채, 독특한 유머와 시대적 향수가 돋보입니다."
   },
@@ -449,7 +449,7 @@ const movies = [
     cast: ["아미르 칸","R. 마드하반","샤르만 조시","카리나 카푸르"],
     poster: "https://image.cine21.com/cine21/poster/2016/1014/16_33_57__58008a65700f2.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=28206",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/se-eolgani" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/mOk6rwW"},
     summary: "공과대학에서 만난 세 친구는 성적과 경쟁을 중시하는 교육 환경 속에서 각자의 꿈을 찾아간다.",
     recommendationReason: "교육과 진로에 대한 고민을 유쾌한 우정 이야기로 풀어내 대학생에게도 공감되는 작품입니다."
   }
