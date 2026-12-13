@@ -1053,3 +1053,7 @@ body.recommendation-modal-open{overflow:hidden}
 
 /* 시청처 확인 및 추가 OTT 버튼 */
 .watch-button.ott { background: #76594d; color: #fff; }
+
+/* 국내 OTT 브랜드별 버튼 색상 */
+.watch-button.tving { background: #ff153c; color: #fff; }
+.watch-button.watcha { background: #ff0558; color: #fff; }
