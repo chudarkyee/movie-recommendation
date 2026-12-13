@@ -31,7 +31,7 @@ const movies = [
     cast: ["김윤석","이병헌","박해일"],
     poster: "https://m.media-amazon.com/images/M/MV5BYmQ0Mjg3YTUtNDA0Yi00NmY3LTk0NDAtNTVhZTdhNDlhOWE4XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
     posterSource: "https://www.imdb.com/title/tt7160176/fullcredits/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/namhansanseong" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000151233"},
     summary: "병자호란 당시 인조와 조정이 남한산성으로 피신한다. 고립된 상황에서 최명길과 김상헌은 나라를 지킬 방법을 두고 대립한다.",
     recommendationReason: "전쟁 자체보다 위기 속에서 서로 다른 신념이 충돌하는 모습을 깊이 있게 다룹니다."
   },
@@ -42,7 +42,7 @@ const movies = [
     cast: ["최민식","류승룡","조진웅"],
     poster: "https://image.tmdb.org/t/p/original/oiGWBskDMrP8zTJ5XqHPiPh6Ir2.jpg",
     posterSource: "https://www.themoviedb.org/movie/282631/images/posters?language=ko-KR",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-admiral-roaring-currents" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/80011706"},
     summary: "이순신은 크게 열세인 조선 수군을 이끌고 명량 해협에서 일본 수군에 맞선다.",
     recommendationReason: "압도적인 열세를 극복하는 전략과 리더십, 긴장감 넘치는 해전 연출이 인상적입니다."
   },
@@ -53,7 +53,7 @@ const movies = [
     cast: ["송강호","토마스 크레취만","유해진"],
     poster: "https://t1.daumcdn.net/brunch/service/user/2U0w/image/e-2XgmHIcX5i8jZi9y3GNJn8mi8.jpg",
     posterSource: "https://brunch.co.kr/@roundej85/58",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/taegsiunjeonsa" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000368886"},
     summary: "서울의 택시기사 만섭은 독일 기자를 태우고 1980년 광주로 향한다. 현지에서 마주한 현실은 그의 선택을 바꾼다.",
     recommendationReason: "평범한 시민의 시선을 통해 역사적 사건과 책임의 의미를 생각하게 합니다."
   },
@@ -64,7 +64,7 @@ const movies = [
     cast: ["호아킨 피닉스","스칼릿 조핸슨","에이미 애덤스"],
     poster: "https://m.media-amazon.com/images/M/MV5BZDU5NTAyYjMtN2QxNy00MjE4LTg0MDQtZDE2NWYwMjk4MDc4XkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt1798709/mediaviewer/rm1539299328/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/her" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/70278933"},
     summary: "외로운 대필 작가 테오도르는 인공지능 운영체제 사만다와 대화하며 특별한 관계를 맺는다.",
     recommendationReason: "인공지능 시대의 사랑과 외로움, 관계의 본질을 섬세하게 탐구합니다."
   },
@@ -75,7 +75,7 @@ const movies = [
     cast: ["로버트 다우니 주니어","크리스 에반스","스칼릿 조핸슨"],
     poster: "https://image.cine21.com/cine21/poster/2012/0319/19_50_28__4f670f744c37b.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=30742",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-avengers" },
+    streaming: {"platform":"Disney+","url":"https://www.disneyplus.com/ko-kr/browse/entity-d2ab699b-67da-4906-a7a4-5bc542c953cf"},
     summary: "로키의 위협에 맞서기 위해 서로 다른 능력과 성격을 지닌 영웅들이 한 팀으로 모인다.",
     recommendationReason: "개성 강한 영웅들의 갈등과 협력, 대규모 액션을 함께 즐길 수 있습니다."
   },
@@ -86,7 +86,7 @@ const movies = [
     cast: ["레오나르도 디카프리오","조셉 고든 레빗","엘리엇 페이지"],
     poster: "https://avatars.mds.yandex.net/get-kinopoisk-image/1773646/59a8866f-c008-4524-9716-39675622620c/1920x",
     posterSource: "https://www.kinopoisk.ru/picture/1309670/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/inception" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/70131314"},
     summary: "타인의 꿈에 들어가는 코브는 정보를 훔치는 대신 한 사람의 무의식에 생각을 심는 임무를 맡는다.",
     recommendationReason: "여러 층위의 꿈과 시간 구조를 따라가며 퍼즐을 푸는 재미가 뛰어납니다."
   },
@@ -97,7 +97,7 @@ const movies = [
     cast: ["키아누 리브스","로런스 피시번","캐리 앤 모스"],
     poster: "https://cdn.chunchu.yonsei.ac.kr/news/photo/202105/27955_15029_1430.jpg",
     posterSource: "https://chunchu.yonsei.ac.kr/news/articleView.html?idxno=27955",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/the-matrix" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/20557937"},
     summary: "해커 네오는 자신이 살아온 세계에 숨겨진 진실을 알게 되고 현실을 되찾기 위한 싸움에 뛰어든다.",
     recommendationReason: "현실과 가상 세계에 관한 철학적 질문을 독창적인 액션과 결합한 작품입니다."
   },
@@ -108,7 +108,7 @@ const movies = [
     cast: ["히이라기 루미","이리노 미유","나츠키 마리"],
     poster: "https://image.tmdb.org/t/p/original/aZuBfbR0PnCb2up7lqHDsgJlLjs.jpg",
     posterSource: "https://www.themoviedb.org/movie/129/images/posters?language=ko-KR",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/sengwa-cihiroyi-haengbangbulmyeong" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/60023642"},
     summary: "치히로는 부모와 함께 신비한 세계에 들어갔다가 홀로 남게 되고, 부모를 구하기 위해 온천장에서 일한다.",
     recommendationReason: "풍부한 상상력과 치히로의 성장을 통해 용기와 정체성의 의미를 느낄 수 있습니다."
   },
@@ -119,7 +119,7 @@ const movies = [
     cast: ["카미키 류노스케","카미시라이시 모네"],
     poster: "https://digitalchosun.dizzo.com/site/data/img_dir/2017/01/12/2017011212197_0.jpg",
     posterSource: "https://digitalchosun.dizzo.com/site/data/html_dir/2017/01/12/2017011212197.html",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/neoyi-ireumeun" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/80161371"},
     summary: "도쿄의 소년 타키와 시골의 소녀 미츠하는 서로의 몸이 바뀌는 기묘한 경험을 하며 연결된다.",
     recommendationReason: "아름다운 배경과 음악, 시간과 인연을 엮은 로맨스가 긴 여운을 남깁니다."
   },
@@ -130,7 +130,7 @@ const movies = [
     cast: ["바이쇼 치에코","기무라 타쿠야","미와 아키히로"],
     poster: "https://image.cine21.com/cine21/poster/2014/1114/13_45_28__546588e892226.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=9228",
-    streaming: { platform: "OTT", url: "https://movie.minmins.kr/ko/movie/4935/" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/70028883"},
     summary: "저주로 노인의 모습이 된 소피는 마법사 하울의 움직이는 성에 머물며 새로운 삶을 시작한다.",
     recommendationReason: "환상적인 세계관 속에서 외모와 편견, 사랑과 전쟁의 의미를 돌아보게 합니다."
   },
@@ -141,7 +141,7 @@ const movies = [
     cast: ["에이미 포엘러","필리스 스미스","빌 헤이더"],
     poster: "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F773p%2Fimage%2FI4x43E1qYPs7fuOeK4OAG3_tyW8.jpg",
     posterSource: "https://brunch.co.kr/@xkrrudfbs45/21",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/inside-out" },
+    streaming: {"platform":"Disney+","url":"https://www.disneyplus.com/ko-kr/browse/entity-d4b87168-7d0b-49bc-b138-457ab7723feb"},
     summary: "이사로 혼란을 겪는 라일리의 머릿속에서 기쁨과 슬픔이 감정 본부를 벗어나면서 모험이 시작된다.",
     recommendationReason: "슬픔을 포함한 모든 감정이 필요한 이유를 유쾌하고 따뜻하게 전달합니다."
   },
@@ -152,7 +152,7 @@ const movies = [
     cast: ["잭 블랙","더스틴 호프먼","안젤리나 졸리"],
     poster: "https://image.tmdb.org/t/p/original/c3Dzd3A3QE0LkKb5HMOHTzs2Fyg.jpg",
     posterSource: "https://www.themoviedb.org/movie/9502-kung-fu-panda/images/posters?language=ko-KR",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/kung-fu-panda" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/mOk6qjW"},
     summary: "쿵푸를 동경하는 팬더 포가 뜻밖에 용의 전사로 선택되어 수련과 도전에 나선다.",
     recommendationReason: "코믹한 액션과 자신의 가능성을 믿는다는 메시지가 조화를 이룹니다."
   },
@@ -163,7 +163,7 @@ const movies = [
     cast: ["핀 화이트헤드","톰 하디","마크 라이런스"],
     poster: "https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2016/12/20/pUGaMcGIb9wE636178303879007624.jpg",
     posterSource: "https://enews.imbc.com/News/RetrieveNewsInfo/195721",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/dunkirk" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000380448"},
     summary: "제2차 세계대전 중 덩케르크 해안에 고립된 연합군의 철수를 위해 군인과 민간인이 힘을 모은다.",
     recommendationReason: "육지와 바다, 하늘의 시점을 교차시키는 연출과 생존의 긴박함이 돋보입니다."
   },
@@ -174,7 +174,7 @@ const movies = [
     cast: ["이정재","이범수","리암 니슨"],
     poster: "https://minio.nculture.org/amsweb-opt/multimedia_assets/157/21725/9716/c/21725-full-size.jpg",
     posterSource: "https://ncms.nculture.org/korean-war/story/4168",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/inceonsangryugjagjeon" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/m5aVlap"},
     summary: "한국전쟁 중 인천상륙작전을 앞두고 해군 첩보부대가 위험한 정보 수집 임무에 나선다.",
     recommendationReason: "역사적 작전의 이면에 놓인 인물들의 헌신과 긴장감을 살펴볼 수 있습니다."
   },
@@ -185,7 +185,7 @@ const movies = [
     cast: ["조지 매케이","딘 찰스 채프먼"],
     poster: "https://image.cine21.com/cine21/poster/2020/0212/16_02_00__5e43a2e8c9656.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=55701",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/1917" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/81140931"},
     summary: "제1차 세계대전 중 두 병사는 동료들을 위험에서 구하기 위한 메시지를 전달하는 임무를 맡는다.",
     recommendationReason: "끊김 없는 듯한 촬영 방식이 전쟁터를 함께 걷는 듯한 몰입감을 선사합니다."
   },
@@ -196,7 +196,7 @@ const movies = [
     cast: ["장동건","원빈","이은주"],
     poster: "https://mblogthumb-phinf.pstatic.net/MjAyMTA2MjNfMjMw/MDAxNjI0NDM2NjExMTQx.lfP3ozf7elFcGJn3WPsOSLsVLLH5HnjFuYCbDyg8n04g.Xjg9i5id7lSfUiFzSmyds_gkohlhfb0i_JsKmxZ3Yi0g.JPEG.mopaspr/%EC%82%AC%EC%A7%841.jpeg?type=w800",
     posterSource: "https://blog.naver.com/mopaspr/222409510824?viewType=pc",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/taegeuggi-hwinalrimyeo" },
+    streaming: {"platform":"Watcha","url":"https://watcha.com/ko/contents/mQO8leO"},
     summary: "한국전쟁으로 전선에 내몰린 형 진태와 동생 진석은 서로를 지키려 하지만 전쟁은 형제의 관계를 흔든다.",
     recommendationReason: "전쟁의 비극을 가족의 관계로 보여주며 분단과 희생의 의미를 생각하게 합니다."
   },
@@ -207,7 +207,7 @@ const movies = [
     cast: ["팀 로빈스","모건 프리먼"],
     poster: "https://m.media-amazon.com/images/M/MV5BM2I0Yjg4OWItZWVmNi00MjJkLWEwZjctZjVjOTgwYWNmODhmXkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt0111161/mediaviewer/rm2318826752/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/syosaengkeu-talcul" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/70005379"},
     summary: "억울하게 수감된 은행가 앤디는 쇼생크 교도소에서 레드와 우정을 쌓고 희망을 잃지 않으려 노력한다.",
     recommendationReason: "자유와 희망, 오랜 우정의 가치를 진정성 있게 전달하는 작품입니다."
   },
@@ -251,7 +251,7 @@ const movies = [
     cast: ["토니 콜렛","알렉스 울프","밀리 샤피로"],
     poster: "https://image.cine21.com/cine21/poster/2020/0407/11_57_13__5e8bec09a2c5b.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=52743",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/yujeon" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000380261"},
     summary: "가족의 죽음 이후 애니의 집안에 설명할 수 없는 사건이 이어지고 숨겨진 비밀이 드러나기 시작한다.",
     recommendationReason: "불안한 가족관계와 치밀한 복선으로 서서히 공포를 쌓아 올립니다."
   },
@@ -262,7 +262,7 @@ const movies = [
     cast: ["크레이그 포스터"],
     poster: "https://images.metahub.space/poster/medium/tt12888462/img",
     posterSource: "https://www.imdb.com/title/tt12888462/",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/nayi-muneo-seonsaengnim" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/81045007"},
     summary: "남아프리카 해안의 해초 숲을 탐사하는 크레이그 포스터가 한 문어를 꾸준히 관찰하며 교감을 쌓는다.",
     recommendationReason: "아름다운 수중 영상과 생명에 대한 관찰을 통해 자연과 인간의 관계를 돌아보게 합니다."
   },
@@ -284,7 +284,7 @@ const movies = [
     cast: ["조병만","강계열"],
     poster: "https://images.1screen.tv/poster/3ee31765-6352-4e13-b00e-f29ed1b347be.jpeg",
     posterSource: "https://1screen.ciatr.jp/movie/191776",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/my-love-dont-cross-that-river" },
+    streaming: {"platform":"TVING","url":"https://www.tving.com/contents/M000094752"},
     summary: "오랜 세월을 함께 살아온 노부부의 소박한 일상과 서로를 향한 애정, 다가오는 이별을 담는다.",
     recommendationReason: "화려한 연출 없이도 함께 나이 들어가는 삶과 사랑의 깊이를 전합니다."
   },
@@ -295,7 +295,7 @@ const movies = [
     cast: ["레오나르도 디카프리오","케이트 윈슬렛"],
     poster: "https://media-cache.cinematerial.com/p/500x/urgigo42/titanic-south-korean-movie-poster.jpg?v=1673648307",
     posterSource: "https://www.cinematerial.com/movies/titanic-i120338/p/urgigo42",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/taitanig" },
+    streaming: {"platform":"Disney+","url":"https://www.disneyplus.com/ko-kr/browse/entity-ed94de01-f394-4d37-9888-1186bd143ec8"},
     summary: "타이타닉호에 승선한 잭과 로즈가 신분의 차이를 넘어 사랑에 빠지지만 항해는 뜻밖의 비극을 맞는다.",
     recommendationReason: "역사적 사건의 규모와 인물들의 애틋한 사랑을 결합한 대표적인 로맨스입니다."
   },
@@ -394,7 +394,7 @@ const movies = [
     cast: ["톰 하디","샤를리즈 테론","니콜라스 홀트"],
     poster: "https://image.cine21.com/cine21/poster/2020/0518/16_02_26__5ec2330292fca.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=30208",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/maedeu-maegseu-bunnoyi-doro" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/80025919"},
     summary: "황폐해진 미래의 사막에서 맥스와 퓨리오사는 폭군의 지배를 벗어나기 위해 힘을 합친다.",
     recommendationReason: "역동적인 추격 연출과 시각적 세계관이 강렬한 영화적 경험을 제공합니다."
   },
@@ -405,7 +405,7 @@ const movies = [
     cast: ["키아누 리브스","마이클 니크비스트","알피 앨런"],
     poster: "https://img.sbs.co.kr/newsnet/etv/upload/2014/11/19/30000435949.jpg",
     posterSource: "https://news.sbs.co.kr/news/endPage.do?news_id=N1002693575",
-    streaming: { platform: "OTT", url: "https://www.justwatch.com/kr/영화/john-wick" },
+    streaming: {"platform":"Netflix","url":"https://www.netflix.com/kr/title/80013762"},
     summary: "은퇴한 암살자 존 윅은 평온한 일상을 잃은 뒤 자신이 떠났던 세계로 다시 돌아간다.",
     recommendationReason: "절제된 대사와 정교하게 구성된 액션, 독특한 범죄 세계관이 매력적입니다."
   },
