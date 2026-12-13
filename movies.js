@@ -27,7 +27,7 @@ const movies = [
   {
     title: "남한산성", genres: ["역사","전쟁","액션"],
     imdbRating: 6.8, imdbId: "tt7160176",
-    releaseYear: 2017, runtime: 140, director: "황동혁",
+    releaseYear: 2017, releaseDate: "2017.10.03", runtime: 140, director: "황동혁",
     cast: ["김윤석","이병헌","박해일"],
     poster: "https://m.media-amazon.com/images/M/MV5BYmQ0Mjg3YTUtNDA0Yi00NmY3LTk0NDAtNTVhZTdhNDlhOWE4XkEyXkFqcGc%40._V1_FMjpg_UX1000_.jpg",
     posterSource: "https://www.imdb.com/title/tt7160176/fullcredits/",
@@ -38,7 +38,7 @@ const movies = [
   {
     title: "명량", genres: ["역사","전쟁","액션"],
     imdbRating: 7.1, imdbId: "tt3541262",
-    releaseYear: 2014, runtime: 126, director: "김한민",
+    releaseYear: 2014, releaseDate: "2014.07.30", runtime: 126, director: "김한민",
     cast: ["최민식","류승룡","조진웅"],
     poster: "https://image.tmdb.org/t/p/original/oiGWBskDMrP8zTJ5XqHPiPh6Ir2.jpg",
     posterSource: "https://www.themoviedb.org/movie/282631/images/posters?language=ko-KR",
@@ -49,7 +49,7 @@ const movies = [
   {
     title: "택시운전사", genres: ["역사"],
     imdbRating: 7.9, imdbId: "tt6878038",
-    releaseYear: 2017, runtime: 138, director: "장훈",
+    releaseYear: 2017, releaseDate: "2017.08.02", runtime: 138, director: "장훈",
     cast: ["송강호","토마스 크레취만","유해진"],
     poster: "https://t1.daumcdn.net/brunch/service/user/2U0w/image/e-2XgmHIcX5i8jZi9y3GNJn8mi8.jpg",
     posterSource: "https://brunch.co.kr/@roundej85/58",
@@ -60,7 +60,7 @@ const movies = [
   {
     title: "그녀", genres: ["SF","로맨스"],
     imdbRating: 8, imdbId: "tt1798709",
-    releaseYear: 2013, runtime: 126, director: "스파이크 존즈",
+    releaseYear: 2013, releaseDate: "2014.05.22", runtime: 126, director: "스파이크 존즈",
     cast: ["호아킨 피닉스","스칼릿 조핸슨","에이미 애덤스"],
     poster: "https://m.media-amazon.com/images/M/MV5BZDU5NTAyYjMtN2QxNy00MjE4LTg0MDQtZDE2NWYwMjk4MDc4XkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt1798709/mediaviewer/rm1539299328/",
@@ -71,7 +71,7 @@ const movies = [
   {
     title: "어벤져스", genres: ["SF","액션"],
     imdbRating: 8, imdbId: "tt0848228",
-    releaseYear: 2012, runtime: 143, director: "조스 웨던",
+    releaseYear: 2012, releaseDate: "2012.04.26", runtime: 143, director: "조스 웨던",
     cast: ["로버트 다우니 주니어","크리스 에반스","스칼릿 조핸슨"],
     poster: "https://image.cine21.com/cine21/poster/2012/0319/19_50_28__4f670f744c37b.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=30742",
@@ -82,7 +82,7 @@ const movies = [
   {
     title: "인셉션", genres: ["SF","액션","공포/스릴러"],
     imdbRating: 8.8, imdbId: "tt1375666",
-    releaseYear: 2010, runtime: 148, director: "크리스토퍼 놀란",
+    releaseYear: 2010, releaseDate: "2010.07.21", runtime: 148, director: "크리스토퍼 놀란",
     cast: ["레오나르도 디카프리오","조셉 고든 레빗","엘리엇 페이지"],
     poster: "https://avatars.mds.yandex.net/get-kinopoisk-image/1773646/59a8866f-c008-4524-9716-39675622620c/1920x",
     posterSource: "https://www.kinopoisk.ru/picture/1309670/",
@@ -93,7 +93,7 @@ const movies = [
   {
     title: "매트릭스", genres: ["SF","액션"],
     imdbRating: 8.7, imdbId: "tt0133093",
-    releaseYear: 1999, runtime: 136, director: "라나 워쇼스키, 릴리 워쇼스키",
+    releaseYear: 1999, releaseDate: "1999.05.15", runtime: 136, director: "라나 워쇼스키, 릴리 워쇼스키",
     cast: ["키아누 리브스","로런스 피시번","캐리 앤 모스"],
     poster: "https://cdn.chunchu.yonsei.ac.kr/news/photo/202105/27955_15029_1430.jpg",
     posterSource: "https://chunchu.yonsei.ac.kr/news/articleView.html?idxno=27955",
@@ -104,7 +104,7 @@ const movies = [
   {
     title: "센과 치히로의 행방불명", genres: ["애니메이션"],
     imdbRating: 8.6, imdbId: "tt0245429",
-    releaseYear: 2001, runtime: 125, director: "미야자키 하야오",
+    releaseYear: 2001, releaseDate: "2002.06.28", runtime: 125, director: "미야자키 하야오",
     cast: ["히이라기 루미","이리노 미유","나츠키 마리"],
     poster: "https://image.tmdb.org/t/p/original/aZuBfbR0PnCb2up7lqHDsgJlLjs.jpg",
     posterSource: "https://www.themoviedb.org/movie/129/images/posters?language=ko-KR",
@@ -115,7 +115,7 @@ const movies = [
   {
     title: "너의 이름은.", genres: ["애니메이션","로맨스"],
     imdbRating: 8.4, imdbId: "tt5311514",
-    releaseYear: 2016, runtime: 106, director: "신카이 마코토",
+    releaseYear: 2016, releaseDate: "2017.01.04", runtime: 106, director: "신카이 마코토",
     cast: ["카미키 류노스케","카미시라이시 모네"],
     poster: "https://digitalchosun.dizzo.com/site/data/img_dir/2017/01/12/2017011212197_0.jpg",
     posterSource: "https://digitalchosun.dizzo.com/site/data/html_dir/2017/01/12/2017011212197.html",
@@ -126,7 +126,7 @@ const movies = [
   {
     title: "하울의 움직이는 성", genres: ["애니메이션","로맨스"],
     imdbRating: 8.2, imdbId: "tt0347149",
-    releaseYear: 2004, runtime: 119, director: "미야자키 하야오",
+    releaseYear: 2004, releaseDate: "2004.12.23", runtime: 119, director: "미야자키 하야오",
     cast: ["바이쇼 치에코","기무라 타쿠야","미와 아키히로"],
     poster: "https://image.cine21.com/cine21/poster/2014/1114/13_45_28__546588e892226.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=9228",
@@ -137,7 +137,7 @@ const movies = [
   {
     title: "인사이드 아웃", genres: ["애니메이션","코미디"],
     imdbRating: 8.1, imdbId: "tt2096673",
-    releaseYear: 2015, runtime: 95, director: "피트 닥터",
+    releaseYear: 2015, releaseDate: "2015.07.09", runtime: 95, director: "피트 닥터",
     cast: ["에이미 포엘러","필리스 스미스","빌 헤이더"],
     poster: "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F773p%2Fimage%2FI4x43E1qYPs7fuOeK4OAG3_tyW8.jpg",
     posterSource: "https://brunch.co.kr/@xkrrudfbs45/21",
@@ -148,7 +148,7 @@ const movies = [
   {
     title: "쿵푸팬더", genres: ["애니메이션","액션","코미디"],
     imdbRating: 7.6, imdbId: "tt0441773",
-    releaseYear: 2008, runtime: 90, director: "마크 오스본, 존 스티븐슨",
+    releaseYear: 2008, releaseDate: "2008.06.05", runtime: 90, director: "마크 오스본, 존 스티븐슨",
     cast: ["잭 블랙","더스틴 호프먼","안젤리나 졸리"],
     poster: "https://image.tmdb.org/t/p/original/c3Dzd3A3QE0LkKb5HMOHTzs2Fyg.jpg",
     posterSource: "https://www.themoviedb.org/movie/9502-kung-fu-panda/images/posters?language=ko-KR",
@@ -159,7 +159,7 @@ const movies = [
   {
     title: "덩케르크", genres: ["전쟁","역사","액션"],
     imdbRating: 7.8, imdbId: "tt5013056",
-    releaseYear: 2017, runtime: 107, director: "크리스토퍼 놀란",
+    releaseYear: 2017, releaseDate: "2017.07.20", runtime: 107, director: "크리스토퍼 놀란",
     cast: ["핀 화이트헤드","톰 하디","마크 라이런스"],
     poster: "https://talkimg.imbc.com/TVianUpload/tvian/TViews/image/2016/12/20/pUGaMcGIb9wE636178303879007624.jpg",
     posterSource: "https://enews.imbc.com/News/RetrieveNewsInfo/195721",
@@ -170,7 +170,7 @@ const movies = [
   {
     title: "인천상륙작전", genres: ["전쟁","역사","액션"],
     imdbRating: 6.2, imdbId: "tt4939066",
-    releaseYear: 2016, runtime: 115, director: "이재한",
+    releaseYear: 2016, releaseDate: "2016.07.27", runtime: 115, director: "이재한",
     cast: ["이정재","이범수","리암 니슨"],
     poster: "https://minio.nculture.org/amsweb-opt/multimedia_assets/157/21725/9716/c/21725-full-size.jpg",
     posterSource: "https://ncms.nculture.org/korean-war/story/4168",
@@ -181,7 +181,7 @@ const movies = [
   {
     title: "1917", genres: ["전쟁","역사","액션"],
     imdbRating: 8.2, imdbId: "tt8579674",
-    releaseYear: 2019, runtime: 119, director: "샘 멘데스",
+    releaseYear: 2019, releaseDate: "2020.02.19", runtime: 119, director: "샘 멘데스",
     cast: ["조지 매케이","딘 찰스 채프먼"],
     poster: "https://image.cine21.com/cine21/poster/2020/0212/16_02_00__5e43a2e8c9656.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=55701",
@@ -192,7 +192,7 @@ const movies = [
   {
     title: "태극기 휘날리며", genres: ["전쟁","역사","액션"],
     imdbRating: 8, imdbId: "tt0386064",
-    releaseYear: 2004, runtime: 148, director: "강제규",
+    releaseYear: 2004, releaseDate: "2004.02.05", runtime: 148, director: "강제규",
     cast: ["장동건","원빈","이은주"],
     poster: "https://mblogthumb-phinf.pstatic.net/MjAyMTA2MjNfMjMw/MDAxNjI0NDM2NjExMTQx.lfP3ozf7elFcGJn3WPsOSLsVLLH5HnjFuYCbDyg8n04g.Xjg9i5id7lSfUiFzSmyds_gkohlhfb0i_JsKmxZ3Yi0g.JPEG.mopaspr/%EC%82%AC%EC%A7%841.jpeg?type=w800",
     posterSource: "https://blog.naver.com/mopaspr/222409510824?viewType=pc",
@@ -203,7 +203,7 @@ const movies = [
   {
     title: "쇼생크 탈출", genres: ["범죄"],
     imdbRating: 9.3, imdbId: "tt0111161",
-    releaseYear: 1994, runtime: 142, director: "프랭크 다라본트",
+    releaseYear: 1994, releaseDate: "1995.01.28", runtime: 142, director: "프랭크 다라본트",
     cast: ["팀 로빈스","모건 프리먼"],
     poster: "https://m.media-amazon.com/images/M/MV5BM2I0Yjg4OWItZWVmNi00MjJkLWEwZjctZjVjOTgwYWNmODhmXkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt0111161/mediaviewer/rm2318826752/",
@@ -214,7 +214,7 @@ const movies = [
   {
     title: "어느 가족", genres: ["범죄"],
     imdbRating: 7.9, imdbId: "tt8075192",
-    releaseYear: 2018, runtime: 121, director: "고레에다 히로카즈",
+    releaseYear: 2018, releaseDate: "2018.07.26", runtime: 121, director: "고레에다 히로카즈",
     cast: ["릴리 프랭키","안도 사쿠라","마츠오카 마유"],
     poster: "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F1hP1%2Fimage%2FEbreO6Qx-G51GvOaeklPxMfyhsk.jpg",
     posterSource: "https://brunch.co.kr/@dnfladydgk/364",
@@ -225,7 +225,7 @@ const movies = [
   {
     title: "곡성", genres: ["공포/스릴러","미스터리"],
     imdbRating: 7.4, imdbId: "tt5215952",
-    releaseYear: 2016, runtime: 156, director: "나홍진",
+    releaseYear: 2016, releaseDate: "2016.05.12", runtime: 156, director: "나홍진",
     cast: ["곽도원","황정민","천우희","쿠니무라 준"],
     poster: "https://image.tmdb.org/t/p/original/ddRulEfyQlUimCNhM13NfZnIJwK.jpg",
     posterSource: "https://www.themoviedb.org/movie/293670/images/posters?language=ko-KR",
@@ -236,7 +236,7 @@ const movies = [
   {
     title: "겟 아웃", genres: ["공포/스릴러","미스터리"],
     imdbRating: 7.8, imdbId: "tt5052448",
-    releaseYear: 2017, runtime: 103, director: "조던 필",
+    releaseYear: 2017, releaseDate: "2017.05.17", runtime: 103, director: "조던 필",
     cast: ["다니엘 칼루야","앨리슨 윌리엄스"],
     poster: "https://images.justwatch.com/poster/309921161/s718/get-out.jpg",
     posterSource: "https://www.justwatch.com/kr/영화/get-out",
@@ -247,7 +247,7 @@ const movies = [
   {
     title: "유전", genres: ["공포/스릴러","미스터리"],
     imdbRating: 7.3, imdbId: "tt7784604",
-    releaseYear: 2018, runtime: 127, director: "아리 애스터",
+    releaseYear: 2018, releaseDate: "2018.06.07", runtime: 127, director: "아리 애스터",
     cast: ["토니 콜렛","알렉스 울프","밀리 샤피로"],
     poster: "https://image.cine21.com/cine21/poster/2020/0407/11_57_13__5e8bec09a2c5b.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=52743",
@@ -258,7 +258,7 @@ const movies = [
   {
     title: "나의 문어 선생님", genres: ["다큐멘터리"],
     imdbRating: 8.1, imdbId: "tt12888462",
-    releaseYear: 2020, runtime: 85, director: "피파 얼리치, 제임스 리드",
+    releaseYear: 2020, releaseDate: "2020.09.07", releaseDateLabel: "국내 OTT 공개일", runtime: 85, director: "피파 얼리치, 제임스 리드",
     cast: ["크레이그 포스터"],
     poster: "https://images.metahub.space/poster/medium/tt12888462/img",
     posterSource: "https://www.imdb.com/title/tt12888462/",
@@ -269,7 +269,7 @@ const movies = [
   {
     title: "프리 솔로", genres: ["다큐멘터리"],
     imdbRating: 8.1, imdbId: "tt7775622",
-    releaseYear: 2018, runtime: 100, director: "엘리자베스 차이 바사렐리, 지미 친",
+    releaseYear: 2018, releaseDate: "2019.03.09", releaseDateLabel: "국내 방영일 (KBS1)", runtime: 100, director: "엘리자베스 차이 바사렐리, 지미 친",
     cast: ["알렉스 호놀드"],
     poster: "https://images.metahub.space/poster/medium/tt7775622/img",
     posterSource: "https://www.imdb.com/title/tt7775622/",
@@ -280,7 +280,7 @@ const movies = [
   {
     title: "님아, 그 강을 건너지 마오", genres: ["다큐멘터리","로맨스"],
     imdbRating: 7.9, imdbId: "tt4063314",
-    releaseYear: 2014, runtime: 86, director: "진모영",
+    releaseYear: 2014, releaseDate: "2014.11.27", runtime: 86, director: "진모영",
     cast: ["조병만","강계열"],
     poster: "https://images.1screen.tv/poster/3ee31765-6352-4e13-b00e-f29ed1b347be.jpeg",
     posterSource: "https://1screen.ciatr.jp/movie/191776",
@@ -291,7 +291,7 @@ const movies = [
   {
     title: "타이타닉", genres: ["로맨스","역사"],
     imdbRating: 8, imdbId: "tt0120338",
-    releaseYear: 1997, runtime: 194, director: "제임스 카메론",
+    releaseYear: 1997, releaseDate: "1998.02.20", runtime: 194, director: "제임스 카메론",
     cast: ["레오나르도 디카프리오","케이트 윈슬렛"],
     poster: "https://media-cache.cinematerial.com/p/500x/urgigo42/titanic-south-korean-movie-poster.jpg?v=1673648307",
     posterSource: "https://www.cinematerial.com/movies/titanic-i120338/p/urgigo42",
@@ -302,7 +302,7 @@ const movies = [
   {
     title: "비포 선라이즈", genres: ["로맨스"],
     imdbRating: 8.1, imdbId: "tt0112471",
-    releaseYear: 1995, runtime: 105, director: "리처드 링클레이터",
+    releaseYear: 1995, releaseDate: "1996.03.30", runtime: 105, director: "리처드 링클레이터",
     cast: ["에단 호크","줄리 델피"],
     poster: "https://www.cinecube.co.kr/uploads/MOVIE/20240708113755716.jpg",
     posterSource: "https://www.cinecube.co.kr/cinema/view/4403",
@@ -313,7 +313,7 @@ const movies = [
   {
     title: "이터널 선샤인", genres: ["로맨스","SF"],
     imdbRating: 8.3, imdbId: "tt0338013",
-    releaseYear: 2004, runtime: 108, director: "미셸 공드리",
+    releaseYear: 2004, releaseDate: "2005.11.10", runtime: 108, director: "미셸 공드리",
     cast: ["짐 캐리","케이트 윈슬렛"],
     poster: "https://img6.yna.co.kr/etc/inner/KR/2024/12/10/AKR20241210119400005_01_i_P4.jpg",
     posterSource: "https://www.yna.co.kr/view/AKR20241210119400005",
@@ -324,7 +324,7 @@ const movies = [
   {
     title: "메멘토", genres: ["미스터리","공포/스릴러"],
     imdbRating: 8.4, imdbId: "tt0209144",
-    releaseYear: 2000, runtime: 113, director: "크리스토퍼 놀란",
+    releaseYear: 2000, releaseDate: "2001.08.24", runtime: 113, director: "크리스토퍼 놀란",
     cast: ["가이 피어스","캐리 앤 모스","조 판톨리아노"],
     poster: "https://image.cine21.com/cine21/poster/2020/0804/1401_5f2904a9dbc10.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=1401",
@@ -335,7 +335,7 @@ const movies = [
   {
     title: "나이브스 아웃", genres: ["미스터리","범죄","코미디","공포/스릴러"],
     imdbRating: 7.9, imdbId: "tt8946378",
-    releaseYear: 2019, runtime: 130, director: "라이언 존슨",
+    releaseYear: 2019, releaseDate: "2019.12.04", runtime: 130, director: "라이언 존슨",
     cast: ["다니엘 크레이그","아나 데 아르마스","크리스 에반스"],
     poster: "https://www.cinecube.co.kr/uploads/MOVIE/20200118162845687.jpg",
     posterSource: "https://www.cinecube.co.kr/cinema/view/1124",
@@ -346,7 +346,7 @@ const movies = [
   {
     title: "헤어질 결심", genres: ["미스터리","로맨스","범죄","공포/스릴러"],
     imdbRating: 7.2, imdbId: "tt12477480",
-    releaseYear: 2022, runtime: 138, director: "박찬욱",
+    releaseYear: 2022, releaseDate: "2022.06.29", runtime: 138, director: "박찬욱",
     cast: ["탕웨이","박해일"],
     poster: "https://cdn.hk01.com/di/media/images/dw/20220812/634759498665299968258709.jpeg/MV-4PJ_3Jf2thyPScAvaYG0YKFZTWxZvqfE32KnxN9g?v=w1920",
     posterSource: "https://www.hk01.com/電影/819943/湯唯於韓國舉辦代表作品展-將重映四部電影-色-戒-竟然無份",
@@ -357,7 +357,7 @@ const movies = [
   {
     title: "범죄도시", genres: ["범죄","액션","공포/스릴러"],
     imdbRating: 7.2, imdbId: "tt7468056",
-    releaseYear: 2017, runtime: 121, director: "강윤성",
+    releaseYear: 2017, releaseDate: "2017.10.03", runtime: 121, director: "강윤성",
     cast: ["마동석","윤계상"],
     poster: "https://image.tmdb.org/t/p/original/6ABcDZKMEITg8bMwtGMh6ApKIm7.jpg",
     posterSource: "https://www.themoviedb.org/movie/479718/images/posters?language=ko-KR",
@@ -368,7 +368,7 @@ const movies = [
   {
     title: "살인의 추억", genres: ["범죄","미스터리","공포/스릴러"],
     imdbRating: 8.1, imdbId: "tt0353969",
-    releaseYear: 2003, runtime: 131, director: "봉준호",
+    releaseYear: 2003, releaseDate: "2003.04.25", runtime: 131, director: "봉준호",
     cast: ["송강호","김상경","김뢰하"],
     poster: "https://image.tmdb.org/t/p/original/3I1Ng4sxDUyPOdVu3lQ20N14PGE.jpg",
     posterSource: "https://www.themoviedb.org/movie/11423/images/posters?language=ko-KR",
@@ -379,7 +379,7 @@ const movies = [
   {
     title: "신세계", genres: ["범죄","공포/스릴러"],
     imdbRating: 7.5, imdbId: "tt2625030",
-    releaseYear: 2013, runtime: 134, director: "박훈정",
+    releaseYear: 2013, releaseDate: "2013.02.21", runtime: 134, director: "박훈정",
     cast: ["이정재","최민식","황정민"],
     poster: "https://qna.smzdm.com/202003/27/5e7d75159ac236335.jpg_e1080.jpg",
     posterSource: "https://post.smzdm.com/p/a992owzo/",
@@ -390,7 +390,7 @@ const movies = [
   {
     title: "매드맥스: 분노의 도로", genres: ["액션","SF"],
     imdbRating: 8.1, imdbId: "tt1392190",
-    releaseYear: 2015, runtime: 121, director: "조지 밀러",
+    releaseYear: 2015, releaseDate: "2015.05.14", runtime: 121, director: "조지 밀러",
     cast: ["톰 하디","샤를리즈 테론","니콜라스 홀트"],
     poster: "https://image.cine21.com/cine21/poster/2020/0518/16_02_26__5ec2330292fca.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=30208",
@@ -401,7 +401,7 @@ const movies = [
   {
     title: "존 윅", genres: ["액션","범죄","공포/스릴러"],
     imdbRating: 7.5, imdbId: "tt2911666",
-    releaseYear: 2014, runtime: 101, director: "채드 스타헬스키",
+    releaseYear: 2014, releaseDate: "2015.01.21", runtime: 101, director: "채드 스타헬스키",
     cast: ["키아누 리브스","마이클 니크비스트","알피 앨런"],
     poster: "https://img.sbs.co.kr/newsnet/etv/upload/2014/11/19/30000435949.jpg",
     posterSource: "https://news.sbs.co.kr/news/endPage.do?news_id=N1002693575",
@@ -412,7 +412,7 @@ const movies = [
   {
     title: "베테랑", genres: ["액션","범죄","코미디"],
     imdbRating: 7, imdbId: "tt4768764",
-    releaseYear: 2015, runtime: 123, director: "류승완",
+    releaseYear: 2015, releaseDate: "2015.08.05", runtime: 123, director: "류승완",
     cast: ["황정민","유아인","유해진","오달수"],
     poster: "https://image.tmdb.org/t/p/original/aU3935dGufdeVgNHMPv2IxcdUah.jpg",
     posterSource: "https://www.themoviedb.org/movie/346646/images/posters?language=ko-KR",
@@ -423,7 +423,7 @@ const movies = [
   {
     title: "극한직업", genres: ["코미디","액션","범죄"],
     imdbRating: 7.1, imdbId: "tt9541602",
-    releaseYear: 2019, runtime: 111, director: "이병헌",
+    releaseYear: 2019, releaseDate: "2019.01.23", runtime: 111, director: "이병헌",
     cast: ["류승룡","이하늬","진선규","이동휘","공명"],
     poster: "https://m.media-amazon.com/images/M/MV5BNjkwYmRiY2EtYTAwZi00ZTA1LTk4OTgtNzlhYTVlM2RmOWExXkEyXkFqcGc%40._V1_.jpg",
     posterSource: "https://www.imdb.com/title/tt9541602/",
@@ -434,7 +434,7 @@ const movies = [
   {
     title: "그랜드 부다페스트 호텔", genres: ["코미디","범죄"],
     imdbRating: 8.1, imdbId: "tt2278388",
-    releaseYear: 2014, runtime: 100, director: "웨스 앤더슨",
+    releaseYear: 2014, releaseDate: "2014.03.20", runtime: 100, director: "웨스 앤더슨",
     cast: ["랄프 파인즈","토니 레볼로리","시얼샤 로넌"],
     poster: "https://img1.daumcdn.net/thumb/R1280x0.fjpg/?fname=http%3A%2F%2Ft1.daumcdn.net%2Fbrunch%2Fservice%2Fuser%2F3oZA%2Fimage%2Fml_g28_Le8USu0JhkNEvpqx2OhY.jpg",
     posterSource: "https://brunch.co.kr/@930/258",
@@ -445,7 +445,7 @@ const movies = [
   {
     title: "세 얼간이", genres: ["코미디","로맨스"],
     imdbRating: 8.4, imdbId: "tt1187043",
-    releaseYear: 2009, runtime: 171, director: "라지쿠마르 히라니",
+    releaseYear: 2009, releaseDate: "2011.08.18", runtime: 171, director: "라지쿠마르 히라니",
     cast: ["아미르 칸","R. 마드하반","샤르만 조시","카리나 카푸르"],
     poster: "https://image.cine21.com/cine21/poster/2016/1014/16_33_57__58008a65700f2.jpg",
     posterSource: "https://cine21.com/movie/info/?movie_id=28206",
