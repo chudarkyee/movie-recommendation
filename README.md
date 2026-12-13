@@ -1,21 +1,111 @@
-# 오늘의 영화관
+# 오늘의 영화관 (8조)
 
-오픈소스개발과활용 팀 프로젝트. 장르별로 영화를 고르고 줄거리와 추천 이유를 읽을 수 있는 웹사이트입니다. 제목과 예시 영화는 팀원들이 함께 변경할 수 있습니다.
+오픈소스개발과활용 팀 프로젝트 | 영화 소개 및 추천 웹사이트
 
-## 실행
-저장소를 내려받은 뒤 브라우저에서 index.html을 엽니다. 별도 설치나 API 키는 필요하지 않습니다.
+- **배포 주소:** [오늘의 영화관](https://chudarkyee.github.io/movie-recommendation/)
+- **영화 목록:** [영화 추천 페이지](https://chudarkyee.github.io/movie-recommendation/movies.html)
+- **저장소:** [GitHub](https://github.com/chudarkyee/movie-recommendation)
+- **문서 기준:** 2026년 12월 13일의 main 소스 코드
 
-## 작업 나누기
-| 파일 | 담당할 수 있는 작업 |
+## 1. 프로젝트 소개
+
+여러 OTT 서비스에 많은 영화가 있지만, 어떤 작품을 볼지 결정하는 과정에서 시간이 소요된다. 장르별 영화 정보와 줄거리, 추천 이유, 평점을 한곳에서 확인하고 해당 OTT 작품 페이지로 이동할 수 있도록 사이트를 기획했다. 팀에서 영화 추천, D-DAY, 취미 공유의 세 가지 주제를 검토한 뒤 영화 추천으로 결정했다.
+
+## 2. 주요 기능 및 페이지 구성
+
+| 기능 | 구현 내용 |
 | --- | --- |
-| index.html | 화면 구조와 장르 선택 메뉴 |
-| style.css | 색상, 글꼴, 모바일 화면 |
-| movies.js | 제목, 장르, 줄거리, 추천 이유 추가 |
-| app.js | 장르 필터와 영화 카드 표시 |
+| 시작 화면 | 사이트 소개 및 영화 추천 페이지 이동 |
+| 영화 목록 | 41편, 11개 장르, 복수 장르 등록 및 장르 선택·좌우 이동 |
+| 검색 | 영화 제목 검색 및 최근 검색 기록 최대 5개 관리 |
+| 영화 상세 정보 | 포스터, 줄거리, 추천 이유, 감독, 출연진, 국내 개봉·공개일, 러닝타임 |
+| 평점 | IMDb 10점 만점 값을 5점 만점 별점으로 환산하여 반 개 단위로 표시 |
+| OTT 연결 | Netflix, TVING, Disney+, Watcha 개별 작품 페이지 연결 |
+| 찜 목록 | 관심 영화 저장, 삭제, 상세 정보 열기 |
+| 랜덤 추천 | 등록 영화 중 최대 3편을 무작위로 추천 |
+| 반응형 화면 | CSS 미디어 쿼리로 모바일 화면에 대응 |
 
-## 팀원 작업 예시
-1. 협업 초대를 수락한 뒤 처음 한 번 `git clone https://github.com/chudarkyee/movie-recommendation.git`을 실행하고 프로젝트 폴더로 이동합니다.
-2. 작업 시작 전에 `git switch main`, `git pull --ff-only origin main`으로 최신 내용을 받습니다. `git log --oneline -5`로 최근 변경을 확인합니다.
-3. 예를 들어 영화 추가 작업은 `git switch -c feature/add-films`으로 브랜치를 만든 뒤 movies.js에서 진행합니다. 동시에 작업할 때는 각자 다른 브랜치 이름을 씁니다.
-4. index.html을 열어 장르 선택과 추천 이유 펼치기를 확인합니다. 수정한 파일을 `git add movies.js`로 선택하고 `git commit -m "추천 영화 추가"`, `git push -u origin feature/add-films`를 실행합니다.
-5. GitHub에서 해당 브랜치로 Pull Request를 열면 팀원이 바뀐 내용을 확인하고 main에 합칠 수 있습니다.
+페이지 흐름: `index.html` (소개) → `movies.html` (검색·필터·추천) → 영화 상세 정보 팝업 또는 외부 OTT 페이지.
+
+개인 맞춤형 추천, 사용자 영화 제안 접수, 정렬 기능 확대는 향후 계획이며 현재 구현 기능에 포함하지 않는다.
+
+## 3. 사용 기술과 오픈소스
+
+| 기술 | 사용 목적 |
+| --- | --- |
+| HTML5 | 페이지 구조, 영화 카드 영역, 상세·추천 팝업 |
+| CSS3 | 색상, 레이아웃, 카드 디자인, 반응형 화면 |
+| JavaScript | 장르 필터링, 제목 검색, DOM 갱신, 랜덤 추천, 찜 목록 |
+| localStorage | 현재 브라우저에서 최근 검색 기록과 찜 목록 보관 |
+| Git / GitHub | 소스 관리, 커밋, 브랜치 및 PR 협업 |
+| GitHub Pages | 정적 웹사이트 배포 |
+| [Pretendard v1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9) | 오픈소스 글꼴 (SIL Open Font License 1.1), jsDelivr CDN으로 로드 |
+
+외부 이미지와 IMDb 평점·작품 링크, OTT 링크를 이용한다. 각 영화의 포스터 출처와 IMDb ID는 movies.js에 기록되어 있으며, 영화 포스터의 권리는 각 권리자에게 있다. 외부 이미지 링크 및 국내 OTT 제공 상태는 변경될 수 있다. 실시간 평점 조회, 로그인, 사용자 간 동기화는 제공하지 않는다.
+
+## 4. 저장소 구조 및 실행 방법
+
+```text
+movie-recommendation/
+├── index.html             # 시작 화면
+├── movies.html            # 영화 추천 페이지
+├── style.css              # 스타일 및 반응형 디자인
+├── movies.js              # 영화 데이터 및 검색 함수
+├── app.js                 # 화면 동작 및 추천·찜 기능
+├── README.md              # 공용 프로젝트 문서
+└── docs/members/          # 계정별 개인 README
+```
+
+배포 주소에 접속하거나 저장소를 복제한 후 `index.html`을 브라우저에서 열면 된다. 별도 빌드, 패키지 설치, API 키가 필요하지 않다. 외부 글꼴, 이미지 및 OTT 페이지에는 인터넷 연결이 필요하다.
+
+```sh
+git clone https://github.com/chudarkyee/movie-recommendation.git
+cd movie-recommendation
+```
+
+## 5. 역할 분담 및 조원별 기여
+
+공개 저장소에서는 개인 실명 대신 GitHub 계정으로 기록한다. 아래 개인 문서는 확인된 커밋과 팀 역할 분담을 바탕으로 정리한 초안으로, 각 조원이 자신의 수행 범위와 회고를 직접 확인·보완한다.
+
+| 계정 | 역할 및 주요 작업 | 개인 README |
+| --- | --- | --- |
+| [chudarkyee](https://github.com/chudarkyee) | 기획 및 팀장 | [문서](docs/members/chudarkyee/README.md) |
+| [a01051430579-rgb](https://github.com/a01051430579-rgb) | 영화 데이터 기여 (콘텐츠 담당과 계정 매칭은 본인 확인 필요) | [문서](docs/members/a01051430579-rgb/README.md) |
+| [inseoi147-stack](https://github.com/inseoi147-stack) | HTML 및 화면 구성 | [문서](docs/members/inseoi147-stack/README.md) |
+| [minsoo1530](https://github.com/minsoo1530) | CSS 및 웹사이트 디자인 | [문서](docs/members/minsoo1530/README.md) |
+| [Yangjunmo67](https://github.com/Yangjunmo67) | JavaScript 및 사용자 기능 | [문서](docs/members/Yangjunmo67/README.md) |
+
+## 6. GitHub 활동 및 협업 과정
+
+- [Commit 기록](https://github.com/chudarkyee/movie-recommendation/commits/main/): 2026년 12월 13일 점검 당시 100개 이상 확인. 초기 구축, 장르 구조 개선, 영화 추가, 디자인 및 검색·찜·상세 정보 개선 등 단계별 변경이 남아 있다.
+- [Branch 목록](https://github.com/chudarkyee/movie-recommendation/branches): main, docs/team-8-rules, feature/genre-categories 및 제출용 문서 브랜치.
+- [PR #1](https://github.com/chudarkyee/movie-recommendation/pull/1): 팀 규칙·역할 분담 정리 (점검 당시 미병합).
+- [PR #2](https://github.com/chudarkyee/movie-recommendation/pull/2): 장르 선택 메뉴 확대 (병합 완료).
+- [Issue #3](https://github.com/chudarkyee/movie-recommendation/issues/3): 최신 README 및 개인별 기여 기록 보완.
+- 팀회의는 카카오톡 보이스톡을 이용하고 각자 작업 후 상호 검토하며 최소 한 번 이상 커밋하는 것을 원칙으로 정했다. 개인별 PR과 리뷰 기록은 실제 수행한 내역만 기재한다.
+
+### 협업 방법
+
+최신 main 받기 → 담당 작업 Issue 확인 → 브랜치 생성 → 수정 및 테스트 → Commit/Push → PR 작성 → 다른 조원 Review → Merge.
+
+```sh
+git switch main
+git pull --ff-only origin main
+git switch -c feature/my-task
+# 담당 파일 수정 및 테스트
+git add <수정한-파일>
+git commit -m "변경 목적과 내용을 설명"
+git push -u origin feature/my-task
+```
+
+## 7. 프로젝트 회고 및 남은 점검
+
+초기에는 영화 소개와 장르 필터를 중심으로 개발했고, 협업 과정에서 검색과 찜 목록, 상세 정보, 추천 화면을 확장했다. 영화가 여러 장르에 속하는 문제는 배열 구조로 해결했으며 데이터 변경과 화면 동작을 분리해 영화 추가 시 화면 코드를 반복 수정할 필요를 줄였다. 개선 과정에서 직접 main에 반영한 작업이 많았으므로 이후에는 실제 개선 사항을 Issue로 관리하고 브랜치와 PR을 이용한 상호 검토를 보완할 필요가 있다.
+
+- [ ] 최신 GitHub Pages 배포 화면과 PC·모바일 기능 점검
+- [ ] 외부 포스터와 OTT 작품 링크의 유효성 검사
+- [ ] 개인별 README의 기여 내역과 회고를 본인이 확인하고 PR 검토
+- [ ] 프로젝트 코드 라이선스와 .gitignore 필요 범위를 팀에서 합의
+- [ ] 개인 맞춤 추천, 사용자 영화 추천 접수 등의 후속 기능 검토
+
+이 문서의 기능 설명은 소스 코드 기준이며, 외부 링크의 실시간 정상 동작이나 로그인 후 재생 성공을 보증하지 않는다.
