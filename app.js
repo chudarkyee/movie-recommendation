@@ -184,7 +184,7 @@ function openMovieModal(movie, trigger) {
   facts.className = "modal-film-facts";
   const factItems = [
     ["개봉 연도", movie.releaseYear ? movie.releaseYear + "년" : "정보 없음"],
-    ["국내 개봉일", movie.releaseDate || "정보 없음"],
+    [movie.releaseDateLabel || "국내 개봉일", movie.releaseDate || "정보 없음"],
     ["러닝타임", movie.runtime ? movie.runtime + "분" : "정보 없음"],
     ["감독", movie.director || "정보 없음"],
     ["주요 출연진", Array.isArray(movie.cast) ? movie.cast.join(" · ") : "정보 없음"]
