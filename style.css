@@ -1078,3 +1078,20 @@ body.recommendation-modal-open{overflow:hidden}
     bottom: 16px;
   }
 }
+
+
+/* 화면에 항상 보이도록 찜 목록 버튼 위치를 확정 */
+#favorites-toggle {
+  position: fixed !important;
+  display: flex !important;
+  right: 24px !important;
+  bottom: 24px !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+  #favorites-toggle {
+    right: 16px !important;
+    bottom: 16px !important;
+  }
+}
