@@ -1057,3 +1057,24 @@ body.recommendation-modal-open{overflow:hidden}
 /* 국내 OTT 브랜드별 버튼 색상 */
 .watch-button.tving { background: #ff153c; color: #080808; font-weight: 800; text-shadow: 0.7px 0.7px 0 #a7f4ec; }
 .watch-button.watcha { background: #ff0558; color: #fff; }
+
+
+/* 찜 목록을 화면 오른쪽 아래에 고정 */
+.movie-page main {
+  padding-bottom: 96px;
+}
+
+.movie-page .favorites-toggle {
+  position: fixed;
+  z-index: 40;
+  right: 24px;
+  bottom: 24px;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .movie-page .favorites-toggle {
+    right: 16px;
+    bottom: 16px;
+  }
+}
