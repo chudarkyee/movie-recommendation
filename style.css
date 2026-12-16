@@ -1095,3 +1095,12 @@ body.recommendation-modal-open{overflow:hidden}
     bottom: 16px !important;
   }
 }
+
+
+/* 검색 및 장르 선택 창은 스크롤 시 화면 위에 머뭅니다. */
+.movie-page .movie-controls {
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: #fcf9f2;
+}
