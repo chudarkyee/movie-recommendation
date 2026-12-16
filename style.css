@@ -1104,3 +1104,9 @@ body.recommendation-modal-open{overflow:hidden}
   z-index: 35;
   background: #fcf9f2;
 }
+
+
+/* TVING 보기 버튼의 글자 그림자를 없애 평면적으로 표시 */
+.watch-button.tving {
+  text-shadow: none;
+}
