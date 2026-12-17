@@ -5,7 +5,7 @@
 - **배포 주소:** [오늘의 영화관](https://chudarkyee.github.io/movie-recommendation/)
 - **영화 목록:** [영화 추천 페이지](https://chudarkyee.github.io/movie-recommendation/movies.html)
 - **저장소:** [GitHub](https://github.com/chudarkyee/movie-recommendation)
-- **문서 기준:** 2026년 12월 13일의 main 소스 코드
+- **문서 기준:** 2026년 12월 17일의 main 소스 코드
 
 ## 1. 프로젝트 소개
 
@@ -23,11 +23,13 @@
 | OTT 연결 | Netflix, TVING, Disney+, Watcha 개별 작품 페이지 연결 |
 | 찜 목록 | 관심 영화 저장, 삭제, 상세 정보 열기 |
 | 랜덤 추천 | 등록 영화 중 최대 3편을 무작위로 추천 |
+| 영화 정렬 | 기본순, IMDb 평점 높은순, 국내 개봉·공개일 최신순 및 오래된순, 제목 가나다순 |
+| 맞춤 추천 | 검색 및 상세정보 열기 행동에 장르별 점수를 부여하여 최대 3편 중 선호 장르 영화 1편 이상 포함 (기록이 없으면 랜덤 추천) |
 | 반응형 화면 | CSS 미디어 쿼리로 모바일 화면에 대응 |
 
 페이지 흐름: `index.html` (소개) → `movies.html` (검색·필터·추천) → 영화 상세 정보 팝업 또는 외부 OTT 페이지.
 
-개인 맞춤형 추천, 사용자 영화 제안 접수, 정렬 기능 확대는 향후 계획이며 현재 구현 기능에 포함하지 않는다.
+맞춤 추천은 검색 시 1점, 영화 상세정보를 열 때 2점을 해당 장르에 부여한다. 취향 기록은 현재 브라우저의 localStorage에만 저장하며 추천 팝업에서 초기화할 수 있다. 사용자 영화 제안 접수는 향후 계획이며 현재 구현 기능에 포함하지 않는다.
 
 ## 3. 사용 기술과 오픈소스
 
@@ -35,8 +37,8 @@
 | --- | --- |
 | HTML5 | 페이지 구조, 영화 카드 영역, 상세·추천 팝업 |
 | CSS3 | 색상, 레이아웃, 카드 디자인, 반응형 화면 |
-| JavaScript | 장르 필터링, 제목 검색, DOM 갱신, 랜덤 추천, 찜 목록 |
-| localStorage | 현재 브라우저에서 최근 검색 기록과 찜 목록 보관 |
+| JavaScript | 장르 필터링, 제목 검색, DOM 갱신, 랜덤 추천, 맞춤 추천, 영화 정렬, 찜 목록 |
+| localStorage | 현재 브라우저에서 최근 검색 기록, 찜 목록 및 장르 취향 점수 보관 |
 | Git / GitHub | 소스 관리, 커밋, 브랜치 및 PR 협업 |
 | GitHub Pages | 정적 웹사이트 배포 |
 | [Pretendard v1.3.9](https://github.com/orioncactus/pretendard/tree/v1.3.9) | 오픈소스 글꼴 (SIL Open Font License 1.1), jsDelivr CDN으로 로드 |
@@ -80,6 +82,7 @@ cd movie-recommendation
 - [Branch 목록](https://github.com/chudarkyee/movie-recommendation/branches): main, docs/team-8-rules, feature/genre-categories 및 제출용 문서 브랜치.
 - [PR #1](https://github.com/chudarkyee/movie-recommendation/pull/1): 팀 규칙·역할 분담 정리 (점검 당시 미병합).
 - [PR #2](https://github.com/chudarkyee/movie-recommendation/pull/2): 장르 선택 메뉴 확대 (병합 완료).
+- [PR #6](https://github.com/chudarkyee/movie-recommendation/pull/6): 영화 정렬 및 맞춤 추천 기능 (병합 완료).
 - [Issue #3](https://github.com/chudarkyee/movie-recommendation/issues/3): 최신 README 및 개인별 기여 기록 보완.
 - 팀회의는 카카오톡 보이스톡을 이용하고 각자 작업 후 상호 검토하며 최소 한 번 이상 커밋하는 것을 원칙으로 정했다. 개인별 PR과 리뷰 기록은 실제 수행한 내역만 기재한다.
 
@@ -99,12 +102,12 @@ git push -u origin feature/my-task
 
 ## 7. 프로젝트 회고 및 남은 점검
 
-초기에는 영화 소개와 장르 필터를 중심으로 개발했고, 협업 과정에서 검색과 찜 목록, 상세 정보, 추천 화면을 확장했다. 영화가 여러 장르에 속하는 문제는 배열 구조로 해결했으며 데이터 변경과 화면 동작을 분리해 영화 추가 시 화면 코드를 반복 수정할 필요를 줄였다. 개선 과정에서 직접 main에 반영한 작업이 많았으므로 이후에는 실제 개선 사항을 Issue로 관리하고 브랜치와 PR을 이용한 상호 검토를 보완할 필요가 있다.
+초기에는 영화 소개와 장르 필터를 중심으로 개발했고, 협업 과정에서 검색과 찜 목록, 상세 정보, 추천 화면을 확장했고 영화 정렬과 장르별 취향 점수를 활용한 맞춤 추천을 추가했다. 영화가 여러 장르에 속하는 문제는 배열 구조로 해결했으며 데이터 변경과 화면 동작을 분리해 영화 추가 시 화면 코드를 반복 수정할 필요를 줄였다. 개선 과정에서 직접 main에 반영한 작업이 많았으므로 이후에는 실제 개선 사항을 Issue로 관리하고 브랜치와 PR을 이용한 상호 검토를 보완할 필요가 있다.
 
 - [ ] 최신 GitHub Pages 배포 화면과 PC·모바일 기능 점검
 - [ ] 외부 포스터와 OTT 작품 링크의 유효성 검사
 - [ ] 공용 README의 역할 및 기여 내역을 조원들이 확인하고 PR 검토
 - [ ] 프로젝트 코드 라이선스와 .gitignore 필요 범위를 팀에서 합의
-- [ ] 개인 맞춤 추천, 사용자 영화 추천 접수 등의 후속 기능 검토
+- [ ] 사용자 영화 추천 접수 등의 후속 기능 검토
 
 이 문서의 기능 설명은 소스 코드 기준이며, 외부 링크의 실시간 정상 동작이나 로그인 후 재생 성공을 보증하지 않는다.
