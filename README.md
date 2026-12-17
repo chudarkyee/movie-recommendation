@@ -52,8 +52,7 @@ movie-recommendation/
 ├── style.css              # 스타일 및 반응형 디자인
 ├── movies.js              # 영화 데이터 및 검색 함수
 ├── app.js                 # 화면 동작 및 추천·찜 기능
-├── README.md              # 공용 프로젝트 문서
-└── docs/members/          # 계정별 개인 README
+└── README.md              # 공용 프로젝트 문서
 ```
 
 배포 주소에 접속하거나 저장소를 복제한 후 `index.html`을 브라우저에서 열면 된다. 별도 빌드, 패키지 설치, API 키가 필요하지 않다. 외부 글꼴, 이미지 및 OTT 페이지에는 인터넷 연결이 필요하다.
@@ -65,15 +64,15 @@ cd movie-recommendation
 
 ## 5. 역할 분담 및 조원별 기여
 
-공개 저장소에서는 개인 실명 대신 GitHub 계정으로 기록한다. 아래 개인 문서는 확인된 커밋과 팀 역할 분담을 바탕으로 정리한 초안으로, 각 조원이 자신의 수행 범위와 회고를 직접 확인·보완한다.
+공개 저장소에서는 개인 실명 대신 GitHub 계정으로 기록한다. 아래 표는 팀 역할 분담과 실제 GitHub 커밋을 바탕으로 정리했다. 5개 계정 모두 각자 최소 한 번 이상 커밋한 기록이 있다.
 
-| 계정 | 역할 및 주요 작업 | 개인 README |
+| 계정 | 역할 및 주요 작업 | 대표 커밋 |
 | --- | --- | --- |
-| [chudarkyee](https://github.com/chudarkyee) | 기획 및 팀장 | [문서](docs/members/chudarkyee/README.md) |
-| [a01051430579-rgb](https://github.com/a01051430579-rgb) | 영화 데이터 기여 (콘텐츠 담당과 계정 매칭은 본인 확인 필요) | [문서](docs/members/a01051430579-rgb/README.md) |
-| [inseoi147-stack](https://github.com/inseoi147-stack) | HTML 및 화면 구성 | [문서](docs/members/inseoi147-stack/README.md) |
-| [minsoo1530](https://github.com/minsoo1530) | CSS 및 웹사이트 디자인 | [문서](docs/members/minsoo1530/README.md) |
-| [Yangjunmo67](https://github.com/Yangjunmo67) | JavaScript 및 사용자 기능 | [문서](docs/members/Yangjunmo67/README.md) |
+| [chudarkyee](https://github.com/chudarkyee) | 기획 및 팀장 | [장르 정렬](https://github.com/chudarkyee/movie-recommendation/commit/6ad65495bfa6f2e0903bc370c162108d60943bf0) |
+| [a01051430579-rgb](https://github.com/a01051430579-rgb) | 영화 데이터 기여 (콘텐츠 담당과 계정 매칭은 본인 확인 필요) | [복수 장르 데이터 적용](https://github.com/chudarkyee/movie-recommendation/commit/56bee9bfdb88ffa4981c95e44c7be7eba2a63608) |
+| [inseoi147-stack](https://github.com/inseoi147-stack) | HTML 및 화면 구성 | [영화 소개 문구 정리](https://github.com/chudarkyee/movie-recommendation/commit/7e3db60eb1a34f7449cc41ed6a34d6dc09874821) |
+| [minsoo1530](https://github.com/minsoo1530) | CSS 및 웹사이트 디자인 | [Pretendard 글꼴 적용](https://github.com/chudarkyee/movie-recommendation/commit/17f99fb9d04fc9ea08dabac8399c9495f1b2a0e8) |
+| [Yangjunmo67](https://github.com/Yangjunmo67) | JavaScript 및 사용자 기능 | [랜덤 추천 카드 찜하기 추가](https://github.com/chudarkyee/movie-recommendation/commit/0053a4e64e68235fd7da34b17060ed5e380e1dc1) |
 
 ## 6. GitHub 활동 및 협업 과정
 
@@ -104,7 +103,7 @@ git push -u origin feature/my-task
 
 - [ ] 최신 GitHub Pages 배포 화면과 PC·모바일 기능 점검
 - [ ] 외부 포스터와 OTT 작품 링크의 유효성 검사
-- [ ] 개인별 README의 기여 내역과 회고를 본인이 확인하고 PR 검토
+- [ ] 공용 README의 역할 및 기여 내역을 조원들이 확인하고 PR 검토
 - [ ] 프로젝트 코드 라이선스와 .gitignore 필요 범위를 팀에서 합의
 - [ ] 개인 맞춤 추천, 사용자 영화 추천 접수 등의 후속 기능 검토
 
