@@ -3,6 +3,8 @@ const searchInput = document.querySelector("#movie-search");
 const films = document.querySelector("#films");
 const count = document.querySelector("#count");
 const randomRecommendButton = document.querySelector("#random-recommend");
+const personalRecommendButton = document.querySelector("#personal-recommend");
+const movieSort = document.querySelector("#movie-sort");
 
 const historyList = document.querySelector("#search-suggestions");
 let searchSuggestionsOpen = false;
@@ -25,6 +27,87 @@ const sortedGenres = [...new Set([...genreCategories, ...movies.flatMap(movie =>
 
 for (const name of sortedGenres) {
   genre.add(new Option(name, name));
+}
+
+// 영화 데이터의 순서는 바꾸지 않고 현재 검색 결과만 정렬합니다.
+function sortMovies(list, order) {
+  const result = [...list];
+  const titleOrder = (a, b) => genreSortGroup(a.title) - genreSortGroup(b.title)
+    || genreCollator.compare(a.title, b.title);
+  const ratingOf = movie => Number.isFinite(movie.imdbRating)
+    && movie.imdbRating >= 0 && movie.imdbRating <= 10 ? movie.imdbRating : null;
+  const dateOf = movie => /^\d{4}\.\d{2}\.\d{2}$/.test(movie.releaseDate || "")
+    ? Number(movie.releaseDate.replaceAll(".", "")) : null;
+  // 값이 없는 영화는 오름차순/내림차순 모두 마지막에 표시합니다.
+  const compareValue = (a, b, direction) => a === null ? (b === null ? 0 : 1)
+    : b === null ? -1 : direction * (a - b);
+  if (order === "rating") {
+    result.sort((a, b) => compareValue(ratingOf(a), ratingOf(b), -1) || titleOrder(a, b));
+  } else if (order === "newest" || order === "oldest") {
+    const direction = order === "newest" ? -1 : 1;
+    result.sort((a, b) => compareValue(dateOf(a), dateOf(b), direction) || titleOrder(a, b));
+  } else if (order === "title") {
+    result.sort(titleOrder);
+  }
+  return result;
+}
+
+// 검색(+1) 및 상세정보 열기(+2) 기록을 현재 브라우저에만 보관합니다.
+const PREFERENCES_KEY = "today-cinema-genre-preferences";
+function movieGenres(movie) {
+  return (Array.isArray(movie.genres) ? movie.genres : [movie.genre]).filter(Boolean);
+}
+function loadGenrePreferences() {
+  const scores = Object.create(null);
+  try {
+    const saved = JSON.parse(localStorage.getItem(PREFERENCES_KEY) || "{}");
+    for (const name of sortedGenres) {
+      const score = saved?.[name];
+      if (Number.isFinite(score) && score > 0) scores[name] = Math.min(10000, score);
+    }
+  } catch {
+    // 저장소가 막혀도 현재 페이지에서 취향 기록을 이용할 수 있습니다.
+  }
+  return scores;
+}
+let genrePreferences = loadGenrePreferences();
+let pendingSearchTimer = null;
+let lastTrackedSearch = "";
+
+function addGenrePreference(genres, points) {
+  const allowed = [...new Set(genres)].filter(name => sortedGenres.includes(name));
+  if (!allowed.length) return;
+  for (const name of allowed) {
+    genrePreferences[name] = Math.min(10000, (genrePreferences[name] || 0) + points);
+  }
+  try {
+    localStorage.setItem(PREFERENCES_KEY, JSON.stringify(genrePreferences));
+  } catch {
+    // 저장 실패 시에도 메모리에 기록을 유지합니다.
+  }
+}
+
+function commitSearchPreference() {
+  clearTimeout(pendingSearchTimer);
+  pendingSearchTimer = null;
+  const query = searchInput.value.trim().toLocaleLowerCase("ko-KR");
+  if (query === lastTrackedSearch) return;
+  lastTrackedSearch = query;
+  if (!query) return;
+  const matches = searchMovies(query, "");
+  addGenrePreference(matches.flatMap(movieGenres), 1);
+}
+
+function resetGenrePreferences() {
+  clearTimeout(pendingSearchTimer);
+  pendingSearchTimer = null;
+  lastTrackedSearch = searchInput.value.trim().toLocaleLowerCase("ko-KR");
+  genrePreferences = Object.create(null);
+  try {
+    localStorage.removeItem(PREFERENCES_KEY);
+  } catch {
+    // 현재 페이지의 기록은 이미 초기화했습니다.
+  }
 }
 
 function getSearchHistory() {
@@ -85,6 +168,7 @@ function renderSearchHistory() {
       button.addEventListener("mousedown", event => event.preventDefault());
       button.addEventListener("click", () => {
         searchInput.value = item;
+        commitSearchPreference();
         searchSuggestionsOpen = false;
         renderSearchHistory();
         renderFilms();
@@ -137,6 +221,7 @@ function addModalSection(labelText, headingText, bodyText, className) {
 }
 
 function openMovieModal(movie, trigger) {
+  addGenrePreference(movieGenres(movie), 2);
   lastPosterTrigger = trigger;
   movieModalTitle.textContent = movie.title;
   movieModalPoster.onerror = () => { movieModalPoster.onerror = null; movieModalPoster.src = pendingPoster; };
@@ -318,7 +403,7 @@ favoritesButton.addEventListener("click", () => {
 closeFavoritesButton.addEventListener("click", closeFavorites);
 
 function renderFilms() {
-  const selected = searchMovies(searchInput.value, genre.value);
+  const selected = sortMovies(searchMovies(searchInput.value, genre.value), movieSort.value);
   films.replaceChildren();
   count.textContent = selected.length + "편";
 
@@ -451,10 +536,16 @@ function moveGenre(direction) {
 document.querySelector("#genre-prev")?.addEventListener("click", () => moveGenre(-1));
 document.querySelector("#genre-next")?.addEventListener("click", () => moveGenre(1));
 genre.addEventListener("change", renderFilms);
+movieSort.addEventListener("change", renderFilms);
 // 버튼을 누르면 영화 3편을 별도의 추천 팝업으로 표시합니다.
 const recommendationModal = document.querySelector("#recommendation-modal");
 const recommendationCards = document.querySelector("#recommendation-cards");
 const closeRecommendationButton = document.querySelector("#close-recommendation-modal");
+const recommendationTitle = document.querySelector("#recommendation-modal-title");
+const recommendationMode = document.querySelector("#recommendation-mode");
+const preferenceInfo = document.querySelector("#personal-recommendation-info");
+const preferenceNote = document.querySelector("#personal-recommendation-note");
+const resetPreferencesButton = document.querySelector("#reset-movie-preferences");
 let recommendationTrigger = null;
 
 function closeRecommendationModal() {
@@ -463,14 +554,53 @@ function closeRecommendationModal() {
   if (recommendationTrigger && recommendationTrigger.isConnected) recommendationTrigger.focus();
 }
 
-function showRandomRecommendations() {
-  recommendationTrigger = randomRecommendButton;
-  const shuffled = [...movies];
+function shuffleMovies(list) {
+  const shuffled = [...list];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  const selected = shuffled.slice(0, Math.min(3, shuffled.length));
+  return shuffled;
+}
+
+function getPersonalRecommendations() {
+  const scoredGenres = sortedGenres.filter(name => (genrePreferences[name] || 0) > 0
+    && movies.some(movie => movieGenres(movie).includes(name)));
+  if (!scoredGenres.length) {
+    return { selected: shuffleMovies(movies).slice(0, 3), preferredGenres: [] };
+  }
+  const highestScore = Math.max(...scoredGenres.map(name => genrePreferences[name]));
+  const preferredGenres = scoredGenres.filter(name => genrePreferences[name] === highestScore);
+  const preferred = shuffleMovies(movies.filter(movie =>
+    movieGenres(movie).some(name => preferredGenres.includes(name))));
+  // 선호 장르의 영화를 최대 2편 포함하고 나머지는 다른 영화에서 무작위 선택합니다.
+  const chosen = preferred.slice(0, 2);
+  const remaining = shuffleMovies(movies.filter(movie => !chosen.includes(movie)));
+  return { selected: [...chosen, ...remaining].slice(0, 3), preferredGenres };
+}
+
+function showRandomRecommendations() {
+  recommendationTrigger = randomRecommendButton;
+  preferenceInfo.hidden = true;
+  recommendationMode.textContent = "A LITTLE CINEMA SURPRISE";
+  recommendationTitle.textContent = "오늘의 추천 영화 3편";
+  renderRecommendationCards(shuffleMovies(movies).slice(0, 3));
+}
+
+function showPersonalRecommendations() {
+  commitSearchPreference();
+  recommendationTrigger = personalRecommendButton;
+  const { selected, preferredGenres } = getPersonalRecommendations();
+  preferenceInfo.hidden = false;
+  recommendationMode.textContent = "나를 위한 영화 추천";
+  recommendationTitle.textContent = "내 취향 추천 영화 3편";
+  preferenceNote.textContent = preferredGenres.length
+    ? "선호 장르: " + preferredGenres.join(" · ") + " — 검색 및 상세정보 기록을 반영했습니다."
+    : "아직 취향 기록이 없어 랜덤으로 추천합니다. 영화를 검색하거나 상세정보를 열면 추천에 반영됩니다.";
+  renderRecommendationCards(selected, preferredGenres);
+}
+
+function renderRecommendationCards(selected, preferredGenres = []) {
   recommendationCards.replaceChildren();
 
   selected.forEach((movie, index) => {
@@ -488,7 +618,8 @@ function showRandomRecommendations() {
 
     const number = document.createElement("p");
     number.className = "random-recommend-number";
-    number.textContent = "TODAY'S PICK  0" + (index + 1);
+    const matchesPreference = movieGenres(movie).some(name => preferredGenres.includes(name));
+    number.textContent = matchesPreference ? "선호 장르 추천" : "TODAY'S PICK  0" + (index + 1);
 
     const poster = document.createElement("img");
     poster.className = "random-recommend-poster";
@@ -537,6 +668,11 @@ function showRandomRecommendations() {
 }
 
 randomRecommendButton.addEventListener("click", showRandomRecommendations);
+personalRecommendButton.addEventListener("click", showPersonalRecommendations);
+resetPreferencesButton.addEventListener("click", () => {
+  resetGenrePreferences();
+  showPersonalRecommendations();
+});
 closeRecommendationButton.addEventListener("click", closeRecommendationModal);
 recommendationModal.addEventListener("click", event => {
   if (event.target === recommendationModal) closeRecommendationModal();
@@ -552,6 +688,8 @@ searchInput.addEventListener("focus", () => {
 searchInput.addEventListener("input", () => {
   renderFilms();
   renderSearchHistory();
+  clearTimeout(pendingSearchTimer);
+  pendingSearchTimer = setTimeout(commitSearchPreference, 650);
 });
 searchInput.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -560,11 +698,13 @@ searchInput.addEventListener("keydown", event => {
   }
 });
 searchInput.addEventListener("blur", () => {
+  commitSearchPreference();
   searchSuggestionsOpen = false;
   renderSearchHistory();
 });
 searchInput.addEventListener("keydown", event => {
   if (event.key === "Enter") {
+    commitSearchPreference();
     saveSearchHistory(searchInput.value);
     searchSuggestionsOpen = false;
     renderSearchHistory();

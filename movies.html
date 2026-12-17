@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>오늘의 영화관 · 영화 추천</title>
-  <link rel="stylesheet" href="style.css?v=36">
+  <link rel="stylesheet" href="style.css?v=37">
   <style>
     .movie-page .movie-controls { position: sticky; top: 0; z-index: 35; background: #fcf9f2; }
   </style>
   <script src="movies.js?v=17" defer></script>
-  <script src="app.js?v=31" defer></script>
+  <script src="app.js?v=32" defer></script>
 </head>
 <body class="movie-page">
   <main>
@@ -17,7 +17,10 @@
       <a class="back-link" href="index.html">← 처음 화면으로</a>
       <div class="page-title-row">
         <h1>오늘의 영화관</h1>
-        <button type="button" id="random-recommend" class="random-recommend-button">🎲 영화 추천</button>
+        <div class="recommendation-actions">
+          <button type="button" id="random-recommend" class="random-recommend-button">🎲 영화 추천</button>
+          <button type="button" id="personal-recommend" class="random-recommend-button personal-recommend-button">맞춤 영화 추천</button>
+        </div>
       </div>
       <p>어떤 영화가 보고 싶으세요?</p>
     </header>
@@ -35,7 +38,19 @@
           <button type="button" class="genre-arrow" id="genre-next" aria-label="다음 장르" title="다음 장르">❯</button>
         </div>
       </div>
-      <p id="count" role="status" aria-live="polite"></p>
+      <div class="movie-results-toolbar">
+        <p id="count" role="status" aria-live="polite"></p>
+        <div class="movie-sort-control">
+          <label for="movie-sort">정렬</label>
+          <select id="movie-sort">
+            <option value="default">기본순</option>
+            <option value="rating">평점 높은순</option>
+            <option value="newest">개봉일 최신순</option>
+            <option value="oldest">개봉일 오래된순</option>
+            <option value="title">제목 가나다순</option>
+          </select>
+        </div>
+      </div>
       <div id="films"></div>
     </section>
   </main>
@@ -53,10 +68,14 @@
     <section class="recommendation-modal-window">
       <div class="recommendation-modal-header">
         <div>
-          <p class="recommendation-modal-eyebrow">A LITTLE CINEMA SURPRISE</p>
+          <p id="recommendation-mode" class="recommendation-modal-eyebrow">A LITTLE CINEMA SURPRISE</p>
           <h2 id="recommendation-modal-title">오늘의 추천 영화 3편</h2>
         </div>
-        <button type="button" id="close-recommendation-modal" class="recommendation-modal-close" aria-label="랜덤 추천 창 닫기">×</button>
+        <button type="button" id="close-recommendation-modal" class="recommendation-modal-close" aria-label="영화 추천 창 닫기">×</button>
+      </div>
+      <div id="personal-recommendation-info" class="personal-recommendation-info" hidden>
+        <p id="personal-recommendation-note" role="status"></p>
+        <button type="button" id="reset-movie-preferences">취향 기록 초기화</button>
       </div>
       <div id="recommendation-cards" class="recommendation-cards"></div>
     </section>

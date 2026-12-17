@@ -1110,3 +1110,106 @@ body.recommendation-modal-open{overflow:hidden}
 .watch-button.tving {
   text-shadow: none;
 }
+
+/* 영화 정렬 및 맞춤 추천: 기존 색상과 버튼 디자인을 유지합니다. */
+.recommendation-actions {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.personal-recommend-button {
+  background: #fffdf8;
+  color: #91372d;
+}
+.personal-recommend-button:hover {
+  background: #f2e6d9;
+  color: #70271f;
+}
+.movie-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 0 0 16px;
+}
+.movie-results-toolbar #count {
+  margin: 0;
+}
+.movie-sort-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+.movie-sort-control label {
+  color: #774034;
+  font-size: .9rem;
+}
+#movie-sort {
+  margin: 0;
+  padding: 9px 10px;
+  border: 1px solid #d3c5b3;
+  border-radius: 8px;
+  color: #292823;
+  background: #fffdf8;
+  font-size: .9rem;
+}
+#movie-sort:focus-visible,
+#reset-movie-preferences:focus-visible {
+  outline: 3px solid #91372d;
+  outline-offset: 2px;
+}
+.personal-recommendation-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 30px;
+  border-bottom: 1px solid #e8dfd2;
+  background: #f9f3e9;
+}
+.personal-recommendation-info[hidden] {
+  display: none;
+}
+.personal-recommendation-info p {
+  margin: 0;
+  color: #76594d;
+  font-size: .85rem;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+#reset-movie-preferences {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border: 1px solid #d3c5b3;
+  background: #fffdf8;
+  color: #91372d;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
+}
+#reset-movie-preferences:hover {
+  background: #f2e6d9;
+}
+@media (max-width: 760px) {
+  .page-title-row {
+    flex-wrap: wrap;
+  }
+  .recommendation-actions {
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 480px) {
+  .personal-recommendation-info {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 12px 18px;
+  }
+  #movie-sort {
+    max-width: 100%;
+  }
+}
