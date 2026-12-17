@@ -95,6 +95,7 @@ cd movie-recommendation
 - [Issue #3](https://github.com/chudarkyee/movie-recommendation/issues/3): 공용 README 및 개인별 커밋 기록 보완.
 - [Issue #5](https://github.com/chudarkyee/movie-recommendation/issues/5): 영화 정렬 및 맞춤 추천 개발.
 - [Issue #7](https://github.com/chudarkyee/movie-recommendation/issues/7): 날짜 유효성 검사 및 오픈소스 라이브러리 적용.
+- [Issue #9](https://github.com/chudarkyee/movie-recommendation/issues/9): 최종 제출 전 팀원별 웹사이트·문서 검토 요청.
 - 팀회의는 카카오톡 보이스톡을 이용하고 각자 작업 후 상호 검토하며 최소 한 번 이상 커밋하는 것을 원칙으로 정했다. 개인별 PR과 리뷰 기록은 실제 수행한 내역만 기재한다.
 
 ### 협업 방법
@@ -116,8 +117,8 @@ git push -u origin feature/my-task
 초기에는 영화 소개와 장르 필터를 중심으로 개발했다. 이후 검색과 찜 목록, 상세 정보, 추천 화면을 확장하고 영화 정렬과 장르별 취향 점수를 활용한 맞춤 추천을 추가했다. 영화가 여러 장르에 속하는 문제는 배열 구조로 해결했으며 데이터 변경과 화면 동작을 분리해 영화 추가 시 화면 코드를 반복 수정할 필요를 줄였다. 개선 과정에서 직접 main에 반영한 작업이 많았으므로 이후에는 실제 개선 사항을 Issue로 관리하고 브랜치와 PR을 이용한 상호 검토를 보완할 필요가 있다.
 
 - [x] 2026년 12월 17일 GitHub Pages PC 화면에서 41편 표시, 평점순 정렬, 상세정보 열기, 맞춤 추천 및 취향 기록 초기화 확인
-- [ ] Day.js 적용 후 최신 개봉일 정렬 및 모바일 화면 최종 점검
-- [ ] 외부 포스터와 OTT 작품 링크의 유효성 검사
+- [x] 2026년 12월 17일 최신 배포에서 Day.js 버전 고정 스크립트와 개봉일 최신순·오래된순 화면 동작 확인
+- [ ] 실제 스마트폰 화면 및 외부 시청 링크 최종 점검
 - [ ] 공용 README의 역할 및 기여 내역을 조원들이 확인하고 PR 검토
 - [x] 팀 자체 소스 코드 MIT 라이선스 및 임시 파일용 .gitignore 적용
 - [ ] 사용자 영화 추천 접수 등의 후속 기능 검토
