@@ -1,0 +1,9 @@
+# 운영체제에서 자동 생성하는 파일
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 편집기의 임시 백업 파일
+*.swp
+*.swo
+*~
