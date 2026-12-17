@@ -29,6 +29,22 @@ for (const name of sortedGenres) {
   genre.add(new Option(name, name));
 }
 
+// Day.js를 이용해 국내 개봉·공개일을 검증하고 정렬 가능한 값으로 변환합니다.
+// 외부 CDN이 차단되었을 때에도 표준 Date 검증으로 정렬을 유지합니다.
+function releaseDateSortKey(movie) {
+  const raw = movie.releaseDate || "";
+  if (!/^\d{4}\.\d{2}\.\d{2}$/.test(raw)) return null;
+  const iso = raw.replaceAll(".", "-");
+  if (typeof window !== "undefined" && typeof window.dayjs === "function") {
+    const parsed = window.dayjs(iso);
+    return parsed.isValid() && parsed.format("YYYY.MM.DD") === raw
+      ? Number(parsed.format("YYYYMMDD")) : null;
+  }
+  const parsed = new Date(iso + "T00:00:00Z");
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === iso
+    ? Number(raw.replaceAll(".", "")) : null;
+}
+
 // 영화 데이터의 순서는 바꾸지 않고 현재 검색 결과만 정렬합니다.
 function sortMovies(list, order) {
   const result = [...list];
@@ -36,8 +52,6 @@ function sortMovies(list, order) {
     || genreCollator.compare(a.title, b.title);
   const ratingOf = movie => Number.isFinite(movie.imdbRating)
     && movie.imdbRating >= 0 && movie.imdbRating <= 10 ? movie.imdbRating : null;
-  const dateOf = movie => /^\d{4}\.\d{2}\.\d{2}$/.test(movie.releaseDate || "")
-    ? Number(movie.releaseDate.replaceAll(".", "")) : null;
   // 값이 없는 영화는 오름차순/내림차순 모두 마지막에 표시합니다.
   const compareValue = (a, b, direction) => a === null ? (b === null ? 0 : 1)
     : b === null ? -1 : direction * (a - b);
@@ -45,7 +59,7 @@ function sortMovies(list, order) {
     result.sort((a, b) => compareValue(ratingOf(a), ratingOf(b), -1) || titleOrder(a, b));
   } else if (order === "newest" || order === "oldest") {
     const direction = order === "newest" ? -1 : 1;
-    result.sort((a, b) => compareValue(dateOf(a), dateOf(b), direction) || titleOrder(a, b));
+    result.sort((a, b) => compareValue(releaseDateSortKey(a), releaseDateSortKey(b), direction) || titleOrder(a, b));
   } else if (order === "title") {
     result.sort(titleOrder);
   }
